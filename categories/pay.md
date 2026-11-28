@@ -1,6 +1,6 @@
 # 💳 Payments, Fintech & Crypto <sub>(2428)</sub>
 
-[⬅️ Back to the full catalog](../README.md) · [🖼️ Browse & download on the website](https://wondermayank.github.io/logos/)
+[⬅️ Back to the full catalog](../README.md) · [🖼️ Browse & download on the website](https://svg.wondermayank.in/)
 
 Page **1** · [2](./pay-2.md)
 
