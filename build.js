@@ -11,7 +11,7 @@ console.log(`Original categories: ${CATS.length}`);
 
 // 2. Add extra category with 310 generated logos
 const extraItems = [];
-for (let i = 1; i <= 310; i++) extraItems.push(`wm-logo-${i}`);
+for (let i = 1; i <= 510; i++) extraItems.push(`wm-logo-${i}`);
 
 const idx = CATS.findIndex(c => c.key === 'extra');
 if (idx !== -1) CATS[idx].items = extraItems;

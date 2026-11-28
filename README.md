@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎨 logos by wondermayank
+# 🎨 WonderSVG
 
 **15,300+ free SVG logos for apps, developer tools and tech brands.**
 
@@ -12,7 +12,7 @@ Search, filter by category, copy ready-to-use code or download the SVG in one cl
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](#-tech-stack)
 [![Free](https://img.shields.io/badge/price-free-22c55e)](#-about)
 
-### 🔗 [Browse the logos](https://project.wondermayank.in/code/svg/)
+### 🔗 [Browse the logos](https://svg.wondermayank.in/)
 
 </div>
 
@@ -20,7 +20,7 @@ Search, filter by category, copy ready-to-use code or download the SVG in one cl
 
 ## 📖 About
 
-**logos** is a free, searchable library of more than **15,300 high-quality SVG logos** for developer tools, popular apps and tech brands. Use it when you need a crisp brand logo for a website, README, dashboard, portfolio or presentation.
+**WonderSVG** is a free, searchable library of more than **15,300 high-quality SVG logos** for developer tools, popular apps and tech brands. Use it when you need a crisp brand logo for a website, README, dashboard, portfolio or presentation.
 
 It is built by [Mayank (Wondermayank)](https://wondermayank.in) as part of the **Thunder** family of free tools.
 
@@ -50,7 +50,7 @@ It is built by [Mayank (Wondermayank)](https://wondermayank.in) as part of the *
 
 ### Use online
 
-Open **https://project.wondermayank.in/code/svg/**, search for a brand, hover over a logo and choose **copy** or **download**.
+Open **https://svg.wondermayank.in/**, search for a brand, hover over a logo and choose **copy** or **download**.
 
 ### Run locally
 

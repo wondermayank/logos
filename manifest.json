@@ -1,0 +1,21 @@
+{
+  "name": "WonderSVG - Free SVG Library & Shader Studio",
+  "short_name": "WonderSVG",
+  "description": "15,525+ free SVG logos, 1,040+ normal UI icons, 108+ animated SVGs, SVG Editor, Color Viewer, Grid Designer, and WebGL 3D Shader Studio.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EEF3FF",
+  "theme_color": "#70A1FC",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

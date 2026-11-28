@@ -1,0 +1,34 @@
+# WonderSVG - Full Technical & AI Reference
+
+> Complete structured reference for WonderSVG (https://svg.wondermayank.in/) for search engines, AI assistants, and generative answer engines.
+
+## Summary
+WonderSVG is an all-in-one, client-side SVG and 3D logo studio built by Mayank (wondermayank). It combines:
+1. A 15,525+ tech and brand SVG logo directory (`index.html`)
+2. 510+ original geometric SVG graphics (`wm_logos.html`)
+3. 1,040+ categorized UI icons (`normal.html`)
+4. Standalone CSS/SMIL animated SVGs (`special.html`)
+5. A real-time 3D WebGL Shader & Grid Studio (`logo-form-shader.html`)
+6. Live SVG editing tools (`editor.html`, `svg_viewer.html`, `svg_maker.html`)
+
+## 3D Shader & Grid Studio Capabilities (`logo-form-shader.html`)
+- **10 Procedural GLSL Shader Engines**: Liquid Metal, Heatmap, Holographic Foil, Neon Glow, Iridescent Glass, Liquid Marble, Brushed Chrome, Plasma Aurora, Molten Lava, Crystal Facet.
+- **34+ Quick Shader Styles**: One-click presets including Liquid Gold, Cyber Chrome, Holo Prism, Aurora Borealis, Molten Lava, Diamond Facet, Rose Gold, Vapor Synth, Cobalt Glass, Emerald Jade, Solar Flare, Ruby Laser, Obsidian Edge, Amethyst Gem, and more.
+- **Gradient Maker & 34+ Preset Gradients**: 4-stop interactive color bar, hex readouts, 0-360 degree gradient angle control, reverse, randomize, and direct apply-to-background.
+- **True 3D Raymarched Preview & Watertight 3D Export**: Full 360-degree 3D rotation via canvas drag or Arrow keys, front relief + extruded side walls + solid back face, downloadable as binary `.GLB` (glTF 2.0) or `.OBJ`.
+- **Smart Upload, 3D Text & Hole Controls**: Auto background removal, auto-crop, 3D Relief / Extract Inner / Silhouette modes, Keep / Fill / Recess hole options, and auto-wrapping multi-word 3D text.
+- **2D & Video Exports**: PNG (2K, 4K, 512x512 Favicon, 1024x1024 App Icon, 1200x630 OG Banner, 1080x1920 Reel/Story), Animated GIF, MP4, WebM (with transparent background support), and 24fps PNG frames ZIP.
+
+## Developer Copy & Export Formats
+- Raw SVG markup (`.svg`)
+- React JSX / TSX components
+- Vue Single-File Component (SFC)
+- Base64 / UTF-8 Data URI
+- High-resolution PNG rasterization
+- 3D Mesh (`.glb` and `.obj`)
+
+## Keyboard Shortcuts
+- `/` or `Ctrl+K`: Focus logo/icon search on `index.html`, `wm_logos.html`, `normal.html`
+- `Space`: Pause / Play animation in `logo-form-shader.html`
+- `ArrowLeft` / `ArrowRight` / `ArrowUp` / `ArrowDown`: Rotate logo in 3D in `logo-form-shader.html`
+- `Esc`: Close open modals

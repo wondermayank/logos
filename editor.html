@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>SVG Editor | Live Code, Color &amp; PNG Export | WonderSVG</title>
+<meta name="description" content="Edit any SVG or animated SVG live: customize detected colors, preview on light/dark/transparent backgrounds, beautify or minify code, and export as SVG, PNG, React JSX, or Data URI." />
+<meta name="author" content="wondermayank" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="https://svg.wondermayank.in/editor.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml" />
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="llms.txt" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="WonderSVG" />
+<meta property="og:url" content="https://svg.wondermayank.in/editor.html" />
+<meta property="og:title" content="SVG Editor | Live Code, Color &amp; PNG Export | WonderSVG" />
+<meta property="og:description" content="Edit any SVG or animated SVG live: customize detected colors, beautify or minify code, and export as SVG, PNG, React JSX, or Data URI." />
+<meta property="og:image" content="https://svg.wondermayank.in/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@wonder_mayank" />
+<meta name="twitter:title" content="SVG Editor | Live Code, Color &amp; PNG Export | WonderSVG" />
+<meta name="twitter:description" content="Edit SVG code and colors live and export as SVG, PNG, React JSX, or Data URI." />
+<meta name="twitter:image" content="https://svg.wondermayank.in/assets/og.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "WonderSVG Live SVG Editor",
+      "url": "https://svg.wondermayank.in/editor.html",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Explore Logos", "item": "https://svg.wondermayank.in/" },
+        { "@type": "ListItem", "position": 2, "name": "SVG Editor", "item": "https://svg.wondermayank.in/editor.html" }
+      ]
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" id="metaTheme" content="#70A1FC">
+<meta name="color-scheme" id="metaScheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="darkreader-lock">
+<script>
+(function(){var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s;}catch(e){}
+document.documentElement.setAttribute('data-theme',t);
+var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='dark'?'#9A7AFB':'#70A1FC');
+var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})();
+</script>
+<link rel="stylesheet" href="assets/clay-shell.css" />
+<style>
+.explorer{display:flex;min-height:calc(100vh - 76px)}
+.sidebar{width:17.5rem;border-right:1px solid var(--hairline);background:var(--canvas);flex-shrink:0}
+.sidebar-sticky{position:sticky;top:76px;height:calc(100vh - 76px);overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:1.25rem}
+.sidebar-section h3{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.6rem}
+.ctrl-group{display:flex;flex-direction:column;gap:0.5rem}
+.bg-row{display:grid;grid-template-columns:1fr 1fr;gap:0.4rem}
+.bg-btn{padding:0.45rem;border-radius:var(--radius-sm);font-size:0.78rem;font-weight:600;background:var(--canvas-deep);color:var(--ink);border:1px solid var(--hairline-strong);cursor:pointer}
+.bg-btn.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.color-chip{display:flex;align-items:center;justify-content:space-between;padding:0.4rem 0.6rem;border-radius:var(--radius-sm);background:var(--canvas-deep);font-size:0.78rem;font-family:monospace}
+.color-chip input[type=color]{width:30px;height:24px;border:0;background:none;cursor:pointer}
+.content{flex:1;padding:1.75rem;min-width:0}
+.hero-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+.hero-bar h1{font-size:1.3rem;color:var(--ink);margin-bottom:0.2rem}
+.hero-bar p{font-size:0.86rem;color:var(--muted)}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.panel-card{padding:1.25rem;display:flex;flex-direction:column;gap:1rem;min-width:0;overflow:hidden}
+.panel-card h2{font-size:1rem;color:var(--ink)}
+.preview-box{min-height:280px;border-radius:var(--radius-md);border:1px solid var(--hairline-strong);display:flex;align-items:center;justify-content:center;padding:1.5rem;background:conic-gradient(rgba(128,128,128,.08) 25%,transparent 0 50%,rgba(128,128,128,.08) 0 75%,transparent 0) 0 0/24px 24px}
+.preview-box svg{width:180px;height:180px;max-width:100%}
+.code-box{width:100%;max-width:100%;box-sizing:border-box;min-height:260px;padding:0.9rem;border-radius:var(--radius-md);border:1px solid var(--hairline-strong);background:var(--canvas-deep);color:var(--ink);font-family:ui-monospace,Consolas,monospace;font-size:0.8rem;line-height:1.5;resize:vertical}
+.btn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.6rem}
+.pill-btn{height:38px;border-radius:var(--radius-pill);font-size:0.8rem;font-weight:600;padding:0 0.9rem;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--canvas);padding:0.7rem 1.4rem;border-radius:999px;font-size:0.85rem;font-weight:600;opacity:0;pointer-events:none;transition:all 0.2s ease;z-index:300}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:980px){.explorer{flex-direction:column}.sidebar{width:100%;border-right:0;border-bottom:1px solid var(--hairline)}.sidebar-sticky{position:static;height:auto}.editor-grid{grid-template-columns:1fr}}
+</style>
+<link rel="manifest" href="manifest.json" />
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div class="loader-blob"></div></div>
+<!-- ============ HEADER ============ -->
+<header class="nav" id="top">
+<div class="wrap">
+<a aria-label="WonderSVG by Wondermayank" class="brand" href="/">
+<span class="brand-mark"><img alt="WonderSVG logo" height="32" src="assets/favicon.svg" width="32"/></span>
+<span class="brand-text"><span class="brand-name">Wonder<span class="brand-accent">SVG</span></span><span class="brand-by">by wondermayank</span></span>
+</a>
+<div class="nav-right">
+<nav aria-label="Main navigation" class="nav-icons">
+<a aria-label="Home" class="nav-request nav-home" href="/" title="Home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></a>
+<a aria-label="FAQ" class="nav-request nav-faq" href="/faq" title="FAQ"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"></path></svg></a>
+<a aria-label="New" class="nav-request nav-new" href="/new" title="New"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15.5v4M17 17.5h4"></path></svg></a>
+</nav>
+<a aria-label="Contact" class="nav-request nav-contact" href="https://wondermayank.in/contact" title="Contact" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M12 12v6M9 15h6"></path></svg></a>
+<button aria-label="Toggle dark mode" class="theme-btn" id="themeBtn">
+<svg fill="none" id="themeIconSun" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4"></path><path d="M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7"></path><path d="M2.5 12h2.4M19.1 12h2.4"></path><path d="M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"></path></svg>
+<svg fill="none" id="themeIconMoon" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"></path></svg>
+</button>
+<button aria-controls="mobileMenu" aria-expanded="false" aria-label="Menu" class="ham-btn" id="hamBtn">
+<svg aria-hidden="true" class="ham-icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path class="ham-top" d="M3 6h18"></path><path class="ham-mid" d="M3 12h18"></path><path class="ham-bot" d="M3 18h18"></path></svg>
+</button>
+</div>
+</div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+<a class="mm mm-home" href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+<a class="mm mm-faq" href="/faq"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>FAQ</span></a>
+<a class="mm mm-new" href="/new"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>New</span></a>
+<a class="mm mm-contact" href="https://wondermayank.in/contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg><span>Contact</span></a>
+<a href="https://thundertest.indevs.in">Mock Test</a>
+<a href="/about">About</a>
+</div>
+
+<aside class="side" id="sideNav" aria-label="SVG Sections"><div class="side-card">
+<div class="side-head"><span class="side-title">Sections</span><button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-controls="sideNav" aria-label="Show sidebar icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></button></div>
+<nav class="side-scroll" aria-label="SVG Tools"><div class="side-group"><p class="side-label">SVG Suite</p>
+<a class="side-link" href="index.html"><span class="side-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span class="side-text">Explore Logos</span></a>
+<a class="side-link" href="wm_logos.html"><span class="side-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="side-text">WM Logos</span></a>
+<a class="side-link" href="normal.html"><span class="side-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span><span class="side-text">Normal Icons (1000+)</span></a>
+<a class="side-link" href="special.html"><span class="side-ico"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><span class="side-text">Animated SVGs</span></a>
+<a class="side-link" href="editor.html" aria-current="true"><span class="side-ico"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="side-text">SVG Editor</span></a>
+<a class="side-link" href="svg_viewer.html"><span class="side-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></span><span class="side-text">SVG Viewer</span></a>
+<a class="side-link" href="svg_maker.html"><span class="side-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg></span><span class="side-text">SVG Maker</span></a>
+<a class="side-link" href="logo-form-shader.html"><span class="side-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg></span><span class="side-text">Shader &amp; Grid</span></a>
+</div></nav>
+<div class="side-foot"><a class="side-top" href="#top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 13 5-5 5 5M7 19l5-5 5 5"/></svg><span class="side-top-text">Back to top</span></a></div>
+</div></aside>
+
+<main class="explorer">
+  <aside class="sidebar">
+    <div class="sidebar-sticky">
+      <div class="sidebar-section">
+        <h3>Preview Background</h3>
+        <div class="bg-row">
+          <button type="button" class="bg-btn active" onclick="setPreviewBg('grid', this)">Checker</button>
+          <button type="button" class="bg-btn" onclick="setPreviewBg('#ffffff', this)">White</button>
+          <button type="button" class="bg-btn" onclick="setPreviewBg('#1A1730', this)">Dark</button>
+          <button type="button" class="bg-btn" onclick="setPreviewBg('#EEF3FF', this)">Clay</button>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <h3>PNG Export Size</h3>
+        <div class="ctrl-group">
+          <input type="range" id="pngSize" min="128" max="2048" step="64" value="512" oninput="document.getElementById('pngSizeLbl').textContent=this.value+' x '+this.value+' px'" />
+          <span id="pngSizeLbl" style="font-size:0.8rem;color:var(--muted);">512 x 512 px</span>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <h3>Detected Colors</h3>
+        <div class="ctrl-group" id="colorList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="content">
+    <div class="hero-bar">
+      <div>
+        <h1 id="editorTitle">SVG Editor</h1>
+        <p>Edit raw SVG code, recolor shapes live, copy code, or export as PNG / SVG.</p>
+      </div>
+      <a href="special.html" class="pill-btn pill-btn-secondary">Back to Animated SVGs</a>
+    </div>
+
+    <div class="editor-grid">
+      <div class="panel-card">
+        <h2>Live Preview</h2>
+        <div class="preview-box" id="previewBox"></div>
+        <div class="btn-grid">
+          <button type="button" class="pill-btn pill-btn-primary" onclick="copyCode('svg')">Copy SVG</button>
+          <button type="button" class="pill-btn pill-btn-primary" onclick="downloadPng()">Download PNG</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="downloadSvg()">Download SVG</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="copyCode('react')">Copy React</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2>SVG Source Code</h2>
+          <div style="display:flex;gap:0.4rem;">
+            <button type="button" class="bg-btn" onclick="formatSvg(true)">Beautify</button>
+            <button type="button" class="bg-btn" onclick="formatSvg(false)">Minify</button>
+          </div>
+        </div>
+        <textarea class="code-box" id="codeInput" spellcheck="false" oninput="renderFromCode()"></textarea>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="wmf">
+<div class="wmf-wrap">
+<div class="wmf-grid">
+<div class="wmf-brand-col">
+<a aria-label="WonderMayank home" class="wmf-brand" href="https://wondermayank.in/">
+<span class="wmf-mark"><img alt="WonderMayank logo" decoding="async" height="36" loading="lazy" src="assets/favicon.svg" width="36"></span>
+<span class="wmf-brand-text"><span class="wmf-brand-name">Wonder<span class="wmf-accent">Mayank</span></span><span class="wmf-brand-by">Web Developer &amp; Creator</span></span>
+</a>
+<p class="wmf-desc">Free project tools, vibecoding experiments and exam-prep resources for Indian students.</p>
+<a aria-label="Meet Tiny and Byte, the Wondermayank mascots" class="wmf-mascot" href="https://wondermayank.in/mascot/">
+<img alt="Tiny and Byte, the Wondermayank mascots" decoding="async" height="40" loading="lazy" src="https://wondermayank.in/mascot/img/duo-thumb.webp" width="72">
+<span><b>Meet Tiny &amp; Byte</b><small>Our mascots</small></span>
+</a>
+</div>
+<nav aria-label="ThunderStudy"><h2 class="wmf-title">ThunderStudy</h2><ul class="wmf-links"><li><a href="https://thunderstudy.indevs.in/">ThunderStudy</a></li><li><a href="https://thundertest.indevs.in/">CBT Mock</a></li><li><a href="https://blog.thunderstudy.indevs.in/">Blog</a></li><li><a href="https://ai.thunderstudy.indevs.in/">AI</a></li></ul></nav>
+<nav aria-label="Support"><h2 class="wmf-title">Support</h2><ul class="wmf-links"><li><a href="https://wondermayank.in/faq">FAQ</a></li><li><a href="https://wondermayank.in/mail">Mail</a></li><li><a href="https://wondermayank.in/contact">Contact</a></li><li><a href="https://wondermayank.in/copyright">Copyright</a></li><li><a href="https://wondermayank.in/legal">Legal</a></li></ul></nav>
+<nav aria-label="wondermayank"><h2 class="wmf-title">wondermayank</h2><ul class="wmf-links"><li><a href="https://make.wondermayank.in/">Vibecoding</a></li><li><a href="https://project.wondermayank.in/">Useful Projects</a></li><li><a href="https://wondermayank.in/">Portfolio</a></li><li><a href="https://wondermayank.in/about">About</a></li><li><a href="https://wondermayank.in/new">New</a></li><li><a href="https://wondermayank.in/mascot/">Mascot</a></li><li><a href="https://blog.wondermayank.indevs.in/">Blog</a></li></ul></nav>
+</div>
+</div>
+<div class="wmf-bottom"><div class="wmf-wrap wmf-bottom-inner"><div class="wmf-copy">&copy; 2026 WonderMayank. All rights reserved.</div><nav aria-label="Legal" class="wmf-legal"><a href="https://wondermayank.in/cookies">Cookies</a><a href="https://wondermayank.in/terms">Terms</a><a href="https://wondermayank.in/privacy">Privacy</a><a href="https://wondermayank.in/disclaimer">Disclaimer</a><a href="https://wondermayank.in/sitemap">Sitemap</a></nav></div></div>
+</footer>
+
+<nav class="dock" aria-label="Quick tools">
+  <div class="dock-bar">
+    <span class="dock-indicator" aria-hidden="true"></span>
+    <a class="dock-btn" href="index.html" data-label="Explore" aria-label="Explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></a>
+    <a class="dock-btn" href="wm_logos.html" data-label="WM Logos" aria-label="WM Logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></a>
+    <a class="dock-btn" href="normal.html" data-label="Normal" aria-label="Normal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>
+    <a class="dock-btn" href="special.html" data-label="Animated" aria-label="Animated"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></a>
+    <a class="dock-btn" href="editor.html" data-label="Editor" aria-label="Editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+    <a class="dock-btn" href="svg_viewer.html" data-label="Viewer" aria-label="Viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></a>
+    <a class="dock-btn" href="logo-form-shader.html" data-label="Shader" aria-label="Shader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg></a>
+  </div>
+</nav>
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="m7 13 5-5 5 5M7 19l5-5 5 5"/></svg></a>
+<div class="toast" id="toast"></div>
+<script src="assets/clay-shell.js"></script>
+<script>
+const DEFAULT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><style>.r{transform-origin:50px 50px;animation:sp 2s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}</style><circle class="r" cx="50" cy="50" r="36" fill="none" stroke="#70A1FC" stroke-width="8" stroke-dasharray="140 90" stroke-linecap="round"/><circle cx="50" cy="50" r="14" fill="#9A7AFB"/></svg>`;
+let svgName = 'custom-svg';
+
+(async function init(){
+  try {
+    const hp = new URLSearchParams(location.hash.slice(1));
+    const saved = hp.get('svg') || localStorage.getItem('wm_editor_svg');
+    const savedName = hp.get('name') || localStorage.getItem('wm_editor_name');
+    if (saved) {
+      document.getElementById('codeInput').value = saved;
+      if (savedName) {
+        svgName = savedName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        document.getElementById('editorTitle').textContent = 'SVG Editor - ' + savedName;
+      }
+      renderFromCode();
+      return;
+    }
+    if (savedName) {
+      svgName = savedName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      document.getElementById('editorTitle').textContent = 'SVG Editor - ' + savedName;
+      try {
+        const res = await fetch('logos/' + savedName + '.svg');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        document.getElementById('codeInput').value = await res.text();
+        renderFromCode();
+        return;
+      } catch (fe) {
+        document.getElementById('previewBox').innerHTML = `<img src="logos/${savedName}.svg" alt="${savedName}" style="width:180px;height:180px;object-fit:contain;" />`;
+        document.getElementById('codeInput').value = `<!-- Previewing logos/${savedName}.svg (open via http:// server to edit raw source code) -->`;
+        return;
+      }
+    }
+  } catch (e) {}
+  document.getElementById('codeInput').value = DEFAULT_SVG;
+  renderFromCode();
+})();
+
+function renderFromCode() {
+  const code = document.getElementById('codeInput').value.trim();
+  const box = document.getElementById('previewBox');
+  if (!code) { box.innerHTML = '<span style="color:var(--muted)">Paste SVG code to preview</span>'; return; }
+  box.innerHTML = code;
+  extractColors(code);
+}
+
+function extractColors(code) {
+  const hexes = [...new Set(code.match(/#[0-9a-fA-F]{6}\b/g) || [])];
+  const list = document.getElementById('colorList');
+  if (!hexes.length) { list.innerHTML = '<span style="font-size:0.78rem;color:var(--muted)">No hex colors detected</span>'; return; }
+  list.innerHTML = hexes.map(h => `
+    <div class="color-chip">
+      <span>${h}</span>
+      <input type="color" value="${h}" onchange="replaceColor('${h}', this.value)" />
+    </div>`).join('');
+}
+
+function replaceColor(oldHex, newHex) {
+  const ta = document.getElementById('codeInput');
+  ta.value = ta.value.split(oldHex).join(newHex);
+  renderFromCode();
+}
+
+function setPreviewBg(bg, btn) {
+  document.querySelectorAll('.bg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const box = document.getElementById('previewBox');
+  if (bg === 'grid') {
+    box.style.background = 'conic-gradient(rgba(128,128,128,.08) 25%,transparent 0 50%,rgba(128,128,128,.08) 0 75%,transparent 0) 0 0/24px 24px';
+  } else {
+    box.style.background = bg;
+  }
+}
+
+function formatSvg(pretty) {
+  const ta = document.getElementById('codeInput');
+  let v = ta.value.trim();
+  ta.value = pretty ? v.replace(/>\s*</g, '>\n<') : v.replace(/\s+/g, ' ').replace(/>\s+</g, '><');
+  renderFromCode();
+}
+
+async function copyCode(fmt) {
+  const code = document.getElementById('codeInput').value.trim();
+  let out = code;
+  if (fmt === 'react') {
+    out = `export const CustomIcon = (props) => (\n  ${code.replace(/class=/g,'className=').replace(/stroke-width=/g,'strokeWidth=').replace(/stroke-linecap=/g,'strokeLinecap=').replace(/stroke-dasharray=/g,'strokeDasharray=').replace('<svg', '<svg {...props}')}\n);`;
+  }
+  await navigator.clipboard.writeText(out);
+  showToast('Copied ' + fmt.toUpperCase());
+}
+
+function downloadSvg() {
+  const code = document.getElementById('codeInput').value.trim();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([code], { type: 'image/svg+xml' }));
+  a.download = svgName + '.svg';
+  a.click();
+  showToast('Downloaded ' + svgName + '.svg');
+}
+
+function downloadPng() {
+  const code = document.getElementById('codeInput').value.trim();
+  const size = parseInt(document.getElementById('pngSize').value, 10) || 512;
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([code], { type: 'image/svg+xml;charset=utf-8' }));
+  img.onload = function() {
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    c.getContext('2d').drawImage(img, 0, 0, size, size);
+    URL.revokeObjectURL(url);
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = svgName + '.png';
+    a.click();
+    showToast('Downloaded ' + svgName + '.png');
+  };
+  img.src = url;
+}
+
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000); }
+</script>
+</body>
+</html>
