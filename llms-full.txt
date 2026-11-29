@@ -9,7 +9,14 @@ WonderSVG is an all-in-one, client-side SVG and 3D logo studio built by Mayank (
 3. 1,040+ categorized UI icons (`normal.html`)
 4. Standalone CSS/SMIL animated SVGs (`special.html`)
 5. A real-time 3D WebGL Shader & Grid Studio (`logo-form-shader.html`)
-6. Live SVG editing tools (`editor.html`, `svg_viewer.html`, `svg_maker.html`)
+6. A client-side Logo Image Vectorizer (`vector.html`) for PNG, JPG, WEBP, GIF, and BMP to SVG conversion
+7. Live SVG editing tools (`editor.html`, `svg_viewer.html`, `svg_maker.html`)
+
+## Logo Image Vectorizer Capabilities (`vector.html`)
+- **100% Client-Side Raster-to-Vector Tracing**: Uses ImageTracer (`assets/imagetracer.min.js`) on HTML5 Canvas directly in the browser—no server upload, no signup, no watermarks.
+- **Pre-Processing & Presets**: 2x/3x canvas super-sampling, unsharp edge sharpening, contrast boost, color inversion, Otsu automatic monochrome thresholding, plus Logo Sharp, Full Color, Mono Otsu, Detailed, Smooth Curvy, and Posterized presets.
+- **Background Removal & Color Layers**: Outer flood-fill, global all-holes color key, and interactive Eyedropper color picker, plus a Color Layer Manager to recolor, hide, or delete individual color layers with Undo/Redo (`Ctrl+Z` / `Ctrl+Y`).
+- **Inspection, Auto-Crop & Export**: Wireframe path outline mode, 1x–4x zoom, Before/After split slider, tight viewBox auto-crop, Beautify/Minify, Download `.svg` or up to 4K `.png`, Copy SVG / React JSX / Vue SFC / Data URI, and one-click handoff to `editor.html`, `svg_viewer.html`, and `logo-form-shader.html`.
 
 ## 3D Shader & Grid Studio Capabilities (`logo-form-shader.html`)
 - **10 Procedural GLSL Shader Engines**: Liquid Metal, Heatmap, Holographic Foil, Neon Glow, Iridescent Glass, Liquid Marble, Brushed Chrome, Plasma Aurora, Molten Lava, Crystal Facet.

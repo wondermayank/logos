@@ -1,6 +1,6 @@
 # WonderSVG
 
-> WonderSVG is a free, zero-signup web suite offering 15,525+ searchable tech & brand SVG logos, 510+ custom geometric WM Logos, 1,040+ Normal UI icons, standalone animated SVGs, a live SVG Code & Color Editor, and a real-time 3D WebGL Shader & Gradient Studio with .GLB, .OBJ, PNG, GIF, MP4, WebM, and ZIP exports.
+> WonderSVG is a free, zero-signup web suite offering 15,525+ searchable tech & brand SVG logos, 510+ custom geometric WM Logos, 1,040+ Normal UI icons, standalone animated SVGs, a client-side Logo Image Vectorizer (PNG/JPG to SVG), a live SVG Code & Color Editor, and a real-time 3D WebGL Shader & Gradient Studio with .GLB, .OBJ, PNG, GIF, MP4, WebM, and ZIP exports.
 
 - Canonical URL: https://svg.wondermayank.in/
 - Full AI Reference: https://svg.wondermayank.in/llms-full.txt
@@ -17,13 +17,15 @@
 - [WM Logos](https://svg.wondermayank.in/wm_logos.html): 510+ original geometric, AI, cloud, and developer SVG graphics crafted by wondermayank.
 - [Normal UI Icons](https://svg.wondermayank.in/normal.html): 1,040+ clean UI SVG icons for Website, Arrows, Hospital, Shop, Bathroom, Office, Media, Weather, Security, and Travel.
 - [Special Animated SVGs](https://svg.wondermayank.in/special.html): Standalone CSS/SMIL animated SVGs (loaders, waves, pulses, icons) with live color and speed controls.
+- [Logo Image Vectorizer](https://svg.wondermayank.in/vector.html): Convert PNG, JPG, WEBP, GIF, and BMP logo images into crisp, full-color SVG vectors right in your browser with 2x/3x super-sampling, edge sharpening, Otsu monochrome mode, outer & inner-hole / eyedropper background removal, interactive color layer manager (hide, delete, recolor, undo/redo), wireframe curve inspector, tight viewBox auto-crop, and export to SVG, 4K PNG, React JSX, Vue SFC, Data URI, SVG Editor, Color Viewer, or 3D Shader Studio.
 - [SVG Editor](https://svg.wondermayank.in/editor.html): Live SVG code and color editor with light/dark/transparent preview, beautify/minify, and SVG/PNG/React JSX/Data URI export.
 - [SVG Color Viewer](https://svg.wondermayank.in/svg_viewer.html): Preview any library logo, customize background, fill, stroke color, and stroke width, and export to SVG, PNG, Data URI, or React JSX.
 - [SVG Custom Maker](https://svg.wondermayank.in/svg_maker.html): Create or edit custom SVGs from starter templates with automatic color extraction and React JSX / Vue SFC / PNG / SVG export.
 
 ## Direct Answers (AEO / GEO)
 
-- **What is WonderSVG?** WonderSVG is a free browser-based SVG logo library (15,525+ logos), icon explorer, SVG code/color editor, and 3D WebGL logo shader & 3D mesh (.GLB/.OBJ) generator.
+- **What is WonderSVG?** WonderSVG is a free browser-based SVG logo library (15,525+ logos), icon explorer, client-side PNG/JPG-to-SVG logo vectorizer (`vector.html`), SVG code/color editor, and 3D WebGL logo shader & 3D mesh (.GLB/.OBJ) generator.
+- **Can WonderSVG convert a PNG or JPG logo into an SVG vector?** Yes. In the Logo Image Vectorizer (`vector.html`), users can drop, upload, or paste any JPG, PNG, WEBP, GIF, or BMP image, optionally remove solid outer backgrounds, tune color count and curve smoothness, preview a Before/After split slider, and download `.svg` or copy React JSX / Data URI locally in the browser.
 - **Can WonderSVG convert a 2D SVG or text into a 3D logo or .GLB/.OBJ model?** Yes. In the 3D Shader & Grid Studio (`logo-form-shader.html`), users can upload any SVG/PNG, pick a sample shape, or type multi-word 3D text, rotate it 360 degrees in 3D, apply 34+ shaders and gradients, and download a watertight 3D `.glb` or `.obj` mesh or 2D/video exports.
 - **Does WonderSVG require an account or subscription?** No. Every tool, icon, logo, and export format on WonderSVG is completely free with no signup.
 
