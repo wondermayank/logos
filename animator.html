@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Animated SVG Studio (30 Styles + Thread &amp; Style Reveal) | WonderSVG</title>
+<meta name="description" content="Animate any SVG logo in 30 styles including Thread-Stitching, Style-Making progressive build, Draw-On, Neon Trace, Glitch, Orbit, and Liquid Wave. Export self-contained animated SVG, CSS, or WebM video." />
+<meta name="keywords" content="animated SVG maker, SVG animator, thread logo animation, SVG draw on animation, SVG CSS keyframes, WonderSVG" />
+<meta name="author" content="wondermayank" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="https://svg.wondermayank.in/animator.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml" />
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="llms.txt" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="WonderSVG" />
+<meta property="og:url" content="https://svg.wondermayank.in/animator.html" />
+<meta property="og:title" content="Animated SVG Studio (30 Styles + Thread &amp; Style Reveal) | WonderSVG" />
+<meta property="og:description" content="Animate any SVG logo across 30 motion styles including Thread Making Logo and Style Making Logo showcases." />
+<meta property="og:image" content="https://svg.wondermayank.in/assets/og-image.png" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "WonderSVG 30-Style SVG Animator",
+      "url": "https://svg.wondermayank.in/animator.html",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://svg.wondermayank.in/" },
+        { "@type": "ListItem", "position": 2, "name": "SVG Animator", "item": "https://svg.wondermayank.in/animator.html" }
+      ]
+    }
+  ]
+}
+</script>
+<meta name="theme-color" id="metaTheme" content="#70A1FC">
+<meta name="color-scheme" id="metaScheme" content="light">
+<meta name="darkreader-lock">
+<script>
+(function(){var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s;else if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark';}catch(e){}
+document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.toggle('dark',t==='dark');
+var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='dark'?'#9A7AFB':'#70A1FC');
+var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})();
+</script>
+<link rel="stylesheet" href="assets/clay-shell.css" />
+<link rel="manifest" href="manifest.json" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.studio-shell{display:grid;grid-template-columns:1fr 370px;gap:1.25rem;padding:1.5rem 1.75rem 3rem;min-height:calc(100vh - 76px);align-items:start}
+@media(min-width:1024px){.studio-shell{padding-left:calc(var(--side-rail) + 1.75rem)}}
+@media(max-width:1020px){.studio-shell{grid-template-columns:1fr}}
+
+.stage-col{display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+.hero-bar{padding:1.2rem 1.4rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.hero-bar h1{font-size:1.4rem;color:var(--ink)}
+.hero-bar p{font-size:0.86rem;color:var(--muted)}
+.panel-card{padding:1.25rem;display:flex;flex-direction:column;gap:1rem;min-width:0}
+.pill-btn{height:38px;padding:0 1rem;border-radius:999px;font-size:0.8rem;font-weight:700;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:0.4rem}
+
+.stage-box{min-height:380px;border-radius:18px;border:1px solid var(--hairline-strong);display:flex;align-items:center;justify-content:center;padding:2rem;position:relative;overflow:hidden;background:conic-gradient(rgba(128,128,128,.08) 25%,transparent 0 50%,rgba(128,128,128,.08) 0 75%,transparent 0) 0 0/24px 24px}
+.stage-box svg{width:230px;height:230px;max-width:100%;overflow:visible}
+.stage-badge{position:absolute;top:12px;left:12px;padding:0.28rem 0.7rem;border-radius:999px;font-size:0.72rem;font-weight:700;background:var(--surface);color:var(--primary);border:1px solid var(--hairline-strong);box-shadow:var(--e-sm)}
+
+.right-panel{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--e-md);padding:1.1rem;display:flex;flex-direction:column;gap:0.95rem;position:sticky;top:90px;max-height:calc(100vh - 106px);overflow-y:auto}
+@media(max-width:1020px){.right-panel{position:static;max-height:none}}
+.rp-sec{display:flex;flex-direction:column;gap:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid var(--hairline)}
+.rp-sec:last-child{border-bottom:0;padding-bottom:0}
+.rp-sec h3{font-size:0.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.styles-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.38rem;max-height:290px;overflow-y:auto;padding-right:2px}
+.style-btn{padding:0.45rem 0.55rem;border-radius:10px;font-size:0.74rem;font-weight:600;background:var(--canvas-deep);color:var(--ink);border:1px solid var(--hairline-strong);cursor:pointer;text-align:left;transition:all .14s ease}
+.style-btn.featured{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:700}
+.style-btn.active{background:var(--primary)!important;color:var(--on-primary)!important;border-color:var(--primary)!important;box-shadow:var(--e-sm)}
+.ctrl-row{display:flex;flex-direction:column;gap:0.25rem}
+.ctrl-head{display:flex;justify-content:space-between;font-size:0.76rem;font-weight:600;color:var(--ink)}
+.ctrl-row input[type=range]{width:100%;accent-color:var(--primary)}
+.rp-input,.rp-select,.rp-textarea{width:100%;padding:0.48rem 0.65rem;border-radius:10px;border:1px solid var(--hairline-strong);background:var(--canvas);color:var(--ink);font:inherit;font-size:0.8rem}
+.rp-textarea{min-height:85px;font-family:ui-monospace,Consolas,monospace;font-size:0.73rem;resize:vertical}
+.mini-btn{padding:0.4rem 0.65rem;border-radius:10px;font-size:0.74rem;font-weight:700;background:var(--canvas-deep);color:var(--ink);border:1px solid var(--hairline-strong);cursor:pointer}
+.mini-btn.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.code-box{width:100%;min-height:140px;padding:0.85rem;border-radius:14px;border:1px solid var(--hairline-strong);background:var(--canvas-deep);color:var(--ink);font-family:ui-monospace,Consolas,monospace;font-size:0.75rem;line-height:1.45;resize:vertical}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--canvas);padding:0.7rem 1.4rem;border-radius:999px;font-size:0.85rem;font-weight:600;opacity:0;pointer-events:none;transition:all 0.2s ease;z-index:300}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div class="loader-blob"></div></div>
+<header class="nav" id="top">
+<div class="wrap">
+<a aria-label="WonderSVG by Wondermayank" class="brand" href="index.html"><span class="brand-mark"><img alt="WonderSVG logo" height="32" src="assets/favicon.svg" width="32"/></span><span class="brand-text"><span class="brand-name">Wonder<span class="brand-accent">SVG</span></span><span class="brand-by">by wondermayank</span></span></a>
+<div class="nav-right">
+<button aria-label="Toggle dark mode" class="theme-btn" id="themeBtn"><svg fill="none" id="themeIconSun" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4"></path><path d="M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7"></path><path d="M2.5 12h2.4M19.1 12h2.4"></path><path d="M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"></path></svg><svg fill="none" id="themeIconMoon" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"></path></svg></button>
+<button aria-controls="mobileMenu" aria-expanded="false" aria-label="Menu" class="ham-btn" id="hamBtn"><svg aria-hidden="true" class="ham-icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path class="ham-top" d="M3 6h18"></path><path class="ham-mid" d="M3 12h18"></path><path class="ham-bot" d="M3 18h18"></path></svg></button>
+</div>
+</div>
+</header>
+<div class="mobile-menu" id="mobileMenu"></div>
+
+<aside class="side" id="sideNav" aria-label="SVG Sections"><div class="side-card">
+<div class="side-head"><span class="side-title">Sections</span><button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-controls="sideNav" aria-label="Show sidebar icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></button></div>
+<nav class="side-scroll" aria-label="SVG Tools"></nav>
+<div class="side-foot"><a class="side-top" href="#top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 13 5-5 5 5M7 19l5-5 5 5"/></svg><span class="side-top-text">Back to top</span></a></div>
+</div></aside>
+
+<main class="studio-shell">
+  <div class="stage-col">
+    <div class="hero-bar">
+      <div>
+        <h1>Animated SVG Motion Studio (30 Styles)</h1>
+        <p>Animate any SVG with Thread-Making-Logo stitching, Style-Making progressive build, Neon Trace &amp; 27 more motion presets.</p>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" class="pill-btn pill-btn-primary" onclick="replayAnim()">Replay</button>
+        <button type="button" class="pill-btn pill-btn-primary" onclick="downloadAnimatedSvg()">Download Animated SVG</button>
+        <button type="button" class="pill-btn pill-btn-secondary" onclick="copyAnimatedSvg()">Copy SVG</button>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="stage-box" id="stageBox">
+        <span class="stage-badge" id="styleBadge">1. Thread Making Logo</span>
+        <div id="animHost"></div>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+        <div style="display:flex;gap:0.4rem;">
+          <button type="button" class="mini-btn active" onclick="setBg('grid',this)">Checker</button>
+          <button type="button" class="mini-btn" onclick="setBg('#ffffff',this)">White</button>
+          <button type="button" class="mini-btn" onclick="setBg('#141126',this)">Dark</button>
+        </div>
+        <div style="display:flex;gap:0.45rem;">
+          <button type="button" class="mini-btn" onclick="copyCssOnly()">Copy CSS Keyframes</button>
+          <button type="button" class="mini-btn" onclick="recordWebM()">Record WebM Video</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3 style="font-size:0.9rem;color:var(--ink);">Self-Contained Animated SVG Code</h3>
+      <textarea id="outSvg" class="code-box" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <aside class="right-panel">
+    <div class="rp-sec">
+      <h3><span>1. Source SVG</span><button type="button" class="mini-btn" onclick="document.getElementById('svgFile').click()">Upload .SVG</button></h3>
+      <input type="file" id="svgFile" accept=".svg,image/svg+xml" hidden />
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.35rem;">
+        <button type="button" class="mini-btn" onclick="loadSample('thunder')">Thunder</button>
+        <button type="button" class="mini-btn" onclick="loadSample('orbit')">Orbit</button>
+        <button type="button" class="mini-btn" onclick="loadSample('shield')">Shield</button>
+        <button type="button" class="mini-btn" onclick="loadSample('prism')">Prism</button>
+      </div>
+      <textarea id="srcInput" class="rp-textarea" placeholder="Paste <svg>...</svg> here" spellcheck="false"></textarea>
+    </div>
+
+    <div class="rp-sec">
+      <h3><span>2. 30 Animation Styles</span><span id="styleCount" style="color:var(--primary);">30</span></h3>
+      <div class="styles-grid" id="stylesGrid"></div>
+    </div>
+
+    <div class="rp-sec">
+      <h3><span>3. Timing &amp; Thread Controls</span></h3>
+      <div class="ctrl-row">
+        <div class="ctrl-head"><span>Duration</span><span id="lblDur">2.6s</span></div>
+        <input type="range" id="optDur" min="0.5" max="6" step="0.1" value="2.6" />
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-head"><span>Path Stagger</span><span id="lblStag">0.18s</span></div>
+        <input type="range" id="optStag" min="0" max="0.6" step="0.02" value="0.18" />
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-head"><span>Thread / Accent Color</span></div>
+        <input type="color" id="optThreadColor" value="#70A1FC" style="width:100%;height:32px;border-radius:8px;border:1px solid var(--hairline-strong);" />
+      </div>
+      <select id="optEase" class="rp-select">
+        <option value="cubic-bezier(0.22, 1, 0.36, 1)">Smooth Out (Pro)</option>
+        <option value="ease-in-out">Ease In-Out</option>
+        <option value="cubic-bezier(0.34, 1.56, 0.64, 1)">Elastic Spring</option>
+        <option value="linear">Linear</option>
+      </select>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;">
+        <select id="optLoop" class="rp-select">
+          <option value="infinite">Loop: Infinite</option>
+          <option value="1 forwards">Play Once</option>
+        </select>
+        <select id="optTrigger" class="rp-select">
+          <option value="auto">Autoplay</option>
+          <option value="hover">On Hover</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="wmf">
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<defs>
+<symbol id="i-instagram" viewBox="0 0 2500 2500"><defs><radialGradient id="ig-grad-a" cx="332.14" cy="2511.81" r="3263.54" gradientUnits="userSpaceOnUse"><stop offset=".09" stop-color="#fa8f21"/><stop offset=".78" stop-color="#d82d7e"/></radialGradient><radialGradient id="ig-grad-b" cx="1516.14" cy="2623.81" r="2572.12" gradientUnits="userSpaceOnUse"><stop offset=".64" stop-color="#8c3aaa" stop-opacity="0"/><stop offset="1" stop-color="#8c3aaa"/></radialGradient></defs><path d="M833.4,1250c0-230.11,186.49-416.7,416.6-416.7s416.7,186.59,416.7,416.7-186.59,416.7-416.7,416.7S833.4,1480.11,833.4,1250m-225.26,0c0,354.5,287.36,641.86,641.86,641.86S1891.86,1604.5,1891.86,1250,1604.5,608.14,1250,608.14,608.14,895.5,608.14,1250M1767.27,582.69a150,150,0,1,0,150.06-149.94h-0.06a150.07,150.07,0,0,0-150,149.94M745,2267.47c-121.87-5.55-188.11-25.85-232.13-43-58.36-22.72-100-49.78-143.78-93.5s-70.88-85.32-93.5-143.68c-17.16-44-37.46-110.26-43-232.13-6.06-131.76-7.27-171.34-7.27-505.15s1.31-373.28,7.27-505.15c5.55-121.87,26-188,43-232.13,22.72-58.36,49.78-100,93.5-143.78s85.32-70.88,143.78-93.5c44-17.16,110.26-37.46,232.13-43,131.76-6.06,171.34-7.27,505-7.27s373.28,1.31,505.15,7.27c121.87,5.55,188,26,232.13,43,58.36,22.62,100,49.78,143.78,93.5s70.78,85.42,93.5,143.78c17.16,44,37.46,110.26,43,232.13,6.06,131.87,7.27,171.34,7.27,505.15s-1.21,373.28-7.27,505.15c-5.55,121.87-25.95,188.11-43,232.13-22.72,58.36-49.78,100-93.5,143.68s-85.42,70.78-143.78,93.5c-44,17.16-110.26,37.46-232.13,43-131.76,6.06-171.34,7.27-505.15,7.27s-373.28-1.21-505-7.27M734.65,7.57c-133.07,6.06-224,27.16-303.41,58.06C349,97.54,279.38,140.35,209.81,209.81S97.54,349,65.63,431.24c-30.9,79.46-52,170.34-58.06,303.41C1.41,867.93,0,910.54,0,1250s1.41,382.07,7.57,515.35c6.06,133.08,27.16,223.95,58.06,303.41,31.91,82.19,74.62,152,144.18,221.43S349,2402.37,431.24,2434.37c79.56,30.9,170.34,52,303.41,58.06C868,2498.49,910.54,2500,1250,2500s382.07-1.41,515.35-7.57c133.08-6.06,223.95-27.16,303.41-58.06,82.19-32,151.86-74.72,221.43-144.18s112.18-139.24,144.18-221.43c30.9-79.46,52.1-170.34,58.06-303.41,6.06-133.38,7.47-175.89,7.47-515.35s-1.41-382.07-7.47-515.35c-6.06-133.08-27.16-224-58.06-303.41-32-82.19-74.72-151.86-144.18-221.43S2150.95,97.54,2068.86,65.63c-79.56-30.9-170.44-52.1-303.41-58.06C1632.17,1.51,1589.56,0,1250.1,0S868,1.41,734.65,7.57" fill="url(#ig-grad-a)"/><path d="M833.4,1250c0-230.11,186.49-416.7,416.6-416.7s416.7,186.59,416.7,416.7-186.59,416.7-416.7,416.7S833.4,1480.11,833.4,1250m-225.26,0c0,354.5,287.36,641.86,641.86,641.86S1891.86,1604.5,1891.86,1250,1604.5,608.14,1250,608.14,608.14,895.5,608.14,1250M1767.27,582.69a150,150,0,1,0,150.06-149.94h-0.06a150.07,150.07,0,0,0-150,149.94M745,2267.47c-121.87-5.55-188.11-25.85-232.13-43-58.36-22.72-100-49.78-143.78-93.5s-70.88-85.32-93.5-143.68c-17.16-44-37.46-110.26-43-232.13-6.06-131.76-7.27-171.34-7.27-505.15s1.31-373.28,7.27-505.15c5.55-121.87,26-188,43-232.13,22.72-58.36,49.78-100,93.5-143.78s85.32-70.88,143.78-93.5c44-17.16,110.26-37.46,232.13-43,131.76-6.06,171.34-7.27,505-7.27s373.28,1.31,505.15,7.27c121.87,5.55,188,26,232.13,43,58.36,22.62,100,49.78,143.78,93.5s70.78,85.42,93.5,143.78c17.16,44,37.46,110.26,43,232.13,6.06,131.87,7.27,171.34,7.27,505.15s-1.21,373.28-7.27,505.15c-5.55,121.87-25.95,188.11-43,232.13-22.72,58.36-49.78,100-93.5,143.68s-85.42,70.78-143.78,93.5c-44,17.16-110.26,37.46-232.13,43-131.76,6.06-171.34,7.27-505.15,7.27s-373.28-1.21-505-7.27M734.65,7.57c-133.07,6.06-224,27.16-303.41,58.06C349,97.54,279.38,140.35,209.81,209.81S97.54,349,65.63,431.24c-30.9,79.46-52,170.34-58.06,303.41C1.41,867.93,0,910.54,0,1250s1.41,382.07,7.57,515.35c6.06,133.08,27.16,223.95,58.06,303.41,31.91,82.19,74.62,152,144.18,221.43S349,2402.37,431.24,2434.37c79.56,30.9,170.34,52,303.41,58.06C868,2498.49,910.54,2500,1250,2500s382.07-1.41,515.35-7.57c133.08-6.06,223.95-27.16,303.41-58.06,82.19-32,151.86-74.72,221.43-144.18s112.18-139.24,144.18-221.43c30.9-79.46,52.1-170.34,58.06-303.41,6.06-133.38,7.47-175.89,7.47-515.35s-1.41-382.07-7.47-515.35c-6.06-133.08-27.16-224-58.06-303.41-32-82.19-74.72-151.86-144.18-221.43S2150.95,97.54,2068.86,65.63c-79.56-30.9-170.44-52.1-303.41-58.06C1632.17,1.51,1589.56,0,1250.1,0S868,1.41,734.65,7.57" fill="url(#ig-grad-b)"/></symbol>
+<symbol id="i-youtube" viewBox="0 0 256 180"><path fill="red" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134"/><path fill="#fff" d="m102.421 128.06l66.328-38.418l-66.328-38.418z"/></symbol>
+<symbol id="i-x" viewBox="0 0 512 512"><path fill="currentColor" d="M389.2 48h70.6L305.6 224.2L487 464H345L233.7 318.6L106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9zm-24.8 373.8h39.1L151.1 88h-42z"/></symbol>
+<symbol id="i-reddit" viewBox="0 0 256 256"><circle cx="128" cy="128" r="128" fill="#ff4500"/><path fill="#fff" d="M213.15 129.22c0-10.376-8.391-18.617-18.617-18.617a18.74 18.74 0 0 0-12.97 5.189c-12.818-9.157-30.368-15.107-49.9-15.87l8.544-39.981l27.773 5.95c.307 7.02 6.104 12.667 13.278 12.667c7.324 0 13.275-5.95 13.275-13.278c0-7.324-5.95-13.275-13.275-13.275c-5.188 0-9.768 3.052-11.904 7.478l-30.976-6.562c-.916-.154-1.832 0-2.443.458c-.763.458-1.22 1.22-1.371 2.136l-9.464 44.558c-19.837.612-37.692 6.562-50.662 15.872a18.74 18.74 0 0 0-12.971-5.188c-10.377 0-18.617 8.391-18.617 18.617c0 7.629 4.577 14.037 10.988 16.939a33.6 33.6 0 0 0-.458 5.646c0 28.686 33.42 52.036 74.621 52.036c41.202 0 74.622-23.196 74.622-52.036a35 35 0 0 0-.458-5.646c6.408-2.902 10.985-9.464 10.985-17.093M85.272 142.495c0-7.324 5.95-13.275 13.278-13.275c7.324 0 13.275 5.95 13.275 13.275s-5.95 13.278-13.275 13.278c-7.327.15-13.278-5.953-13.278-13.278m74.317 35.251c-9.156 9.157-26.553 9.768-31.588 9.768c-5.188 0-22.584-.765-31.59-9.768c-1.371-1.373-1.371-3.51 0-4.883c1.374-1.371 3.51-1.371 4.884 0c5.8 5.8 18.008 7.782 26.706 7.782s21.058-1.983 26.704-7.782c1.374-1.371 3.51-1.371 4.884 0c1.22 1.373 1.22 3.51 0 4.883m-2.443-21.822c-7.325 0-13.275-5.95-13.275-13.275s5.95-13.275 13.275-13.275c7.327 0 13.277 5.95 13.277 13.275c0 7.17-5.95 13.275-13.277 13.275"/></symbol>
+<symbol id="i-telegram" viewBox="0 0 256 256"><defs><linearGradient id="tg-grad" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2aabee"/><stop offset="100%" stop-color="#229ed9"/></linearGradient></defs><path fill="url(#tg-grad)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.04 128.04 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51s-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0"/><path fill="#fff" d="M57.94 126.648q55.98-24.384 74.64-32.152c35.56-14.786 42.94-17.354 47.76-17.441c1.06-.017 3.42.245 4.96 1.49c1.28 1.05 1.64 2.47 1.82 3.467c.16.996.38 3.266.2 5.038c-1.92 20.24-10.26 69.356-14.5 92.026c-1.78 9.592-5.32 12.808-8.74 13.122c-7.44.684-13.08-4.912-20.28-9.63c-11.26-7.386-17.62-11.982-28.56-19.188c-12.64-8.328-4.44-12.906 2.76-20.386c1.88-1.958 34.64-31.748 35.26-34.45c.08-.338.16-1.598-.6-2.262c-.74-.666-1.84-.438-2.64-.258c-1.14.256-19.12 12.152-54 35.686c-5.1 3.508-9.72 5.218-13.88 5.128c-4.56-.098-13.36-2.584-19.9-4.708c-8-2.606-14.38-3.984-13.82-8.41c.28-2.304 3.46-4.662 9.52-7.072"/></symbol>
+</defs>
+</svg>
+
+<div class="wmf-wrap">
+<div class="wmf-grid">
+<div class="wmf-brand-col">
+<a aria-label="WonderMayank home" class="wmf-brand" href="https://wondermayank.in/">
+<span class="wmf-mark"><img alt="WonderMayank logo" decoding="async" height="36" loading="lazy" src="assets/favicon.svg" width="36"></span>
+<span class="wmf-brand-text">
+<span class="wmf-brand-name">Wonder<span class="wmf-accent">Mayank</span></span>
+<span class="wmf-brand-by">Web Developer &amp; Creator</span>
+</span>
+</a>
+<p class="wmf-desc">Free project tools, vibecoding experiments and exam-prep resources for Indian students.</p>
+<a aria-label="Meet Tiny and Byte, the Wondermayank mascots" class="wmf-mascot" href="https://wondermayank.in/mascot/">
+<img alt="Tiny and Byte, the Wondermayank mascots" decoding="async" height="40" loading="lazy" src="https://wondermayank.in/mascot/img/duo-thumb.webp" width="72">
+<span><b>Meet Tiny &amp; Byte</b><small>Our mascots</small></span>
+</a>
+<div class="wmf-social">
+<div>
+<div class="wmf-social-label">Wondermayank</div>
+<div class="wmf-social-row">
+<a aria-label="Wondermayank on Instagram" class="wmf-social-btn" href="https://www.instagram.com/wondermayank" rel="noopener noreferrer" target="_blank" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+<a aria-label="Wondermayank on YouTube" class="wmf-social-btn" href="https://www.youtube.com/@wondermayank" rel="noopener noreferrer" target="_blank" title="YouTube"><svg aria-hidden="true"><use href="#i-youtube"></use></svg></a>
+<a aria-label="Wondermayank on X" class="wmf-social-btn" href="https://x.com/wondermayankx" rel="noopener noreferrer" target="_blank" title="X"><svg aria-hidden="true"><use href="#i-x"></use></svg></a>
+<a aria-label="Wondermayank on Reddit" class="wmf-social-btn" href="https://www.reddit.com/user/wondermayankx" rel="noopener noreferrer" target="_blank" title="Reddit"><svg aria-hidden="true"><use href="#i-reddit"></use></svg></a>
+<a aria-label="Wondermayank on Telegram" class="wmf-social-btn" href="https://t.me/wondermayank" rel="noopener noreferrer" target="_blank" title="Telegram"><svg aria-hidden="true"><use href="#i-telegram"></use></svg></a>
+</div>
+</div>
+<div>
+<div class="wmf-social-label">ThunderStudy</div>
+<div class="wmf-social-row">
+<a aria-label="ThunderStudy on Instagram" class="wmf-social-btn" href="https://www.instagram.com/thunderstudyx" rel="noopener noreferrer" target="_blank" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+<a aria-label="ThunderStudy on YouTube" class="wmf-social-btn" href="https://www.youtube.com/@thunderstudy_official" rel="noopener noreferrer" target="_blank" title="YouTube"><svg aria-hidden="true"><use href="#i-youtube"></use></svg></a>
+<a aria-label="ThunderStudy on X" class="wmf-social-btn" href="https://x.com/thunderstudyx" rel="noopener noreferrer" target="_blank" title="X"><svg aria-hidden="true"><use href="#i-x"></use></svg></a>
+<a aria-label="ThunderStudy on Reddit" class="wmf-social-btn" href="https://www.reddit.com/user/thunderstudyx" rel="noopener noreferrer" target="_blank" title="Reddit"><svg aria-hidden="true"><use href="#i-reddit"></use></svg></a>
+<a aria-label="ThunderStudy on Telegram" class="wmf-social-btn" href="https://t.me/thunderstudy" rel="noopener noreferrer" target="_blank" title="Telegram"><svg aria-hidden="true"><use href="#i-telegram"></use></svg></a>
+</div>
+</div>
+</div>
+</div>
+<nav aria-label="ThunderStudy">
+<h2 class="wmf-title">ThunderStudy</h2>
+<ul class="wmf-links">
+<li><a href="https://thunderstudy.indevs.in/">ThunderStudy</a></li>
+<li><a href="https://thundertest.indevs.in/">CBT Mock</a></li>
+<li><a aria-label="ThunderStudy blog" href="https://blog.thunderstudy.indevs.in/">Blog</a></li>
+<li><a aria-label="WonderSVG home" href="https://ai.thunderstudy.indevs.in/">AI</a></li>
+</ul>
+</nav>
+<nav aria-label="Support">
+<h2 class="wmf-title">Support</h2>
+<ul class="wmf-links">
+<li><a aria-label="Wondermayank FAQ" href="https://wondermayank.in/faq">FAQ</a></li>
+<li><a aria-label="Email Wondermayank" href="https://wondermayank.in/mail">Mail</a></li>
+<li><a href="https://wondermayank.in/contact">Contact</a></li>
+<li><a href="https://wondermayank.in/copyright">Copyright</a></li>
+<li><a href="https://wondermayank.in/legal">Legal</a></li>
+</ul>
+</nav>
+<nav aria-label="wondermayank">
+<h2 class="wmf-title">wondermayank</h2>
+<ul class="wmf-links">
+<li><a href="https://make.wondermayank.in/">Vibecoding</a></li>
+<li><a href="https://project.wondermayank.in/">Useful Projects</a></li>
+<li><a href="https://wondermayank.in/">Portfolio</a></li>
+<li><a href="https://wondermayank.in/about">About</a></li>
+<li><a href="https://wondermayank.in/new">New</a></li>
+<li><a href="https://wondermayank.in/mascot/">Mascot</a></li>
+<li><a aria-label="Wondermayank blog" href="https://blog.wondermayank.indevs.in/">Blog</a></li>
+</ul>
+</nav>
+</div>
+</div>
+<div class="wmf-bottom">
+<div class="wmf-wrap wmf-bottom-inner">
+<div class="wmf-copy">&copy; 2026 WonderMayank. All rights reserved.</div>
+<nav aria-label="Legal" class="wmf-legal">
+<a href="https://wondermayank.in/cookies">Cookies</a>
+<a href="https://wondermayank.in/terms">Terms</a>
+<a href="https://wondermayank.in/privacy">Privacy</a>
+<a href="https://wondermayank.in/disclaimer">Disclaimer</a>
+<a href="https://wondermayank.in/sitemap">Sitemap</a>
+</nav>
+</div>
+</div>
+</footer>
+
+<nav class="dock" aria-label="Quick tools"><div class="dock-bar"><span class="dock-indicator" aria-hidden="true"></span><a class="dock-btn" href="index.html" data-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a><a class="dock-btn" href="svg.html" data-label="Logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></a><a class="dock-btn" href="vector.html" data-label="Vector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></a><a class="dock-btn" href="animator.html" data-label="Animate" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></a><a class="dock-btn" href="brand-kit.html" data-label="Brand Kit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></a><a class="dock-btn" href="sticker-maker.html" data-label="Sticker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9Z"/><path d="M15 3v6h6"/></svg></a><a class="dock-btn" href="logo-form-shader.html" data-label="3D Shader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg></a></div></nav>
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="m7 13 5-5 5 5M7 19l5-5 5 5"/></svg></a>
+<div class="toast" id="toast"></div>
+
+<script src="assets/clay-shell.js"></script>
+<script src="assets/svg-tools.js"></script>
+<script>
+const STYLES = [
+  { id: 'thread-stitch', name: '1. Thread Making Logo', featured: true, mode: 'thread' },
+  { id: 'style-make',    name: '2. Style Making Logo',  featured: true, mode: 'stylemake' },
+  { id: 'draw-on',       name: '3. Ink Draw-On',        featured: true, mode: 'draw' },
+  { id: 'blueprint',     name: '4. Blueprint Build',    featured: true, mode: 'blueprint' },
+  { id: 'neon-trace',    name: '5. Neon Laser Trace',   featured: true, mode: 'neon' },
+  { id: 'sketch-etch',   name: '6. Pencil Sketch',      mode: 'sketch' },
+  { id: 'pulse',         name: '7. Pulse',              kf: '0%,100%{transform:scale(1)}50%{transform:scale(1.1)}' },
+  { id: 'breathe',       name: '8. Breathe Glow',       kf: '0%,100%{transform:scale(.96);filter:drop-shadow(0 0 0 transparent)}50%{transform:scale(1.06);filter:drop-shadow(0 0 14px __ACC__)}' },
+  { id: 'float',         name: '9. Levitate Float',     kf: '0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}' },
+  { id: 'spin',          name: '10. Orbit Spin',        kf: '0%{transform:rotate(0)}100%{transform:rotate(360deg)}' },
+  { id: 'swing',         name: '11. Pendulum Swing',    kf: '0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}' },
+  { id: 'bounce',        name: '12. Elastic Bounce',    kf: '0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}60%{transform:translateY(-6px)}' },
+  { id: 'pop-stagger',   name: '13. Stagger Pop-In',    kf: '0%{opacity:0;transform:scale(.35)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}' },
+  { id: 'rubber',        name: '14. Rubber Band',       kf: '0%,100%{transform:scale(1,1)}30%{transform:scale(1.18,.84)}45%{transform:scale(.86,1.14)}65%{transform:scale(1.06,.95)}' },
+  { id: 'jello',         name: '15. Jello Wobble',      kf: '0%,100%{transform:skew(0)}30%{transform:skew(-10deg,-4deg)}50%{transform:skew(8deg,3deg)}75%{transform:skew(-4deg,-1deg)}' },
+  { id: 'heartbeat',     name: '16. Heartbeat',         kf: '0%,100%{transform:scale(1)}14%{transform:scale(1.16)}28%{transform:scale(1)}42%{transform:scale(1.12)}' },
+  { id: 'glitch',        name: '17. Cyber Glitch',      kf: '0%,88%,100%{transform:translate(0);filter:none}90%{transform:translate(-4px,2px);filter:hue-rotate(90deg)}94%{transform:translate(4px,-2px);filter:hue-rotate(-90deg)}' },
+  { id: 'flicker',       name: '18. Neon Flicker',      kf: '0%,19%,21%,23%,25%,54%,56%,100%{opacity:1;filter:drop-shadow(0 0 10px __ACC__)}20%,24%,55%{opacity:.35;filter:none}' },
+  { id: 'shimmer',       name: '19. Shimmer Flash',     kf: '0%,100%{filter:brightness(1)}50%{filter:brightness(1.45) contrast(1.15)}' },
+  { id: 'wave-skew',     name: '20. Liquid Wave',       kf: '0%,100%{transform:skewX(0) scaleY(1)}50%{transform:skewX(6deg) scaleY(.94)}' },
+  { id: 'flip-x',        name: '21. 3D Flip X',         kf: '0%{transform:perspective(400px) rotateX(0)}50%{transform:perspective(400px) rotateX(180deg)}100%{transform:perspective(400px) rotateX(360deg)}' },
+  { id: 'flip-y',        name: '22. 3D Flip Y',         kf: '0%{transform:perspective(400px) rotateY(0)}50%{transform:perspective(400px) rotateY(180deg)}100%{transform:perspective(400px) rotateY(360deg)}' },
+  { id: 'zoom-reveal',   name: '23. Zoom Reveal',       kf: '0%{opacity:0;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}' },
+  { id: 'slide-up',      name: '24. Slide & Settle',    kf: '0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:translateY(0)}' },
+  { id: 'wipe-diag',     name: '25. Diagonal Wipe',     kf: '0%{clip-path:polygon(0 0,0 0,0 0)}100%{clip-path:polygon(0 0,200% 0,200% 200%,0 200%)}' },
+  { id: 'iris-open',     name: '26. Iris Circle Open',  kf: '0%{clip-path:circle(0% at 50% 50%)}100%{clip-path:circle(85% at 50% 50%)}' },
+  { id: 'radar-ping',    name: '27. Radar Ripple',      kf: '0%{transform:scale(.82);opacity:.5;filter:drop-shadow(0 0 0 __ACC__)}50%{transform:scale(1.06);opacity:1;filter:drop-shadow(0 0 18px __ACC__)}100%{transform:scale(.82);opacity:.5}' },
+  { id: 'assemble',      name: '28. Scatter Assemble',  kf: '0%{opacity:0;transform:translate(-18px,16px) rotate(-18deg) scale(.6)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}' },
+  { id: 'hue-shift',     name: '29. Spectrum Hue',      kf: '0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}' },
+  { id: 'tilt-3d',       name: '30. 3D Perspective Tilt', kf: '0%,100%{transform:perspective(500px) rotateY(-14deg) rotateX(6deg)}50%{transform:perspective(500px) rotateY(14deg) rotateX(-6deg)}' }
+];
+
+const $ = id => document.getElementById(id);
+let activeStyle = STYLES[0];
+let fileName = 'animated-logo';
+let finalAnimatedSvg = '';
+
+function renderStyleButtons() {
+  $('stylesGrid').innerHTML = STYLES.map(s => `
+    <button type="button" class="style-btn ${s.featured ? 'featured' : ''} ${s.id === activeStyle.id ? 'active' : ''}" data-sid="${s.id}">${s.name}</button>
+  `).join('');
+  $('stylesGrid').querySelectorAll('.style-btn').forEach(b => b.addEventListener('click', () => {
+    activeStyle = STYLES.find(x => x.id === b.dataset.sid) || STYLES[0];
+    $('stylesGrid').querySelectorAll('.style-btn').forEach(x => x.classList.toggle('active', x === b));
+    $('styleBadge').textContent = activeStyle.name;
+    buildAnimation();
+  }));
+}
+
+function getShapeLength(el) {
+  try {
+    if (typeof el.getTotalLength === 'function') return Math.ceil(el.getTotalLength());
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'rect') {
+      const w = parseFloat(el.getAttribute('width') || 0), h = parseFloat(el.getAttribute('height') || 0);
+      return Math.ceil(2 * (w + h));
+    }
+    if (tag === 'circle') return Math.ceil(2 * Math.PI * parseFloat(el.getAttribute('r') || 10));
+  } catch (e) {}
+  return 420;
+}
+
+function buildAnimation() {
+  const raw = SvgTools.normalizeSvg($('srcInput').value);
+  if (!raw) return;
+  const dur = parseFloat($('optDur').value) || 2.6;
+  const stag = parseFloat($('optStag').value) || 0.18;
+  const ease = $('optEase').value;
+  const loop = $('optLoop').value;
+  const trig = $('optTrigger').value;
+  const acc = $('optThreadColor').value || '#70A1FC';
+  $('lblDur').textContent = dur.toFixed(1) + 's';
+  $('lblStag').textContent = stag.toFixed(2) + 's';
+
+  const host = $('animHost');
+  host.innerHTML = raw;
+  const svgEl = host.querySelector('svg');
+  if (!svgEl) return;
+
+  const shapes = Array.from(svgEl.querySelectorAll('path, circle, rect, polygon, polyline, ellipse, line'));
+  const lengths = shapes.map(getShapeLength);
+
+  const doc = new DOMParser().parseFromString(raw, 'image/svg+xml');
+  const outEl = doc.documentElement;
+  outEl.classList.add('wm-anim-root');
+  const outShapes = Array.from(outEl.querySelectorAll('path, circle, rect, polygon, polyline, ellipse, line'));
+  const hoverPrefix = trig === 'hover' ? '.wm-anim-root:hover ' : '.wm-anim-root ';
+
+  let css = '';
+  if (activeStyle.mode) {
+    /* Special multi-stage procedural showcase animations (Thread, Style-Making, Draw-On, Blueprint, Neon, Sketch) */
+    outShapes.forEach((el, idx) => {
+      const len = lengths[idx] || 420;
+      const origFill = el.getAttribute('fill') || '#111827';
+      const delay = (idx * stag).toFixed(2);
+      el.classList.add('wm-p-' + idx);
+      el.setAttribute('data-orig-fill', origFill);
+      if (activeStyle.mode === 'thread') {
+        css += `${hoverPrefix}.wm-p-${idx}{stroke:${acc};stroke-width:2.5;stroke-linecap:round;stroke-dasharray:8 5 ${len};stroke-dashoffset:${len};animation:wmThread${idx} ${dur}s ${ease} ${delay}s ${loop};}\n`;
+        css += `@keyframes wmThread${idx}{0%{stroke-dashoffset:${len};fill-opacity:0;stroke-dasharray:6 5}60%{stroke-dashoffset:0;fill-opacity:0;stroke-dasharray:6 5}85%{stroke-dasharray:${len} 0;fill-opacity:0.9}100%{stroke-dashoffset:0;stroke:${origFill === 'none' ? acc : origFill};fill-opacity:1;stroke-dasharray:${len} 0}}\n`;
+      } else if (activeStyle.mode === 'stylemake') {
+        css += `${hoverPrefix}.wm-p-${idx}{stroke:${acc};stroke-width:2;stroke-dasharray:${len};stroke-dashoffset:${len};transform-origin:center;animation:wmStyleMake${idx} ${dur}s ${ease} ${delay}s ${loop};}\n`;
+        css += `@keyframes wmStyleMake${idx}{0%{stroke-dashoffset:${len};fill-opacity:0;transform:scale(.92)}38%{stroke-dashoffset:0;fill-opacity:0;stroke:${acc};transform:scale(.97)}65%{stroke-dashoffset:0;fill-opacity:1;stroke:${acc};filter:saturate(1.2);transform:scale(1.03)}100%{stroke-dashoffset:0;fill-opacity:1;stroke:transparent;filter:none;transform:scale(1)}}\n`;
+      } else if (activeStyle.mode === 'blueprint') {
+        css += `${hoverPrefix}.wm-p-${idx}{stroke:#38BDF8;stroke-width:1.8;stroke-dasharray:${len};stroke-dashoffset:${len};animation:wmBlue${idx} ${dur}s ${ease} ${delay}s ${loop};}\n`;
+        css += `@keyframes wmBlue${idx}{0%{stroke-dashoffset:${len};fill:#38BDF822}55%{stroke-dashoffset:0;fill:#38BDF844}100%{stroke-dashoffset:0;fill:${origFill};stroke:transparent}}\n`;
+      } else if (activeStyle.mode === 'neon') {
+        css += `${hoverPrefix}.wm-p-${idx}{stroke:${acc};stroke-width:2.6;stroke-dasharray:${len};stroke-dashoffset:${len};animation:wmNeon${idx} ${dur}s ${ease} ${delay}s ${loop};}\n`;
+        css += `@keyframes wmNeon${idx}{0%{stroke-dashoffset:${len};fill-opacity:0;filter:drop-shadow(0 0 2px ${acc})}55%{stroke-dashoffset:0;fill-opacity:0.25;filter:drop-shadow(0 0 12px ${acc})}100%{stroke-dashoffset:0;fill-opacity:1;filter:drop-shadow(0 0 5px ${acc})}}\n`;
+      } else if (activeStyle.mode === 'sketch') {
+        css += `${hoverPrefix}.wm-p-${idx}{stroke:currentColor;stroke-width:1.6;stroke-dasharray:4 4;stroke-dashoffset:${len};animation:wmSketch${idx} ${dur}s ${ease} ${delay}s ${loop};}\n`;
+        css += `@keyframes wmSketch${idx}{0%{stroke-dashoffset:${len};fill-opacity:0}55%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1;stroke-dasharray:${len} 0;stroke:transparent}}\n`;
+      } else {
+        css += `${hoverPrefix}.wm-p-${idx}{stroke:${acc};stroke-width:2;stroke-dasharray:${len};stroke-dashoffset:${len};animation:wmDraw${idx} ${dur}s ${ease} ${delay}s ${loop};}\n`;
+        css += `@keyframes wmDraw${idx}{0%{stroke-dashoffset:${len};fill-opacity:0}55%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1;stroke:transparent}}\n`;
+      }
+    });
+  } else {
+    const kfBody = activeStyle.kf.replace(/__ACC__/g, acc);
+    css += `@keyframes wmAnim{${kfBody}}\n`;
+    outShapes.forEach((el, idx) => {
+      el.classList.add('wm-p-' + idx);
+      const delay = (idx * stag).toFixed(2);
+      css += `${hoverPrefix}.wm-p-${idx}{transform-box:fill-box;transform-origin:center;animation:wmAnim ${dur}s ${ease} ${delay}s ${loop};}\n`;
+    });
+  }
+
+  const styleNode = doc.createElementNS('http://www.w3.org/2000/svg', 'style');
+  styleNode.textContent = '\n' + css;
+  outEl.insertBefore(styleNode, outEl.firstChild);
+
+  finalAnimatedSvg = new XMLSerializer().serializeToString(outEl);
+  host.innerHTML = finalAnimatedSvg;
+  $('outSvg').value = finalAnimatedSvg;
+}
+
+function replayAnim() { buildAnimation(); }
+function loadSample(k) { $('srcInput').value = SvgTools.SAMPLES[k] || SvgTools.SAMPLES.thunder; fileName = k + '-animated'; buildAnimation(); }
+function setBg(bg, btn) {
+  btn.parentElement.querySelectorAll('.mini-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  $('stageBox').style.background = bg === 'grid' ? 'conic-gradient(rgba(128,128,128,.08) 25%,transparent 0 50%,rgba(128,128,128,.08) 0 75%,transparent 0) 0 0/24px 24px' : bg;
+}
+function downloadAnimatedSvg() { SvgTools.downloadText(finalAnimatedSvg, fileName + '.svg', 'image/svg+xml'); SvgTools.toast('Downloaded ' + fileName + '.svg'); }
+function copyAnimatedSvg() { navigator.clipboard.writeText(finalAnimatedSvg); SvgTools.toast('Copied Animated SVG'); }
+function copyCssOnly() {
+  const m = finalAnimatedSvg.match(/<style>([\s\S]*?)<\/style>/);
+  if (m) { navigator.clipboard.writeText(m[1].trim()); SvgTools.toast('Copied CSS Keyframes'); }
+}
+
+async function recordWebM() {
+  const svgEl = $('animHost').querySelector('svg');
+  if (!svgEl || typeof MediaRecorder === 'undefined') { SvgTools.toast('WebM recording not supported in this browser'); return; }
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  const stream = c.captureStream(30);
+  const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    SvgTools.downloadBlob(new Blob(chunks, { type: 'video/webm' }), fileName + '.webm');
+    SvgTools.toast('Downloaded ' + fileName + '.webm');
+  };
+  SvgTools.toast('Recording animation...');
+  rec.start();
+  const durMs = Math.min(5000, Math.round((parseFloat($('optDur').value) || 2.5) * 1000));
+  const t0 = performance.now();
+  (function step() {
+    const snap = new XMLSerializer().serializeToString(svgEl);
+    const img = new Image();
+    const u = URL.createObjectURL(new Blob([snap], { type: 'image/svg+xml;charset=utf-8' }));
+    img.onload = () => {
+      ctx.clearRect(0, 0, 512, 512);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 512, 512);
+      ctx.drawImage(img, 48, 48, 416, 416);
+      URL.revokeObjectURL(u);
+    };
+    img.src = u;
+    if (performance.now() - t0 < durMs) requestAnimationFrame(step);
+    else rec.stop();
+  })();
+}
+
+['srcInput','optDur','optStag','optThreadColor','optEase','optLoop','optTrigger'].forEach(id => $(id).addEventListener('input', buildAnimation));
+SvgTools.bindSvgUpload($('svgFile'), null, (svg, nm) => { $('srcInput').value = svg; fileName = nm + '-animated'; buildAnimation(); });
+
+renderStyleButtons();
+const incoming = SvgTools.readIncoming('wm_animator');
+if (incoming) { $('srcInput').value = incoming.svg; fileName = incoming.name + '-animated'; buildAnimation(); }
+else loadSample('thunder');
+</script>
+</body>
+</html>

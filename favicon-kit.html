@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Favicon &amp; App Icon Pack Generator (ICO, PNG, PWA ZIP) | WonderSVG</title>
+<meta name="description" content="Convert any SVG into a complete Favicon &amp; PWA App Icon pack: favicon.ico, favicon.svg, 180px Apple Touch, 192px/512px PWA icons, manifest.json, and HTML tags in one ZIP." />
+<meta name="author" content="wondermayank" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://svg.wondermayank.in/favicon-kit.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"WonderSVG Favicon & App Icon Pack Generator","url":"https://svg.wondermayank.in/favicon-kit.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<meta name="theme-color" id="metaTheme" content="#70A1FC">
+<meta name="color-scheme" id="metaScheme" content="light">
+<meta name="darkreader-lock">
+<script>
+(function(){var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s;else if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark';}catch(e){}
+document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.toggle('dark',t==='dark');
+var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='dark'?'#9A7AFB':'#70A1FC');
+var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})();
+</script>
+<link rel="stylesheet" href="assets/clay-shell.css" />
+<link rel="manifest" href="manifest.json" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.studio-shell{display:grid;grid-template-columns:1fr 350px;gap:1.25rem;padding:1.5rem 1.75rem 3rem;min-height:calc(100vh - 76px);align-items:start}
+@media(min-width:1024px){.studio-shell{padding-left:calc(var(--side-rail) + 1.75rem)}}
+@media(max-width:980px){.studio-shell{grid-template-columns:1fr}}
+.stage-col{display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+.hero-bar{padding:1.2rem 1.4rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.hero-bar h1{font-size:1.4rem;color:var(--ink)}.hero-bar p{font-size:0.86rem;color:var(--muted)}
+.panel-card{padding:1.25rem;display:flex;flex-direction:column;gap:1rem;min-width:0}
+.pill-btn{height:38px;padding:0 1rem;border-radius:999px;font-size:0.8rem;font-weight:700;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.icons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.85rem}
+.icon-tile{padding:1rem;border-radius:16px;background:var(--canvas);border:1px solid var(--hairline-strong);display:flex;flex-direction:column;align-items:center;gap:0.5rem;text-align:center}
+.icon-tile canvas{border-radius:12px;max-width:100%;box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.icon-tile span{font-size:0.75rem;font-weight:700;color:var(--ink)}
+.icon-tile small{font-size:0.7rem;color:var(--muted)}
+.browser-tab{display:inline-flex;align-items:center;gap:0.55rem;padding:0.55rem 1rem;border-radius:12px 12px 0 0;background:var(--canvas-deep);border:1px solid var(--hairline-strong);font-size:0.8rem;font-weight:600;color:var(--ink);width:fit-content}
+.browser-tab canvas{width:18px;height:18px;border-radius:3px}
+.right-panel{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--e-md);padding:1.1rem;display:flex;flex-direction:column;gap:0.9rem;position:sticky;top:90px}
+@media(max-width:980px){.right-panel{position:static}}
+.rp-sec{display:flex;flex-direction:column;gap:0.45rem;padding-bottom:0.8rem;border-bottom:1px solid var(--hairline)}
+.rp-sec:last-child{border-bottom:0;padding-bottom:0}
+.rp-sec h3{font-size:0.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.rp-input,.rp-textarea{width:100%;padding:0.48rem 0.65rem;border-radius:10px;border:1px solid var(--hairline-strong);background:var(--canvas);color:var(--ink);font:inherit;font-size:0.8rem}
+.rp-textarea{min-height:82px;font-family:ui-monospace,Consolas,monospace;font-size:0.73rem;resize:vertical}
+.mini-btn{padding:0.4rem 0.65rem;border-radius:10px;font-size:0.74rem;font-weight:700;background:var(--canvas-deep);color:var(--ink);border:1px solid var(--hairline-strong);cursor:pointer}
+.code-box{width:100%;min-height:130px;padding:0.85rem;border-radius:14px;border:1px solid var(--hairline-strong);background:var(--canvas-deep);color:var(--ink);font-family:ui-monospace,Consolas,monospace;font-size:0.75rem;line-height:1.45;resize:vertical}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--canvas);padding:0.7rem 1.4rem;border-radius:999px;font-size:0.85rem;font-weight:600;opacity:0;pointer-events:none;transition:all 0.2s ease;z-index:300}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div class="loader-blob"></div></div>
+<header class="nav" id="top"><div class="wrap"><a class="brand" href="index.html"><span class="brand-mark"><img alt="WonderSVG logo" height="32" src="assets/favicon.svg" width="32"/></span><span class="brand-text"><span class="brand-name">Wonder<span class="brand-accent">SVG</span></span><span class="brand-by">by wondermayank</span></span></a><div class="nav-right"><button aria-label="Toggle dark mode" class="theme-btn" id="themeBtn"><svg fill="none" id="themeIconSun" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4"></path><path d="M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7"></path><path d="M2.5 12h2.4M19.1 12h2.4"></path><path d="M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"></path></svg><svg fill="none" id="themeIconMoon" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"></path></svg></button><button aria-controls="mobileMenu" aria-expanded="false" aria-label="Menu" class="ham-btn" id="hamBtn"><svg aria-hidden="true" class="ham-icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path class="ham-top" d="M3 6h18"></path><path class="ham-mid" d="M3 12h18"></path><path class="ham-bot" d="M3 18h18"></path></svg></button></div></div></header>
+<div class="mobile-menu" id="mobileMenu"></div>
+<aside class="side" id="sideNav" aria-label="SVG Sections"><div class="side-card"><div class="side-head"><span class="side-title">Sections</span><button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-controls="sideNav" aria-label="Show sidebar icons"><svg viewBox="0 0 24 24"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></button></div><nav class="side-scroll" aria-label="SVG Tools"></nav><div class="side-foot"><a class="side-top" href="#top" title="Back to top"><svg viewBox="0 0 24 24"><path d="m7 13 5-5 5 5M7 19l5-5 5 5"/></svg><span class="side-top-text">Back to top</span></a></div></div></aside>
+
+<main class="studio-shell">
+  <div class="stage-col">
+    <div class="hero-bar">
+      <div>
+        <h1>Favicon &amp; PWA App Icon Pack</h1>
+        <p>Generate favicon.ico (16/32/48px), favicon.svg, Apple Touch 180px, PWA 192px/512px, manifest.json &amp; HTML tags in one ZIP.</p>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" class="pill-btn pill-btn-primary" onclick="downloadZip()">Download Favicon Pack (.ZIP)</button>
+        <button type="button" class="pill-btn pill-btn-secondary" onclick="downloadIco()">Download favicon.ico</button>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="browser-tab"><canvas id="tabPrev" width="32" height="32"></canvas><span id="tabTitlePrev">WonderApp - Home</span></div>
+      <div class="icons-grid" id="iconsGrid"></div>
+    </div>
+
+    <div class="panel-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-size:0.98rem;color:var(--ink);">Copy-Paste &lt;head&gt; HTML Tags</h2>
+        <button type="button" class="mini-btn" onclick="navigator.clipboard.writeText($('htmlOut').value);SvgTools.toast('Copied HTML tags')">Copy HTML</button>
+      </div>
+      <textarea id="htmlOut" class="code-box" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <aside class="right-panel">
+    <div class="rp-sec">
+      <h3><span>1. Source SVG</span><button type="button" class="mini-btn" onclick="document.getElementById('svgFile').click()">Upload .SVG</button></h3>
+      <input type="file" id="svgFile" accept=".svg,image/svg+xml" hidden />
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.35rem;">
+        <button type="button" class="mini-btn" onclick="pickSample('thunder')">Thunder</button>
+        <button type="button" class="mini-btn" onclick="pickSample('orbit')">Orbit</button>
+        <button type="button" class="mini-btn" onclick="pickSample('shield')">Shield</button>
+        <button type="button" class="mini-btn" onclick="pickSample('prism')">Prism</button>
+      </div>
+      <textarea id="svgInput" class="rp-textarea" spellcheck="false"></textarea>
+    </div>
+    <div class="rp-sec">
+      <h3><span>2. App Identity &amp; Style</span></h3>
+      <input type="text" id="appName" class="rp-input" value="WonderApp" placeholder="App Name" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;">
+        <label style="font-size:0.76rem;color:var(--ink);display:flex;align-items:center;gap:0.4rem;">BG <input type="color" id="bgCol" value="#ffffff" style="width:32px;height:26px;" /></label>
+        <label style="font-size:0.76rem;color:var(--ink);display:flex;align-items:center;gap:0.4rem;"><input type="checkbox" id="bgTrans" /> Transparent</label>
+      </div>
+      <label style="font-size:0.75rem;color:var(--ink);">Corner Radius (<span id="lblRad">22%</span>)<input type="range" id="optRad" min="0" max="50" value="22" style="width:100%;accent-color:var(--primary);" /></label>
+      <label style="font-size:0.75rem;color:var(--ink);">Padding (<span id="lblPad">14%</span>)<input type="range" id="optPad" min="0" max="32" value="14" style="width:100%;accent-color:var(--primary);" /></label>
+    </div>
+  </aside>
+</main>
+
+<footer class="wmf">
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<defs>
+<symbol id="i-instagram" viewBox="0 0 2500 2500"><defs><radialGradient id="ig-grad-a" cx="332.14" cy="2511.81" r="3263.54" gradientUnits="userSpaceOnUse"><stop offset=".09" stop-color="#fa8f21"/><stop offset=".78" stop-color="#d82d7e"/></radialGradient><radialGradient id="ig-grad-b" cx="1516.14" cy="2623.81" r="2572.12" gradientUnits="userSpaceOnUse"><stop offset=".64" stop-color="#8c3aaa" stop-opacity="0"/><stop offset="1" stop-color="#8c3aaa"/></radialGradient></defs><path d="M833.4,1250c0-230.11,186.49-416.7,416.6-416.7s416.7,186.59,416.7,416.7-186.59,416.7-416.7,416.7S833.4,1480.11,833.4,1250m-225.26,0c0,354.5,287.36,641.86,641.86,641.86S1891.86,1604.5,1891.86,1250,1604.5,608.14,1250,608.14,608.14,895.5,608.14,1250M1767.27,582.69a150,150,0,1,0,150.06-149.94h-0.06a150.07,150.07,0,0,0-150,149.94M745,2267.47c-121.87-5.55-188.11-25.85-232.13-43-58.36-22.72-100-49.78-143.78-93.5s-70.88-85.32-93.5-143.68c-17.16-44-37.46-110.26-43-232.13-6.06-131.76-7.27-171.34-7.27-505.15s1.31-373.28,7.27-505.15c5.55-121.87,26-188,43-232.13,22.72-58.36,49.78-100,93.5-143.78s85.32-70.88,143.78-93.5c44-17.16,110.26-37.46,232.13-43,131.76-6.06,171.34-7.27,505-7.27s373.28,1.31,505.15,7.27c121.87,5.55,188,26,232.13,43,58.36,22.62,100,49.78,143.78,93.5s70.78,85.42,93.5,143.78c17.16,44,37.46,110.26,43,232.13,6.06,131.87,7.27,171.34,7.27,505.15s-1.21,373.28-7.27,505.15c-5.55,121.87-25.95,188.11-43,232.13-22.72,58.36-49.78,100-93.5,143.68s-85.42,70.78-143.78,93.5c-44,17.16-110.26,37.46-232.13,43-131.76,6.06-171.34,7.27-505.15,7.27s-373.28-1.21-505-7.27M734.65,7.57c-133.07,6.06-224,27.16-303.41,58.06C349,97.54,279.38,140.35,209.81,209.81S97.54,349,65.63,431.24c-30.9,79.46-52,170.34-58.06,303.41C1.41,867.93,0,910.54,0,1250s1.41,382.07,7.57,515.35c6.06,133.08,27.16,223.95,58.06,303.41,31.91,82.19,74.62,152,144.18,221.43S349,2402.37,431.24,2434.37c79.56,30.9,170.34,52,303.41,58.06C868,2498.49,910.54,2500,1250,2500s382.07-1.41,515.35-7.57c133.08-6.06,223.95-27.16,303.41-58.06,82.19-32,151.86-74.72,221.43-144.18s112.18-139.24,144.18-221.43c30.9-79.46,52.1-170.34,58.06-303.41,6.06-133.38,7.47-175.89,7.47-515.35s-1.41-382.07-7.47-515.35c-6.06-133.08-27.16-224-58.06-303.41-32-82.19-74.72-151.86-144.18-221.43S2150.95,97.54,2068.86,65.63c-79.56-30.9-170.44-52.1-303.41-58.06C1632.17,1.51,1589.56,0,1250.1,0S868,1.41,734.65,7.57" fill="url(#ig-grad-a)"/><path d="M833.4,1250c0-230.11,186.49-416.7,416.6-416.7s416.7,186.59,416.7,416.7-186.59,416.7-416.7,416.7S833.4,1480.11,833.4,1250m-225.26,0c0,354.5,287.36,641.86,641.86,641.86S1891.86,1604.5,1891.86,1250,1604.5,608.14,1250,608.14,608.14,895.5,608.14,1250M1767.27,582.69a150,150,0,1,0,150.06-149.94h-0.06a150.07,150.07,0,0,0-150,149.94M745,2267.47c-121.87-5.55-188.11-25.85-232.13-43-58.36-22.72-100-49.78-143.78-93.5s-70.88-85.32-93.5-143.68c-17.16-44-37.46-110.26-43-232.13-6.06-131.76-7.27-171.34-7.27-505.15s1.31-373.28,7.27-505.15c5.55-121.87,26-188,43-232.13,22.72-58.36,49.78-100,93.5-143.78s85.32-70.88,143.78-93.5c44-17.16,110.26-37.46,232.13-43,131.76-6.06,171.34-7.27,505-7.27s373.28,1.31,505.15,7.27c121.87,5.55,188,26,232.13,43,58.36,22.62,100,49.78,143.78,93.5s70.78,85.42,93.5,143.78c17.16,44,37.46,110.26,43,232.13,6.06,131.87,7.27,171.34,7.27,505.15s-1.21,373.28-7.27,505.15c-5.55,121.87-25.95,188.11-43,232.13-22.72,58.36-49.78,100-93.5,143.68s-85.42,70.78-143.78,93.5c-44,17.16-110.26,37.46-232.13,43-131.76,6.06-171.34,7.27-505.15,7.27s-373.28-1.21-505-7.27M734.65,7.57c-133.07,6.06-224,27.16-303.41,58.06C349,97.54,279.38,140.35,209.81,209.81S97.54,349,65.63,431.24c-30.9,79.46-52,170.34-58.06,303.41C1.41,867.93,0,910.54,0,1250s1.41,382.07,7.57,515.35c6.06,133.08,27.16,223.95,58.06,303.41,31.91,82.19,74.62,152,144.18,221.43S349,2402.37,431.24,2434.37c79.56,30.9,170.34,52,303.41,58.06C868,2498.49,910.54,2500,1250,2500s382.07-1.41,515.35-7.57c133.08-6.06,223.95-27.16,303.41-58.06,82.19-32,151.86-74.72,221.43-144.18s112.18-139.24,144.18-221.43c30.9-79.46,52.1-170.34,58.06-303.41,6.06-133.38,7.47-175.89,7.47-515.35s-1.41-382.07-7.47-515.35c-6.06-133.08-27.16-224-58.06-303.41-32-82.19-74.72-151.86-144.18-221.43S2150.95,97.54,2068.86,65.63c-79.56-30.9-170.44-52.1-303.41-58.06C1632.17,1.51,1589.56,0,1250.1,0S868,1.41,734.65,7.57" fill="url(#ig-grad-b)"/></symbol>
+<symbol id="i-youtube" viewBox="0 0 256 180"><path fill="red" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134"/><path fill="#fff" d="m102.421 128.06l66.328-38.418l-66.328-38.418z"/></symbol>
+<symbol id="i-x" viewBox="0 0 512 512"><path fill="currentColor" d="M389.2 48h70.6L305.6 224.2L487 464H345L233.7 318.6L106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9zm-24.8 373.8h39.1L151.1 88h-42z"/></symbol>
+<symbol id="i-reddit" viewBox="0 0 256 256"><circle cx="128" cy="128" r="128" fill="#ff4500"/><path fill="#fff" d="M213.15 129.22c0-10.376-8.391-18.617-18.617-18.617a18.74 18.74 0 0 0-12.97 5.189c-12.818-9.157-30.368-15.107-49.9-15.87l8.544-39.981l27.773 5.95c.307 7.02 6.104 12.667 13.278 12.667c7.324 0 13.275-5.95 13.275-13.278c0-7.324-5.95-13.275-13.275-13.275c-5.188 0-9.768 3.052-11.904 7.478l-30.976-6.562c-.916-.154-1.832 0-2.443.458c-.763.458-1.22 1.22-1.371 2.136l-9.464 44.558c-19.837.612-37.692 6.562-50.662 15.872a18.74 18.74 0 0 0-12.971-5.188c-10.377 0-18.617 8.391-18.617 18.617c0 7.629 4.577 14.037 10.988 16.939a33.6 33.6 0 0 0-.458 5.646c0 28.686 33.42 52.036 74.621 52.036c41.202 0 74.622-23.196 74.622-52.036a35 35 0 0 0-.458-5.646c6.408-2.902 10.985-9.464 10.985-17.093M85.272 142.495c0-7.324 5.95-13.275 13.278-13.275c7.324 0 13.275 5.95 13.275 13.275s-5.95 13.278-13.275 13.278c-7.327.15-13.278-5.953-13.278-13.278m74.317 35.251c-9.156 9.157-26.553 9.768-31.588 9.768c-5.188 0-22.584-.765-31.59-9.768c-1.371-1.373-1.371-3.51 0-4.883c1.374-1.371 3.51-1.371 4.884 0c5.8 5.8 18.008 7.782 26.706 7.782s21.058-1.983 26.704-7.782c1.374-1.371 3.51-1.371 4.884 0c1.22 1.373 1.22 3.51 0 4.883m-2.443-21.822c-7.325 0-13.275-5.95-13.275-13.275s5.95-13.275 13.275-13.275c7.327 0 13.277 5.95 13.277 13.275c0 7.17-5.95 13.275-13.277 13.275"/></symbol>
+<symbol id="i-telegram" viewBox="0 0 256 256"><defs><linearGradient id="tg-grad" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2aabee"/><stop offset="100%" stop-color="#229ed9"/></linearGradient></defs><path fill="url(#tg-grad)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.04 128.04 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51s-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0"/><path fill="#fff" d="M57.94 126.648q55.98-24.384 74.64-32.152c35.56-14.786 42.94-17.354 47.76-17.441c1.06-.017 3.42.245 4.96 1.49c1.28 1.05 1.64 2.47 1.82 3.467c.16.996.38 3.266.2 5.038c-1.92 20.24-10.26 69.356-14.5 92.026c-1.78 9.592-5.32 12.808-8.74 13.122c-7.44.684-13.08-4.912-20.28-9.63c-11.26-7.386-17.62-11.982-28.56-19.188c-12.64-8.328-4.44-12.906 2.76-20.386c1.88-1.958 34.64-31.748 35.26-34.45c.08-.338.16-1.598-.6-2.262c-.74-.666-1.84-.438-2.64-.258c-1.14.256-19.12 12.152-54 35.686c-5.1 3.508-9.72 5.218-13.88 5.128c-4.56-.098-13.36-2.584-19.9-4.708c-8-2.606-14.38-3.984-13.82-8.41c.28-2.304 3.46-4.662 9.52-7.072"/></symbol>
+</defs>
+</svg>
+
+<div class="wmf-wrap">
+<div class="wmf-grid">
+<div class="wmf-brand-col">
+<a aria-label="WonderMayank home" class="wmf-brand" href="https://wondermayank.in/">
+<span class="wmf-mark"><img alt="WonderMayank logo" decoding="async" height="36" loading="lazy" src="assets/favicon.svg" width="36"></span>
+<span class="wmf-brand-text">
+<span class="wmf-brand-name">Wonder<span class="wmf-accent">Mayank</span></span>
+<span class="wmf-brand-by">Web Developer &amp; Creator</span>
+</span>
+</a>
+<p class="wmf-desc">Free project tools, vibecoding experiments and exam-prep resources for Indian students.</p>
+<a aria-label="Meet Tiny and Byte, the Wondermayank mascots" class="wmf-mascot" href="https://wondermayank.in/mascot/">
+<img alt="Tiny and Byte, the Wondermayank mascots" decoding="async" height="40" loading="lazy" src="https://wondermayank.in/mascot/img/duo-thumb.webp" width="72">
+<span><b>Meet Tiny &amp; Byte</b><small>Our mascots</small></span>
+</a>
+<div class="wmf-social">
+<div>
+<div class="wmf-social-label">Wondermayank</div>
+<div class="wmf-social-row">
+<a aria-label="Wondermayank on Instagram" class="wmf-social-btn" href="https://www.instagram.com/wondermayank" rel="noopener noreferrer" target="_blank" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+<a aria-label="Wondermayank on YouTube" class="wmf-social-btn" href="https://www.youtube.com/@wondermayank" rel="noopener noreferrer" target="_blank" title="YouTube"><svg aria-hidden="true"><use href="#i-youtube"></use></svg></a>
+<a aria-label="Wondermayank on X" class="wmf-social-btn" href="https://x.com/wondermayankx" rel="noopener noreferrer" target="_blank" title="X"><svg aria-hidden="true"><use href="#i-x"></use></svg></a>
+<a aria-label="Wondermayank on Reddit" class="wmf-social-btn" href="https://www.reddit.com/user/wondermayankx" rel="noopener noreferrer" target="_blank" title="Reddit"><svg aria-hidden="true"><use href="#i-reddit"></use></svg></a>
+<a aria-label="Wondermayank on Telegram" class="wmf-social-btn" href="https://t.me/wondermayank" rel="noopener noreferrer" target="_blank" title="Telegram"><svg aria-hidden="true"><use href="#i-telegram"></use></svg></a>
+</div>
+</div>
+<div>
+<div class="wmf-social-label">ThunderStudy</div>
+<div class="wmf-social-row">
+<a aria-label="ThunderStudy on Instagram" class="wmf-social-btn" href="https://www.instagram.com/thunderstudyx" rel="noopener noreferrer" target="_blank" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+<a aria-label="ThunderStudy on YouTube" class="wmf-social-btn" href="https://www.youtube.com/@thunderstudy_official" rel="noopener noreferrer" target="_blank" title="YouTube"><svg aria-hidden="true"><use href="#i-youtube"></use></svg></a>
+<a aria-label="ThunderStudy on X" class="wmf-social-btn" href="https://x.com/thunderstudyx" rel="noopener noreferrer" target="_blank" title="X"><svg aria-hidden="true"><use href="#i-x"></use></svg></a>
+<a aria-label="ThunderStudy on Reddit" class="wmf-social-btn" href="https://www.reddit.com/user/thunderstudyx" rel="noopener noreferrer" target="_blank" title="Reddit"><svg aria-hidden="true"><use href="#i-reddit"></use></svg></a>
+<a aria-label="ThunderStudy on Telegram" class="wmf-social-btn" href="https://t.me/thunderstudy" rel="noopener noreferrer" target="_blank" title="Telegram"><svg aria-hidden="true"><use href="#i-telegram"></use></svg></a>
+</div>
+</div>
+</div>
+</div>
+<nav aria-label="ThunderStudy">
+<h2 class="wmf-title">ThunderStudy</h2>
+<ul class="wmf-links">
+<li><a href="https://thunderstudy.indevs.in/">ThunderStudy</a></li>
+<li><a href="https://thundertest.indevs.in/">CBT Mock</a></li>
+<li><a aria-label="ThunderStudy blog" href="https://blog.thunderstudy.indevs.in/">Blog</a></li>
+<li><a aria-label="WonderSVG home" href="https://ai.thunderstudy.indevs.in/">AI</a></li>
+</ul>
+</nav>
+<nav aria-label="Support">
+<h2 class="wmf-title">Support</h2>
+<ul class="wmf-links">
+<li><a aria-label="Wondermayank FAQ" href="https://wondermayank.in/faq">FAQ</a></li>
+<li><a aria-label="Email Wondermayank" href="https://wondermayank.in/mail">Mail</a></li>
+<li><a href="https://wondermayank.in/contact">Contact</a></li>
+<li><a href="https://wondermayank.in/copyright">Copyright</a></li>
+<li><a href="https://wondermayank.in/legal">Legal</a></li>
+</ul>
+</nav>
+<nav aria-label="wondermayank">
+<h2 class="wmf-title">wondermayank</h2>
+<ul class="wmf-links">
+<li><a href="https://make.wondermayank.in/">Vibecoding</a></li>
+<li><a href="https://project.wondermayank.in/">Useful Projects</a></li>
+<li><a href="https://wondermayank.in/">Portfolio</a></li>
+<li><a href="https://wondermayank.in/about">About</a></li>
+<li><a href="https://wondermayank.in/new">New</a></li>
+<li><a href="https://wondermayank.in/mascot/">Mascot</a></li>
+<li><a aria-label="Wondermayank blog" href="https://blog.wondermayank.indevs.in/">Blog</a></li>
+</ul>
+</nav>
+</div>
+</div>
+<div class="wmf-bottom">
+<div class="wmf-wrap wmf-bottom-inner">
+<div class="wmf-copy">&copy; 2026 WonderMayank. All rights reserved.</div>
+<nav aria-label="Legal" class="wmf-legal">
+<a href="https://wondermayank.in/cookies">Cookies</a>
+<a href="https://wondermayank.in/terms">Terms</a>
+<a href="https://wondermayank.in/privacy">Privacy</a>
+<a href="https://wondermayank.in/disclaimer">Disclaimer</a>
+<a href="https://wondermayank.in/sitemap">Sitemap</a>
+</nav>
+</div>
+</div>
+</footer>
+
+<nav class="dock" aria-label="Quick tools"><div class="dock-bar"><span class="dock-indicator" aria-hidden="true"></span><a class="dock-btn" href="index.html" data-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a><a class="dock-btn" href="svg.html" data-label="Logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></a><a class="dock-btn" href="vector.html" data-label="Vector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></a><a class="dock-btn" href="animator.html" data-label="Animate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></a><a class="dock-btn" href="brand-kit.html" data-label="Brand Kit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></a><a class="dock-btn" href="favicon-kit.html" data-label="Favicon" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg></a><a class="dock-btn" href="logo-form-shader.html" data-label="3D Shader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg></a></div></nav>
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="m7 13 5-5 5 5M7 19l5-5 5 5"/></svg></a>
+<div class="toast" id="toast"></div>
+
+<script src="assets/clay-shell.js"></script>
+<script src="assets/svg-tools.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const SIZES = [
+  { file: 'favicon-16x16.png', size: 16, label: 'Favicon 16×16' },
+  { file: 'favicon-32x32.png', size: 32, label: 'Favicon 32×32' },
+  { file: 'favicon-48x48.png', size: 48, label: 'Favicon 48×48' },
+  { file: 'apple-touch-icon.png', size: 180, label: 'Apple Touch 180' },
+  { file: 'android-chrome-192x192.png', size: 192, label: 'PWA 192×192' },
+  { file: 'android-chrome-512x512.png', size: 512, label: 'PWA 512×512' }
+];
+
+function drawIconCanvas(canvas, img, size) {
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, size, size);
+  const radPct = parseInt($('optRad').value, 10) / 100;
+  const padPct = parseInt($('optPad').value, 10) / 100;
+  const r = size * radPct;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(0, 0, size, size, r);
+  ctx.clip();
+  if (!$('bgTrans').checked) {
+    ctx.fillStyle = $('bgCol').value;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const pad = size * padPct;
+  ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
+  ctx.restore();
+}
+
+function renderAll() {
+  const svg = SvgTools.normalizeSvg($('svgInput').value);
+  if (!svg) return;
+  $('lblRad').textContent = $('optRad').value + '%';
+  $('lblPad').textContent = $('optPad').value + '%';
+  $('tabTitlePrev').textContent = ($('appName').value || 'WonderApp') + ' - Home';
+
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+  img.onload = () => {
+    drawIconCanvas($('tabPrev'), img, 32);
+    const grid = $('iconsGrid');
+    grid.innerHTML = '';
+    SIZES.forEach(s => {
+      const tile = document.createElement('div'); tile.className = 'icon-tile';
+      const c = document.createElement('canvas'); c.dataset.file = s.file;
+      drawIconCanvas(c, img, s.size);
+      c.style.width = Math.min(96, Math.max(36, s.size)) + 'px';
+      c.style.height = Math.min(96, Math.max(36, s.size)) + 'px';
+      tile.appendChild(c);
+      tile.innerHTML += '';
+      const sp = document.createElement('span'); sp.textContent = s.label;
+      const sm = document.createElement('small'); sm.textContent = s.file;
+      tile.insertBefore(c, tile.firstChild);
+      tile.appendChild(sp); tile.appendChild(sm);
+      grid.appendChild(tile);
+    });
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+
+  const theme = $('bgCol').value;
+  $('htmlOut').value =
+`<link rel="icon" href="/favicon.ico" sizes="any">\n` +
+`<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n` +
+`<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n` +
+`<link rel="manifest" href="/site.webmanifest">\n` +
+`<meta name="theme-color" content="${theme}">`;
+}
+
+async function buildIcoBlob() {
+  const canvases = Array.from($('iconsGrid').querySelectorAll('canvas')).slice(0, 3);
+  const pngs = await Promise.all(canvases.map(c => new Promise(r => c.toBlob(b => b.arrayBuffer().then(a => r({ size: c.width, data: new Uint8Array(a) })), 'image/png'))));
+  let offset = 6 + pngs.length * 16;
+  const header = new Uint8Array(offset);
+  const hv = new DataView(header.buffer);
+  hv.setUint16(0, 0, true); hv.setUint16(2, 1, true); hv.setUint16(4, pngs.length, true);
+  pngs.forEach((p, i) => {
+    const pos = 6 + i * 16;
+    header[pos] = p.size >= 256 ? 0 : p.size;
+    header[pos + 1] = p.size >= 256 ? 0 : p.size;
+    hv.setUint16(pos + 4, 1, true);
+    hv.setUint16(pos + 6, 32, true);
+    hv.setUint32(pos + 8, p.data.length, true);
+    hv.setUint32(pos + 12, offset, true);
+    offset += p.data.length;
+  });
+  return new Blob([header, ...pngs.map(p => p.data)], { type: 'image/x-icon' });
+}
+
+async function downloadIco() {
+  const b = await buildIcoBlob();
+  SvgTools.downloadBlob(b, 'favicon.ico');
+  SvgTools.toast('Downloaded favicon.ico');
+}
+
+async function downloadZip() {
+  const zip = new MiniZip();
+  zip.add('favicon.svg', SvgTools.normalizeSvg($('svgInput').value));
+  zip.add('favicon.ico', new Uint8Array(await (await buildIcoBlob()).arrayBuffer()));
+  const canvases = Array.from($('iconsGrid').querySelectorAll('canvas'));
+  for (const c of canvases) {
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    zip.add(c.dataset.file, new Uint8Array(await blob.arrayBuffer()));
+  }
+  const manifest = {
+    name: $('appName').value || 'WonderApp',
+    short_name: $('appName').value || 'WonderApp',
+    theme_color: $('bgCol').value,
+    background_color: $('bgCol').value,
+    display: 'standalone',
+    icons: [
+      { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' }
+    ]
+  };
+  zip.add('site.webmanifest', JSON.stringify(manifest, null, 2));
+  zip.add('head-tags.html', $('htmlOut').value);
+  SvgTools.downloadBlob(zip.toBlob(), 'favicon-pack.zip');
+  SvgTools.toast('Downloaded favicon-pack.zip');
+}
+
+function pickSample(k) { $('svgInput').value = SvgTools.SAMPLES[k] || SvgTools.SAMPLES.thunder; renderAll(); }
+['svgInput','appName','bgCol','bgTrans','optRad','optPad'].forEach(id => $(id).addEventListener('input', renderAll));
+SvgTools.bindSvgUpload($('svgFile'), null, (svg, nm) => { $('svgInput').value = svg; $('appName').value = nm; renderAll(); });
+pickSample('thunder');
+</script>
+</body>
+</html>

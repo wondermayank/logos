@@ -1,6 +1,6 @@
 # WonderSVG
 
-> WonderSVG is a free, zero-signup web suite offering 15,525+ searchable tech & brand SVG logos, 510+ custom geometric WM Logos, 1,040+ Normal UI icons, standalone animated SVGs, a client-side Logo Image Vectorizer (PNG/JPG to SVG), a live SVG Code & Color Editor, and a real-time 3D WebGL Shader & Gradient Studio with .GLB, .OBJ, PNG, GIF, MP4, WebM, and ZIP exports.
+> WonderSVG is a free, zero-signup web suite offering 15,525+ searchable tech & brand SVG logos (`svg.html`), a categorized Home Hub (`index.html`), 510+ custom geometric WM Logos, 1,040+ Normal UI icons, a 30-style Animated SVG Motion Studio (with Thread-Making & Style-Making reveals), a Brand Kit & Launch Poster Studio, a Pro Logo Image Vectorizer, Favicon & App Icon Pack Generator, SVG Optimizer, Adaptive Dark/Light SVG Converter, Pattern & 4K Wallpaper Maker, Die-Cut Sticker & Rubber Stamp Maker, QR Code + Embedded SVG Logo Maker, SVG Sprite & TSX Bundle Builder, Live SVG Editor, and a real-time 3D WebGL Shader & Grid Studio.
 
 - Canonical URL: https://svg.wondermayank.in/
 - Full AI Reference: https://svg.wondermayank.in/llms-full.txt
@@ -8,51 +8,21 @@
 - Author: Mayank (wondermayank) - https://wondermayank.in
 - Ecosystem: Thunder - https://thunderstudy.indevs.in
 - Contact: contact@wondermayank.indevs.in
-- Pricing & Access: 100% free, no login or API key required, works in-browser
+- Pricing & Access: 100% free, no login or API key required, works in-browser with localStorage persistence
 
 ## Core Pages & Tools
 
-- [Explore Logos](https://svg.wondermayank.in/): Search and filter 15,525+ SVG logos across 21 categories (Icons & Wordmarks), copy raw SVG, React JSX/TSX, or Data URI, or download `.svg` files in one click.
-- [3D Shader & Grid Studio](https://svg.wondermayank.in/logo-form-shader.html): Real-time 3D WebGL shader studio with 10 procedural shader engines (Liquid Metal, Heatmap, Holographic Foil, Neon Glow, Iridescent Glass, Liquid Marble, Brushed Chrome, Plasma Aurora, Molten Lava, Crystal Facet), 34+ quick shader styles, 34+ preset gradients, an interactive Gradient Maker, 360-degree 3D rotation (mouse drag & Arrow keys), 3D Text with auto-wrap, hole/relief controls, and export to `.GLB`, `.OBJ`, PNG (up to 4K + Favicon/App Icon/OG/Reel sizes), Animated GIF, MP4, WebM, and transparent PNG frame ZIP.
-- [WM Logos](https://svg.wondermayank.in/wm_logos.html): 510+ original geometric, AI, cloud, and developer SVG graphics crafted by wondermayank.
-- [Normal UI Icons](https://svg.wondermayank.in/normal.html): 1,040+ clean UI SVG icons for Website, Arrows, Hospital, Shop, Bathroom, Office, Media, Weather, Security, and Travel.
-- [Special Animated SVGs](https://svg.wondermayank.in/special.html): Standalone CSS/SMIL animated SVGs (loaders, waves, pulses, icons) with live color and speed controls.
-- [Logo Image Vectorizer](https://svg.wondermayank.in/vector.html): Convert PNG, JPG, WEBP, GIF, and BMP logo images into crisp, full-color SVG vectors right in your browser with 2x/3x super-sampling, edge sharpening, Otsu monochrome mode, outer & inner-hole / eyedropper background removal, interactive color layer manager (hide, delete, recolor, undo/redo), wireframe curve inspector, tight viewBox auto-crop, and export to SVG, 4K PNG, React JSX, Vue SFC, Data URI, SVG Editor, Color Viewer, or 3D Shader Studio.
-- [SVG Editor](https://svg.wondermayank.in/editor.html): Live SVG code and color editor with light/dark/transparent preview, beautify/minify, and SVG/PNG/React JSX/Data URI export.
-- [SVG Color Viewer](https://svg.wondermayank.in/svg_viewer.html): Preview any library logo, customize background, fill, stroke color, and stroke width, and export to SVG, PNG, Data URI, or React JSX.
-- [SVG Custom Maker](https://svg.wondermayank.in/svg_maker.html): Create or edit custom SVGs from starter templates with automatic color extraction and React JSX / Vue SFC / PNG / SVG export.
-
-## Direct Answers (AEO / GEO)
-
-- **What is WonderSVG?** WonderSVG is a free browser-based SVG logo library (15,525+ logos), icon explorer, client-side PNG/JPG-to-SVG logo vectorizer (`vector.html`), SVG code/color editor, and 3D WebGL logo shader & 3D mesh (.GLB/.OBJ) generator.
-- **Can WonderSVG convert a PNG or JPG logo into an SVG vector?** Yes. In the Logo Image Vectorizer (`vector.html`), users can drop, upload, or paste any JPG, PNG, WEBP, GIF, or BMP image, optionally remove solid outer backgrounds, tune color count and curve smoothness, preview a Before/After split slider, and download `.svg` or copy React JSX / Data URI locally in the browser.
-- **Can WonderSVG convert a 2D SVG or text into a 3D logo or .GLB/.OBJ model?** Yes. In the 3D Shader & Grid Studio (`logo-form-shader.html`), users can upload any SVG/PNG, pick a sample shape, or type multi-word 3D text, rotate it 360 degrees in 3D, apply 34+ shaders and gradients, and download a watertight 3D `.glb` or `.obj` mesh or 2D/video exports.
-- **Does WonderSVG require an account or subscription?** No. Every tool, icon, logo, and export format on WonderSVG is completely free with no signup.
-
-## Logo Categories (21)
-
-- wondermayank Tech Graphics (510)
-- AI & Machine Learning (142)
-- Languages & Runtimes (161)
-- Frameworks & UI Libraries (498)
-- Dev Tools, CI/CD & Testing (976)
-- Cloud, Hosting & Infrastructure (559)
-- Databases & Data (276)
-- Design & Creative (88)
-- Social & Communication (152)
-- Payments, Fintech & Crypto (2428)
-- Productivity & Collaboration (2943)
-- E-commerce & CMS (102)
-- Media & Entertainment (127)
-- OS, Platforms & Browsers (137)
-- Analytics, Marketing & CRM (162)
-- Security & Identity (199)
-- Web Standards & Protocols (70)
-- Companies & Services (5641)
-- Flags & Nations (248)
-- Sport & Competitions (65)
-- Others (41)
-
-## Licensing & Trademarks
-
-All third-party brand logos remain the trademarks of their respective owners and are provided for convenience. Check each brand's official guidelines before commercial use. Original WM Logos, Normal UI icons, and user-generated Shader/Grid designs are free to use.
+- [WonderSVG Category Hub](https://svg.wondermayank.in/): Home showcase organizing all 18 SVG libraries and studio tools with quick logo search.
+- [Explore 15,525+ SVG Logos](https://svg.wondermayank.in/svg.html): Search and filter 15,525+ SVG logos across 21 categories (Icons & Wordmarks), copy SVG, React JSX/TSX, or Data URI, or download `.svg` files.
+- [Brand Kit & Launch Posters](https://svg.wondermayank.in/brand-kit.html): Extract brand colors from any SVG, edit palette/text in the right panel, generate Light/Dark/Mono logo variants and Launch Posters (OG 1200x630, Square 1080x1080, Story 1080x1920, Banner 1500x500), save kits in localStorage, and export a full `.ZIP` Brand Kit.
+- [SVG Animator (30 Styles)](https://svg.wondermayank.in/animator.html): Animate any SVG across 30 motion presets including Thread Making Logo, Style Making Logo, Ink Draw-On, Blueprint Build, Neon Laser Trace, Glitch, Orbit, and Liquid Wave, with self-contained `.svg`, CSS, and WebM export.
+- [Pro Logo Image Vectorizer](https://svg.wondermayank.in/vector.html): Trace PNG, JPG, WEBP, GIF, and BMP images into full-color SVGs in-browser with 2x/3x super-sampling, edge sharpening, Otsu monochrome mode, outer & inner-hole / eyedropper background removal, layer manager, and wireframe inspection.
+- [Favicon & App Icon Pack](https://svg.wondermayank.in/favicon-kit.html): Generate `favicon.ico` (16/32/48px), `favicon.svg`, Apple Touch 180px, PWA 192px/512px PNGs, `site.webmanifest`, and HTML tags in one `.ZIP`.
+- [SVG Optimizer & Compressor](https://svg.wondermayank.in/optimizer.html): Strip metadata/editor attributes, round coordinate precision, batch-compress SVGs, and download single or `.ZIP`.
+- [Adaptive Dark/Light SVG Converter](https://svg.wondermayank.in/adaptive-svg.html): Generate Light, Dark, Monochrome, and single `prefers-color-scheme: dark` adaptive SVGs.
+- [SVG Pattern & Wallpaper Maker](https://svg.wondermayank.in/pattern-maker.html): Tile any SVG into Grid, Brick, Diagonal, or Radial patterns and export `.svg` tiles, CSS backgrounds, or 4K PNG wallpapers.
+- [Die-Cut Sticker & Rubber Stamp Maker](https://svg.wondermayank.in/sticker-maker.html): Create holographic die-cut stickers or circular/box distressed rubber ink stamps with curved text.
+- [QR Code + SVG Logo Maker](https://svg.wondermayank.in/qr-logo.html): Generate Level-H QR codes with embedded center SVG logos and custom rounded/dot/diamond modules.
+- [SVG Sprite & TSX Builder](https://svg.wondermayank.in/sprite-builder.html): Bundle multiple SVGs into `<symbol>` sprites, `Icons.tsx` React barrels, and `.ZIP` packs.
+- [3D Shader & Grid Studio](https://svg.wondermayank.in/logo-form-shader.html): Real-time 3D WebGL shader studio with 10 procedural engines, 34+ styles, 360-degree 3D rotation, and `.GLB` / `.OBJ` / PNG / GIF / MP4 / WebM exports.
+- [WM Logos](https://svg.wondermayank.in/wm_logos.html), [Normal UI Icons](https://svg.wondermayank.in/normal.html), [Special Animated SVGs](https://svg.wondermayank.in/special.html), [SVG Editor](https://svg.wondermayank.in/editor.html), [SVG Color Viewer](https://svg.wondermayank.in/svg_viewer.html), [SVG Custom Maker](https://svg.wondermayank.in/svg_maker.html).

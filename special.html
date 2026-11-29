@@ -46,23 +46,6 @@
   ]
 }
 </script>
-<script>
-(function () {
-  var t = localStorage.getItem("theme");
-  if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
-    document.documentElement.classList.add("dark");
-  }
-})();
-window.addEventListener('DOMContentLoaded', () => {
-  const themeToggle = document.getElementById('themeToggle');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle("dark");
-      localStorage.setItem("theme", dark ? "dark" : "light");
-    });
-  }
-});
-</script>
 <style>
 :root{
   --primary:#573AFC;--primary-hover:#4527E0;--ink:#1d1d1f;--body:#3c3c3c;--muted:#6b6b6b;
@@ -156,8 +139,9 @@ html.dark .theme-toggle .seg-dark{display:block}
 <meta name="supported-color-schemes" content="light">
 <meta name="darkreader-lock">
 <script>
-(function(){var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s;}catch(e){}
+(function(){var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s;else if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark';}catch(e){}
 document.documentElement.setAttribute('data-theme',t);
+document.documentElement.classList.toggle('dark',t==='dark');
 var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='dark'?'#9A7AFB':'#70A1FC');
 var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})();
 </script>
@@ -169,7 +153,7 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 <!-- ============ HEADER ============ -->
 <header class="nav" id="top">
 <div class="wrap">
-<a aria-label="WonderSVG by Wondermayank" class="brand" href="/">
+<a aria-label="WonderSVG by Wondermayank" class="brand" href="index.html">
 <span class="brand-mark">
 <img alt="WonderSVG logo" height="32" src="assets/favicon.svg" width="32"/>
 </span>
@@ -179,13 +163,6 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 </span>
 </a>
 <div class="nav-right">
-<!-- CONTACT / THEME / MOCK TEST -->
-<nav aria-label="Main navigation" class="nav-icons">
-<a aria-label="Home" class="nav-request nav-home" href="/" title="Home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></a>
-<a aria-label="FAQ" class="nav-request nav-faq" href="/faq" title="FAQ"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"></path></svg></a>
-<a aria-label="New" class="nav-request nav-new" href="/new" title="New"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15.5v4M17 17.5h4"></path></svg></a>
-</nav>
-<a aria-label="Contact" class="nav-request nav-contact" href="https://wondermayank.in/contact" title="Contact" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M12 12v6M9 15h6"></path></svg></a>
 <button aria-label="Toggle dark mode" class="theme-btn" id="themeBtn">
 <svg fill="none" id="themeIconSun" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24">
 <circle cx="12" cy="12" r="4.2"></circle>
@@ -212,6 +189,7 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 <a class="mm mm-contact" href="https://wondermayank.in/contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg><span>Contact</span></a>
 <a href="https://thundertest.indevs.in">Mock Test</a>
 <a href="/about">About</a>
+<button type="button" class="mm mm-theme" aria-label="Toggle dark or light mode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><span class="mm-theme-label">Toggle Dark Mode</span></button>
 </div>
 <aside class="side" id="sideNav" aria-label="SVG Sections"><div class="side-card">
 <div class="side-head"><span class="side-title">Sections</span><button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-controls="sideNav" aria-label="Show sidebar icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></button></div>
@@ -535,7 +513,7 @@ render();
 <nav class="dock" aria-label="Quick tools">
   <div class="dock-bar">
     <span class="dock-indicator" aria-hidden="true"></span>
-    <a class="dock-btn" href="index.html" data-label="Explore" aria-label="Explore Logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></a>
+    <a class="dock-btn" href="svg.html" data-label="Explore" aria-label="Explore Logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></a>
     <a class="dock-btn" href="wm_logos.html" data-label="WM Logos" aria-label="WM Logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></a>
     <a class="dock-btn" href="normal.html" data-label="Normal" aria-label="Normal Icons (1000+)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>
     <a class="dock-btn" href="special.html" data-label="Animated" aria-label="Animated SVGs" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></a>

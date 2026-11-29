@@ -3,39 +3,17 @@
 > Complete structured reference for WonderSVG (https://svg.wondermayank.in/) for search engines, AI assistants, and generative answer engines.
 
 ## Summary
-WonderSVG is an all-in-one, client-side SVG and 3D logo studio built by Mayank (wondermayank). It combines:
-1. A 15,525+ tech and brand SVG logo directory (`index.html`)
-2. 510+ original geometric SVG graphics (`wm_logos.html`)
-3. 1,040+ categorized UI icons (`normal.html`)
-4. Standalone CSS/SMIL animated SVGs (`special.html`)
-5. A real-time 3D WebGL Shader & Grid Studio (`logo-form-shader.html`)
-6. A client-side Logo Image Vectorizer (`vector.html`) for PNG, JPG, WEBP, GIF, and BMP to SVG conversion
-7. Live SVG editing tools (`editor.html`, `svg_viewer.html`, `svg_maker.html`)
-
-## Logo Image Vectorizer Capabilities (`vector.html`)
-- **100% Client-Side Raster-to-Vector Tracing**: Uses ImageTracer (`assets/imagetracer.min.js`) on HTML5 Canvas directly in the browser—no server upload, no signup, no watermarks.
-- **Pre-Processing & Presets**: 2x/3x canvas super-sampling, unsharp edge sharpening, contrast boost, color inversion, Otsu automatic monochrome thresholding, plus Logo Sharp, Full Color, Mono Otsu, Detailed, Smooth Curvy, and Posterized presets.
-- **Background Removal & Color Layers**: Outer flood-fill, global all-holes color key, and interactive Eyedropper color picker, plus a Color Layer Manager to recolor, hide, or delete individual color layers with Undo/Redo (`Ctrl+Z` / `Ctrl+Y`).
-- **Inspection, Auto-Crop & Export**: Wireframe path outline mode, 1x–4x zoom, Before/After split slider, tight viewBox auto-crop, Beautify/Minify, Download `.svg` or up to 4K `.png`, Copy SVG / React JSX / Vue SFC / Data URI, and one-click handoff to `editor.html`, `svg_viewer.html`, and `logo-form-shader.html`.
-
-## 3D Shader & Grid Studio Capabilities (`logo-form-shader.html`)
-- **10 Procedural GLSL Shader Engines**: Liquid Metal, Heatmap, Holographic Foil, Neon Glow, Iridescent Glass, Liquid Marble, Brushed Chrome, Plasma Aurora, Molten Lava, Crystal Facet.
-- **34+ Quick Shader Styles**: One-click presets including Liquid Gold, Cyber Chrome, Holo Prism, Aurora Borealis, Molten Lava, Diamond Facet, Rose Gold, Vapor Synth, Cobalt Glass, Emerald Jade, Solar Flare, Ruby Laser, Obsidian Edge, Amethyst Gem, and more.
-- **Gradient Maker & 34+ Preset Gradients**: 4-stop interactive color bar, hex readouts, 0-360 degree gradient angle control, reverse, randomize, and direct apply-to-background.
-- **True 3D Raymarched Preview & Watertight 3D Export**: Full 360-degree 3D rotation via canvas drag or Arrow keys, front relief + extruded side walls + solid back face, downloadable as binary `.GLB` (glTF 2.0) or `.OBJ`.
-- **Smart Upload, 3D Text & Hole Controls**: Auto background removal, auto-crop, 3D Relief / Extract Inner / Silhouette modes, Keep / Fill / Recess hole options, and auto-wrapping multi-word 3D text.
-- **2D & Video Exports**: PNG (2K, 4K, 512x512 Favicon, 1024x1024 App Icon, 1200x630 OG Banner, 1080x1920 Reel/Story), Animated GIF, MP4, WebM (with transparent background support), and 24fps PNG frames ZIP.
+WonderSVG is an all-in-one, client-side SVG and 3D logo studio built by Mayank (wondermayank), featuring unified Light/Dark mode (`localStorage`), a category-grouped 3x3 launcher in the header, sidebar, and 3-line menu, and 18 free tools:
+1. Category Hub (`index.html`) and 15,525+ tech & brand SVG logo directory (`svg.html`)
+2. 510+ original geometric SVG graphics (`wm_logos.html`), 1,040+ UI icons (`normal.html`), and animated presets (`special.html`)
+3. Brand Kit & Launch Poster Studio (`brand-kit.html`) with localStorage save & `.ZIP` export
+4. 30-Style SVG Motion Studio (`animator.html`) with Thread Making Logo, Style Making Logo, Draw-On, and WebM export
+5. Pro Logo Image Vectorizer (`vector.html`) for local PNG/JPG/WEBP/GIF/BMP to SVG tracing
+6. Favicon & PWA App Pack (`favicon-kit.html`), SVG Optimizer (`optimizer.html`), Adaptive Dark/Light SVG (`adaptive-svg.html`), Pattern & 4K Wallpaper Maker (`pattern-maker.html`), Die-Cut Sticker & Rubber Stamp Maker (`sticker-maker.html`), QR Code + SVG Logo Maker (`qr-logo.html`), and Sprite & TSX Pack Builder (`sprite-builder.html`)
+7. 3D WebGL Shader & Grid Studio (`logo-form-shader.html`) and Live SVG Editors (`editor.html`, `svg_viewer.html`, `svg_maker.html`)
 
 ## Developer Copy & Export Formats
-- Raw SVG markup (`.svg`)
-- React JSX / TSX components
-- Vue Single-File Component (SFC)
-- Base64 / UTF-8 Data URI
-- High-resolution PNG rasterization
-- 3D Mesh (`.glb` and `.obj`)
-
-## Keyboard Shortcuts
-- `/` or `Ctrl+K`: Focus logo/icon search on `index.html`, `wm_logos.html`, `normal.html`
-- `Space`: Pause / Play animation in `logo-form-shader.html`
-- `ArrowLeft` / `ArrowRight` / `ArrowUp` / `ArrowDown`: Rotate logo in 3D in `logo-form-shader.html`
-- `Esc`: Close open modals
+- Raw & Optimized SVG markup (`.svg`)
+- Binary `.ico` (16/32/48px), `.zip` Brand Kits / Favicon Packs / Sprite Bundles
+- React JSX / TSX components, Vue SFC, `<symbol>` Sprites, Base64/UTF-8 Data URIs
+- High-resolution PNG (up to 4K), WebM animation recordings, and 3D `.GLB` / `.OBJ` meshes
