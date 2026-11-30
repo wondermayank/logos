@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>WonderSVG</ShortName>
+  <Description>Search 15,525+ free SVG logos, wordmarks, icons, and SVG studio tools on WonderSVG.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="16" height="16" type="image/svg+xml">https://svg.wondermayank.in/assets/favicon.svg</Image>
+  <Url type="text/html" method="get" template="https://svg.wondermayank.in/svg.html?q={searchTerms}" />
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://svg.wondermayank.in/opensearch.xml" />
+</OpenSearchDescription>

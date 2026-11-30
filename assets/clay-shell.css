@@ -69,6 +69,13 @@
 }
 
 html{scroll-behavior:smooth;scroll-padding-top:92px}
+a{text-decoration:none;color:inherit}
+::view-transition-old(root),::view-transition-new(root){animation:none!important;mix-blend-mode:normal!important}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:9999}
+html.theme-animating,html.theme-animating body,html.theme-animating header.nav,html.theme-animating .side-card,html.theme-animating .panel-card,html.theme-animating .hero-card,html.theme-animating .hero-bar,html.theme-animating .tool-card,html.theme-animating .lcat-pill,html.theme-animating .card-3x3,html.theme-animating .cat-pop,html.theme-animating .side-flyout,html.theme-animating .right-panel,html.theme-animating .sidebar,html.theme-animating footer.wmf{
+  transition:background-color .45s cubic-bezier(.22,1,.36,1),background .45s cubic-bezier(.22,1,.36,1),color .35s ease,border-color .35s ease,box-shadow .45s ease!important;
+}
 body{
   font-family:var(--font)!important;
   background:var(--canvas)!important;
@@ -346,3 +353,20 @@ footer.wmf .wmf-legal{display:flex;flex-wrap:wrap;gap:0 28px;margin-right:64px}
 .mm-section-lbl{padding:8px 4px 4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
 .mm-cats{display:flex;flex-direction:column;gap:10px;padding:8px 0 14px;border-bottom:1px solid var(--hairline)}
 @media(min-width:1100px){.mobile-menu{width:410px!important;background:var(--neu-bg)!important;box-shadow:var(--neu-out),0 20px 44px rgba(0,0,0,.16)!important}}
+
+/* SHARED AEO & GEO KNOWLEDGE / FAQ SECTIONS */
+.aeo-section{padding:1.45rem;border-radius:var(--radius-lg,22px);border:1px solid var(--hairline-strong);background:var(--surface,var(--canvas));box-shadow:var(--e-sm);display:flex;flex-direction:column;gap:0.75rem}
+.aeo-section h2,.aeo-section h1{font-size:1.15rem;font-weight:700;color:var(--ink);margin:0;letter-spacing:-0.015em}
+.aeo-lead{font-size:0.88rem;color:var(--muted);line-height:1.58;margin:0}
+.aeo-facts{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.15rem}
+.aeo-fact{font-size:0.74rem;font-weight:700;padding:0.28rem 0.7rem;border-radius:999px;background:var(--canvas-deep);color:var(--ink);border:1px solid var(--hairline)}
+.aeo-faq{display:grid;gap:0.55rem}
+.aeo-faq details{border:1px solid var(--hairline-strong);border-radius:var(--radius-md,14px);background:var(--canvas);padding:0.72rem 1rem;transition:border-color .18s ease}
+.aeo-faq details[open]{border-color:var(--primary)}
+.aeo-faq summary{cursor:pointer;font-weight:700;font-size:0.86rem;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:0.75rem}
+.aeo-faq summary::-webkit-details-marker{display:none}
+.aeo-faq summary::after{content:'+';font-size:1rem;color:var(--primary);font-weight:700;flex-shrink:0}
+.aeo-faq details[open] summary::after{content:'-'}
+.aeo-faq p{margin-top:0.5rem;font-size:0.84rem;color:var(--muted);line-height:1.58}
+.aeo-standalone{max-width:1200px;margin:0 auto 2rem;padding:0 1.25rem}
+@media(min-width:1024px){.aeo-standalone{padding-left:calc(var(--side-rail) + 1.25rem)}}

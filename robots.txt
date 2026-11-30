@@ -1,5 +1,5 @@
-# WonderSVG - Robots & AI Crawler Policy
-# https://svg.wondermayank.in/
+# WonderSVG - Robots, Search, Answer Engine & AI Discovery Policy
+# Canonical Host: https://svg.wondermayank.in/
 
 User-agent: *
 Allow: /
@@ -15,6 +15,12 @@ User-agent: Bingbot
 Allow: /
 
 User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
 Allow: /
 
 # AI Search, Answer Engines & Generative Engine Optimization (AEO / GEO)
@@ -63,6 +69,8 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
+Host: svg.wondermayank.in
 Sitemap: https://svg.wondermayank.in/sitemap.xml
-# LLMs Context: https://svg.wondermayank.in/llms.txt
-# Full LLMs Reference: https://svg.wondermayank.in/llms-full.txt
+# LLMs Concise Context: https://svg.wondermayank.in/llms.txt
+# LLMs Full Technical Reference: https://svg.wondermayank.in/llms-full.txt
+# OpenSearch Descriptor: https://svg.wondermayank.in/opensearch.xml
