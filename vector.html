@@ -258,10 +258,12 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 .mode-tab.active{background:var(--primary);color:var(--on-primary);box-shadow:var(--e-sm)}
 
 .preview-checker{background:conic-gradient(rgba(128,128,128,.09) 25%,transparent 0 50%,rgba(128,128,128,.09) 0 75%,transparent 0) 0 0/22px 22px}
-.compare-wrap{position:relative;min-height:360px;height:430px;border-radius:var(--radius-md);border:1px solid var(--hairline-strong);overflow:hidden;user-select:none;display:flex;align-items:center;justify-content:center}
+.compare-wrap{position:relative;min-height:360px;height:430px;border-radius:var(--radius-md);border:1px solid var(--hairline-strong);overflow:hidden;user-select:none;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
+.compare-wrap.panning{cursor:grabbing}
 .compare-wrap.picking{cursor:crosshair}
 .compare-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.5rem;pointer-events:none;overflow:hidden}
-.compare-layer .zoom-box{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform:scale(var(--zoom,1));transform-origin:center center;transition:transform .12s ease}
+.compare-layer .zoom-box{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform:translate(var(--pan-x,0px),var(--pan-y,0px)) scale(var(--zoom,1));transform-origin:center center;transition:transform .08s ease-out}
+.compare-wrap.panning .zoom-box,.side-by-side.panning .zoom-box,.pane-box.panning .zoom-box{transition:none}
 .compare-layer img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block}
 .compare-layer svg{width:100%;height:100%;max-width:100%;max-height:100%;display:block}
 .compare-after{clip-path:inset(0 0 0 var(--split,50%))}
@@ -273,11 +275,34 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 .compare-badge.right{right:12px}
 
 .side-by-side{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.pane-box{min-height:340px;border-radius:var(--radius-md);border:1px solid var(--hairline-strong);display:flex;align-items:center;justify-content:center;padding:1.25rem;position:relative;overflow:hidden}
+.pane-box{min-height:340px;border-radius:var(--radius-md);border:1px solid var(--hairline-strong);display:flex;align-items:center;justify-content:center;padding:1.25rem;position:relative;overflow:hidden;cursor:grab;touch-action:none}
+.pane-box.panning{cursor:grabbing}
 .pane-box.picking{cursor:crosshair}
-.pane-box .zoom-box{width:100%;height:300px;display:flex;align-items:center;justify-content:center;transform:scale(var(--zoom,1));transform-origin:center center;transition:transform .12s ease}
+.pane-box .zoom-box{width:100%;height:300px;display:flex;align-items:center;justify-content:center;transform:translate(var(--pan-x,0px),var(--pan-y,0px)) scale(var(--zoom,1));transform-origin:center center;transition:transform .08s ease-out}
 .pane-box img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block}
 .pane-box svg{width:100%;height:100%;max-width:100%;max-height:100%;display:block}
+
+/* Trace Progress Overlay */
+.trace-progress{position:absolute;inset:0;background:rgba(15,23,42,.38);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:20}
+.trace-progress-card{background:var(--surface);border:1px solid var(--hairline-strong);border-radius:var(--radius-md);padding:1rem 1.35rem;min-width:240px;max-width:300px;box-shadow:var(--e-md);display:flex;flex-direction:column;gap:0.5rem}
+.trace-progress-head{display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;color:var(--ink)}
+.trace-progress-track{height:7px;border-radius:999px;background:var(--canvas-deep);overflow:hidden}
+.trace-progress-fill{height:100%;width:0%;background:var(--primary);border-radius:999px;transition:width .18s ease}
+.trace-progress-foot{font-size:0.72rem;color:var(--muted)}
+
+/* Suggested Palettes */
+.palette-chips{display:flex;flex-direction:column;gap:0.35rem;margin-top:0.45rem}
+.pal-chip{display:flex;align-items:center;justify-content:space-between;gap:0.4rem;padding:0.32rem 0.5rem;border-radius:var(--radius-sm);background:var(--canvas-deep);border:1px solid var(--hairline-strong);cursor:pointer;font-size:0.71rem;font-weight:600;color:var(--ink)}
+.pal-chip:hover,.pal-chip.active{border-color:var(--primary)}
+.pal-swatches{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.pal-dot{width:11px;height:11px;border-radius:3px;border:1px solid rgba(128,128,128,.25)}
+
+/* Inline Raster Editor */
+.raster-editor{display:flex;flex-direction:column;gap:0.75rem}
+.editor-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.6rem 0.8rem;border-radius:var(--radius-md);background:var(--canvas-deep);border:1px solid var(--hairline-strong)}
+.editor-tools{display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem}
+.editor-canvas-wrap{position:relative;min-height:360px;height:430px;border-radius:var(--radius-md);border:1px solid var(--hairline-strong);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:1rem}
+.editor-canvas-wrap canvas{max-width:100%;max-height:100%;object-fit:contain;cursor:crosshair;box-shadow:0 2px 12px rgba(0,0,0,.15);image-rendering:pixelated}
 
 /* Wireframe mode highlights actual traced paths */
 .wireframe svg path{fill:none!important;stroke:var(--primary)!important;stroke-width:1.25px!important;vector-effect:non-scaling-stroke;opacity:0.95!important}
@@ -394,10 +419,28 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
       </div>
 
       <div class="sidebar-section">
-        <h3>Vector Controls</h3>
+        <h3>Color Mode &amp; Palette</h3>
+        <div class="seg-row" id="colorModeGroup" style="margin-bottom:0.55rem;">
+          <button type="button" class="seg-btn active" data-cmode="color">Color</button>
+          <button type="button" class="seg-btn" data-cmode="gray">Grayscale</button>
+          <button type="button" class="seg-btn" data-cmode="bw">B&amp;W Otsu</button>
+        </div>
         <div class="ctrl-row">
           <div class="ctrl-head"><span>Colors</span><span class="ctrl-val" id="valColors">8</span></div>
           <input type="range" id="optColors" min="2" max="48" step="1" value="8" />
+        </div>
+        <div class="palette-chips hidden" id="suggestedPalettes"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Vector Controls</h3>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><span>Layer Type</span></div>
+          <div class="seg-row" id="layerTypeGroup">
+            <button type="button" class="seg-btn active" data-ltype="stack">Stack</button>
+            <button type="button" class="seg-btn" data-ltype="cutout">Cutout</button>
+            <button type="button" class="seg-btn" data-ltype="stroke">Stroke</button>
+          </div>
         </div>
         <div class="ctrl-row">
           <div class="ctrl-head"><span>Curve Smoothness</span><span class="ctrl-val" id="valPrecision">0.5</span></div>
@@ -412,9 +455,13 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
           <input type="range" id="optBlur" min="0" max="5" step="1" value="0" />
         </div>
         <div class="ctrl-row">
-          <div class="ctrl-head"><span>Gap Fill Stroke</span><span class="ctrl-val" id="valStroke">0.5</span></div>
+          <div class="ctrl-head"><span>Gap Fill / Stroke Width</span><span class="ctrl-val" id="valStroke">0.5</span></div>
           <input type="range" id="optStroke" min="0" max="3" step="0.25" value="0.5" />
         </div>
+        <label class="toggle-row" style="margin-top:0.35rem;margin-bottom:0;">
+          <span>Sharp Corners</span>
+          <input type="checkbox" id="optRightAngle" checked />
+        </label>
       </div>
 
       <div class="sidebar-section">
@@ -440,6 +487,14 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
           <span>Auto-Crop Tight ViewBox</span>
           <input type="checkbox" id="optAutoCrop" checked />
         </label>
+        <label class="toggle-row">
+          <span>Solid SVG Background</span>
+          <input type="checkbox" id="optSvgBg" />
+        </label>
+        <div class="key-row hidden" id="svgBgColorRow" style="margin-bottom:0.5rem;">
+          <input type="color" id="optSvgBgColor" value="#ffffff" title="SVG background fill" />
+          <span style="font-size:0.74rem;color:var(--muted);">Exported SVG backdrop</span>
+        </div>
         <div class="bg-row">
           <button type="button" class="bg-btn active" onclick="setPreviewBg('grid', this)">Checker</button>
           <button type="button" class="bg-btn" onclick="setPreviewBg('#ffffff', this)">White</button>
@@ -505,9 +560,10 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
             <span class="stat-pill" id="statTime">0 ms</span>
           </div>
           <div class="stage-tools">
+            <button type="button" class="mini-btn" id="editRasterBtn" onclick="toggleRasterEditor()">Edit Raster</button>
             <button type="button" class="mini-btn" id="wireframeBtn" onclick="toggleWireframe()">Wireframe</button>
             <div class="mode-tabs" role="tablist" aria-label="Zoom level">
-              <button type="button" class="mode-tab active" data-zoom="1" onclick="setZoom(1,this)">Fit</button>
+              <button type="button" class="mode-tab active" data-zoom="1" onclick="resetPanZoom(this)">Fit</button>
               <button type="button" class="mode-tab" data-zoom="1.5" onclick="setZoom(1.5,this)">1.5x</button>
               <button type="button" class="mode-tab" data-zoom="2.5" onclick="setZoom(2.5,this)">2.5x</button>
               <button type="button" class="mode-tab" data-zoom="4" onclick="setZoom(4,this)">4x</button>
@@ -520,25 +576,64 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
           </div>
         </div>
 
-        <div class="compare-wrap preview-checker" id="compareWrap" style="--split:50%;--zoom:1;">
-          <span class="compare-badge left">Original Raster</span>
-          <span class="compare-badge right">Vector SVG</span>
-          <div class="compare-layer compare-before" id="beforeLayer"></div>
-          <div class="compare-layer compare-after" id="afterLayer"></div>
-          <div class="compare-divider" id="compareDivider" role="slider" aria-label="Before and after split slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-            <span class="compare-knob">↔</span>
+        <div class="raster-editor hidden" id="rasterEditorWrap">
+          <div class="editor-bar">
+            <div class="editor-tools">
+              <button type="button" class="mini-btn active" data-rtool="fill" onclick="setRasterTool('fill',this)">Bucket Fill</button>
+              <button type="button" class="mini-btn" data-rtool="brush" onclick="setRasterTool('brush',this)">Brush</button>
+              <button type="button" class="mini-btn" data-rtool="erase" onclick="setRasterTool('erase',this)">Eraser</button>
+              <button type="button" class="mini-btn" data-rtool="pick" onclick="setRasterTool('pick',this)">Eyedropper</button>
+              <input type="color" id="rasterColor" value="#000000" title="Paint color" style="width:30px;height:28px;border:1px solid var(--hairline-strong);border-radius:7px;padding:1px;background:var(--canvas);cursor:pointer;" />
+              <label style="display:inline-flex;align-items:center;gap:0.25rem;font-size:0.72rem;font-weight:600;color:var(--ink);">
+                Size <input type="range" id="rasterBrushSize" min="1" max="32" value="6" style="width:68px;accent-color:var(--primary);" />
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:0.25rem;font-size:0.72rem;font-weight:600;color:var(--ink);">
+                Tol <input type="range" id="rasterFillTol" min="0" max="90" value="28" style="width:60px;accent-color:var(--primary);" />
+              </label>
+            </div>
+            <div class="editor-tools">
+              <button type="button" class="mini-btn" id="rasterUndoBtn" onclick="undoRasterEdit()" disabled>Undo</button>
+              <button type="button" class="mini-btn" id="rasterRedoBtn" onclick="redoRasterEdit()" disabled>Redo</button>
+              <button type="button" class="mini-btn" onclick="resetRasterToSource()">Reset Original</button>
+              <button type="button" class="mini-btn active" onclick="applyRasterEdits()">Apply &amp; Vectorize</button>
+              <button type="button" class="mini-btn" onclick="toggleRasterEditor(false)">Close</button>
+            </div>
+          </div>
+          <div class="editor-canvas-wrap preview-checker">
+            <canvas id="rasterEditorCanvas"></canvas>
           </div>
         </div>
 
-        <div class="side-by-side hidden" id="sideWrap" style="--zoom:1;">
-          <div class="pane-box preview-checker" id="sideBefore"><span class="compare-badge left">Original</span></div>
-          <div class="pane-box preview-checker" id="sideAfter"><span class="compare-badge right">Vector SVG</span></div>
-        </div>
+        <div id="stagePreviewArea" style="position:relative;">
+          <div class="compare-wrap preview-checker" id="compareWrap" style="--split:50%;--zoom:1;--pan-x:0px;--pan-y:0px;">
+            <span class="compare-badge left">Original Raster</span>
+            <span class="compare-badge right">Vector SVG</span>
+            <div class="compare-layer compare-before" id="beforeLayer"></div>
+            <div class="compare-layer compare-after" id="afterLayer"></div>
+            <div class="compare-divider" id="compareDivider" role="slider" aria-label="Before and after split slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+              <span class="compare-knob">↔</span>
+            </div>
+          </div>
 
-        <div class="pane-box preview-checker hidden" id="svgOnlyWrap" style="min-height:380px;--zoom:1;"></div>
+          <div class="side-by-side hidden" id="sideWrap" style="--zoom:1;--pan-x:0px;--pan-y:0px;">
+            <div class="pane-box preview-checker" id="sideBefore"><span class="compare-badge left">Original</span></div>
+            <div class="pane-box preview-checker" id="sideAfter"><span class="compare-badge right">Vector SVG</span></div>
+          </div>
+
+          <div class="pane-box preview-checker hidden" id="svgOnlyWrap" style="min-height:380px;--zoom:1;--pan-x:0px;--pan-y:0px;"></div>
+
+          <div class="trace-progress hidden" id="traceProgress">
+            <div class="trace-progress-card">
+              <div class="trace-progress-head"><span>Vectorizing</span><span id="tracePct">0%</span></div>
+              <div class="trace-progress-track"><div class="trace-progress-fill" id="traceFill"></div></div>
+              <div class="trace-progress-foot" id="traceMsg">Preparing image...</div>
+            </div>
+          </div>
+        </div>
 
         <div class="export-bar">
           <button type="button" class="pill-btn pill-btn-primary" onclick="downloadSvg()">Download SVG</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="downloadEps()">Download EPS</button>
           <div style="display:inline-flex;gap:0.35rem;align-items:center;">
             <select id="pngScale" class="png-select" aria-label="PNG export size">
               <option value="512">512 px</option>
@@ -742,17 +837,27 @@ const state = {
   preset: 'logoSharp',
   fileName: 'vectorized-logo',
   rasterUrl: '',
+  originalUrl: '',
   sourceImg: null,
   scaleFactor: 2,
   bgMode: 'flood',
+  colorMode: 'color',
+  layerType: 'stack',
+  customPalette: null,
   pickingBg: false,
   wireframe: false,
   zoom: 1,
+  panX: 0,
+  panY: 0,
   viewMode: 'split',
   svgCode: '',
   hiddenColors: new Set(),
   undoStack: [],
-  redoStack: []
+  redoStack: [],
+  rasterEditing: false,
+  rasterTool: 'fill',
+  rasterUndo: [],
+  rasterRedo: []
 };
 
 const $ = id => document.getElementById(id);
@@ -775,12 +880,36 @@ document.querySelectorAll('.preset-btn').forEach(btn => {
     btn.classList.add('active');
     const p = PRESETS[btn.dataset.preset];
     state.preset = btn.dataset.preset;
+    state.customPalette = null;
+    state.colorMode = p.otsu ? 'bw' : 'color';
+    $('colorModeGroup').querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.cmode === state.colorMode));
     $('optColors').value = p.colors;
     $('optPrecision').value = p.precision;
     $('optOmit').value = p.omit;
     $('optBlur').value = p.blur;
     $('optStroke').value = p.stroke;
+    $('optRightAngle').checked = !!p.rightangle;
+    document.querySelectorAll('.pal-chip').forEach(c => c.classList.toggle('active', c.dataset.pal === 'auto'));
     syncControlLabels();
+    if (state.sourceImg) retraceNow();
+  });
+});
+
+$('colorModeGroup').querySelectorAll('.seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('colorModeGroup').querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.colorMode = btn.dataset.cmode;
+    if (state.colorMode !== 'color') state.customPalette = null;
+    if (state.sourceImg) retraceNow();
+  });
+});
+
+$('layerTypeGroup').querySelectorAll('.seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('layerTypeGroup').querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.layerType = btn.dataset.ltype;
     if (state.sourceImg) retraceNow();
   });
 });
@@ -824,11 +953,16 @@ function scheduleRetrace() {
   retraceTimer = setTimeout(retraceNow, 95);
 }
 
+$('optColors').addEventListener('input', () => { state.customPalette = null; document.querySelectorAll('.pal-chip').forEach(c => c.classList.toggle('active', c.dataset.pal === 'auto')); });
 ['optSharpen', 'optContrast', 'optColors', 'optPrecision', 'optOmit', 'optBlur', 'optStroke', 'optBgTol'].forEach(id => {
   $(id).addEventListener('input', scheduleRetrace);
 });
-['optInvert', 'optAutoCrop'].forEach(id => {
+['optInvert', 'optAutoCrop', 'optRightAngle', 'optSvgBgColor'].forEach(id => {
   $(id).addEventListener('change', () => { if (state.sourceImg) retraceNow(); });
+});
+$('optSvgBg').addEventListener('change', () => {
+  $('svgBgColorRow').classList.toggle('hidden', !$('optSvgBg').checked);
+  if (state.sourceImg) retraceNow();
 });
 $('optKeyColor').addEventListener('change', () => {
   if (state.bgMode === 'off') {
@@ -874,24 +1008,85 @@ function handleFile(file) {
   reader.readAsDataURL(file);
 }
 
-function loadImageUrl(url, saveRecent) {
+function loadImageUrl(url, saveRecent, isOriginal = true) {
   const img = new Image();
   img.onload = () => {
     state.rasterUrl = url;
+    if (isOriginal) {
+      state.originalUrl = url;
+      state.customPalette = null;
+      state.rasterUndo = [];
+      state.rasterRedo = [];
+    }
     state.sourceImg = img;
     state.hiddenColors.clear();
     state.undoStack = [];
     state.redoStack = [];
     updateHistoryButtons();
     detectCornerHex(img);
+    extractSuggestedPalettes(img);
     if (saveRecent) saveRecentItem(url, state.fileName);
     dropZone.classList.add('hidden');
     workspace.classList.remove('hidden');
     $('resetBtn').classList.remove('hidden');
+    if (state.rasterEditing) toggleRasterEditor(false);
+    resetPanZoom();
     retraceNow();
   };
   img.onerror = () => showToast('Could not decode image.');
   img.src = url;
+}
+
+function extractSuggestedPalettes(img) {
+  const box = $('suggestedPalettes');
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, 64, 64);
+  const d = ctx.getImageData(0, 0, 64, 64).data;
+  const buckets = new Map();
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 128) continue;
+    const r = (d[i] >> 4) << 4, g = (d[i + 1] >> 4) << 4, b = (d[i + 2] >> 4) << 4;
+    const key = (r << 16) | (g << 8) | b;
+    const cur = buckets.get(key);
+    if (cur) { cur.r += d[i]; cur.g += d[i + 1]; cur.b += d[i + 2]; cur.n++; }
+    else buckets.set(key, { r: d[i], g: d[i + 1], b: d[i + 2], n: 1 });
+  }
+  const sorted = [...buckets.values()].sort((a, b) => b.n - a.n).map(v => ({
+    r: Math.round(v.r / v.n), g: Math.round(v.g / v.n), b: Math.round(v.b / v.n), a: 255
+  }));
+  const distinct = [];
+  for (const col of sorted) {
+    if (!distinct.some(x => Math.abs(x.r - col.r) + Math.abs(x.g - col.g) + Math.abs(x.b - col.b) < 42)) {
+      distinct.push(col);
+      if (distinct.length >= 16) break;
+    }
+  }
+  if (distinct.length < 2) { box.classList.add('hidden'); return; }
+  const sizes = [2, 4, 8, 16].filter(n => n <= distinct.length);
+  box.classList.remove('hidden');
+  box.innerHTML = `<button type="button" class="pal-chip ${!state.customPalette ? 'active' : ''}" data-pal="auto" onclick="selectSuggestedPalette(0,this)"><span>Auto Palette</span><span style="color:var(--muted);font-size:0.68rem;">Default</span></button>` +
+    sizes.map(n => {
+      const sub = distinct.slice(0, n);
+      const dots = sub.slice(0, 8).map(c => `<span class="pal-dot" style="background:rgb(${c.r},${c.g},${c.b})"></span>`).join('');
+      return `<button type="button" class="pal-chip" data-pal="${n}" onclick='selectSuggestedPalette(${n},this,${JSON.stringify(sub)})'><span>${n} Colors</span><span class="pal-swatches">${dots}</span></button>`;
+    }).join('');
+}
+
+function selectSuggestedPalette(n, btn, pal) {
+  document.querySelectorAll('.pal-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  if (!n || !pal) {
+    state.customPalette = null;
+  } else {
+    state.customPalette = pal;
+    state.colorMode = 'color';
+    $('colorModeGroup').querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.cmode === 'color'));
+    $('optColors').value = n;
+    syncControlLabels();
+  }
+  if (state.sourceImg) retraceNow();
 }
 
 function detectCornerHex(img) {
@@ -1198,73 +1393,148 @@ function autoCropSvgViewBox(svgStr) {
   return out;
 }
 
+function applyGrayscale(imgData) {
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] === 0) continue;
+    const g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+    d[i] = g; d[i + 1] = g; d[i + 2] = g;
+  }
+  return imgData;
+}
+
+function showTraceProgress(pct, msg) {
+  const el = $('traceProgress');
+  el.classList.remove('hidden');
+  $('tracePct').textContent = pct + '%';
+  $('traceFill').style.width = pct + '%';
+  $('traceMsg').textContent = msg;
+}
+
+function hideTraceProgress() {
+  $('traceProgress').classList.add('hidden');
+}
+
+function postProcessSvg(svgStr) {
+  let out = autoCropSvgViewBox(svgStr);
+  if (state.layerType === 'stroke' || $('optSvgBg').checked) {
+    const doc = new DOMParser().parseFromString(out, 'image/svg+xml');
+    const svgEl = doc.documentElement;
+    if (state.layerType === 'stroke') {
+      const sw = Math.max(1, parseFloat($('optStroke').value) || 1.5);
+      svgEl.querySelectorAll('path').forEach(p => {
+        const col = p.getAttribute('stroke') || p.getAttribute('fill') || '#000000';
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', col);
+        p.setAttribute('stroke-width', String(sw));
+        p.setAttribute('stroke-linecap', 'round');
+        p.setAttribute('stroke-linejoin', 'round');
+      });
+    }
+    if ($('optSvgBg').checked) {
+      const vb = (svgEl.getAttribute('viewBox') || '0 0 100 100').trim().split(/\s+/);
+      const rect = doc.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', vb[0] || '0');
+      rect.setAttribute('y', vb[1] || '0');
+      rect.setAttribute('width', vb[2] || '100%');
+      rect.setAttribute('height', vb[3] || '100%');
+      rect.setAttribute('fill', $('optSvgBgColor').value || '#ffffff');
+      svgEl.insertBefore(rect, svgEl.firstChild);
+    }
+    out = new XMLSerializer().serializeToString(svgEl);
+  }
+  return out;
+}
+
+let traceJobId = 0;
 function retraceNow() {
   if (!state.sourceImg || typeof ImageTracer === 'undefined') return;
+  const jobId = ++traceJobId;
   const t0 = performance.now();
   const img = state.sourceImg;
   const natW = img.naturalWidth || img.width;
   const natH = img.naturalHeight || img.height;
 
-  const targetMax = Math.min(1150, Math.max(natW, natH) * state.scaleFactor);
-  const scale = targetMax / Math.max(natW, natH);
-  const w = Math.max(1, Math.round(natW * scale));
-  const h = Math.max(1, Math.round(natH * scale));
+  showTraceProgress(18, 'Preparing & sharpening raster...');
+  setTimeout(() => {
+    if (jobId !== traceJobId) return;
+    const targetMax = Math.min(1150, Math.max(natW, natH) * state.scaleFactor);
+    const scale = targetMax / Math.max(natW, natH);
+    const w = Math.max(1, Math.round(natW * scale));
+    const h = Math.max(1, Math.round(natH * scale));
 
-  const canvas = document.createElement('canvas');
-  canvas.width = w; canvas.height = h;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, 0, 0, w, h);
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, w, h);
 
-  let imgData = ctx.getImageData(0, 0, w, h);
-  imgData = applyContrastAndInvert(imgData, parseInt($('optContrast').value, 10) || 0, $('optInvert').checked);
-  imgData = applySharpen(imgData, parseInt($('optSharpen').value, 10) || 0);
-  imgData = removeBackgroundPixels(imgData, state.bgMode, $('optKeyColor').value, parseInt($('optBgTol').value, 10) || 40);
+    let imgData = ctx.getImageData(0, 0, w, h);
+    imgData = applyContrastAndInvert(imgData, parseInt($('optContrast').value, 10) || 0, $('optInvert').checked);
+    imgData = applySharpen(imgData, parseInt($('optSharpen').value, 10) || 0);
+    imgData = removeBackgroundPixels(imgData, state.bgMode, $('optKeyColor').value, parseInt($('optBgTol').value, 10) || 40);
 
-  const presetMeta = PRESETS[state.preset] || PRESETS.logoSharp;
-  if (presetMeta.otsu) imgData = applyOtsuThreshold(imgData);
+    if (state.colorMode === 'gray') imgData = applyGrayscale(imgData);
+    else if (state.colorMode === 'bw') imgData = applyOtsuThreshold(imgData);
 
-  const precision = parseFloat($('optPrecision').value) || 0.5;
-  const options = {
-    ltres: precision,
-    qtres: precision,
-    pathomit: Math.round((parseInt($('optOmit').value, 10) || 0) * Math.max(1, state.scaleFactor * 0.75)),
-    rightangleenhance: presetMeta.rightangle,
-    colorsampling: presetMeta.sampling,
-    numberofcolors: presetMeta.otsu ? 2 : (parseInt($('optColors').value, 10) || 8),
-    mincolorratio: 0,
-    colorquantcycles: 3,
-    strokewidth: parseFloat($('optStroke').value) || 0,
-    linefilter: presetMeta.linefilter,
-    scale: 1,
-    roundcoords: presetMeta.round,
-    viewbox: true,
-    desc: false,
-    blurradius: parseInt($('optBlur').value, 10) || 0,
-    blurdelta: 20
-  };
+    showTraceProgress(55, 'Quantizing & tracing Bézier curves...');
+    setTimeout(() => {
+      if (jobId !== traceJobId) return;
+      const presetMeta = PRESETS[state.preset] || PRESETS.logoSharp;
+      const precision = parseFloat($('optPrecision').value) || 0.5;
+      const isBw = state.colorMode === 'bw';
+      const isCutout = state.layerType === 'cutout';
+      const options = {
+        ltres: precision,
+        qtres: precision,
+        pathomit: Math.round((parseInt($('optOmit').value, 10) || 0) * Math.max(1, state.scaleFactor * 0.75)),
+        rightangleenhance: $('optRightAngle').checked,
+        colorsampling: state.customPalette ? 0 : (isBw ? 0 : presetMeta.sampling),
+        numberofcolors: isBw ? 2 : (state.customPalette ? state.customPalette.length : (parseInt($('optColors').value, 10) || 8)),
+        mincolorratio: 0,
+        colorquantcycles: state.customPalette ? 1 : 3,
+        layering: isCutout ? 1 : 0,
+        strokewidth: isCutout ? 0 : (parseFloat($('optStroke').value) || 0),
+        linefilter: presetMeta.linefilter,
+        scale: 1,
+        roundcoords: presetMeta.round,
+        viewbox: true,
+        desc: false,
+        blurradius: parseInt($('optBlur').value, 10) || 0,
+        blurdelta: 20
+      };
+      if (state.customPalette && !isBw) options.pal = state.customPalette.map(c => ({ ...c }));
 
-  let rawSvg = ImageTracer.imagedataToSVG(imgData, options);
-  rawSvg = rgbAttrToHex(rawSvg)
-    .replace(/<path\b[^>]*\bopacity="0(?:\.0+)?"[^>]*\/?>/gi, '')
-    .replace(/\s+desc="[^"]*"/, '')
-    .replace(/\s+version="1\.1"/, '');
+      let rawSvg = ImageTracer.imagedataToSVG(imgData, options);
+      rawSvg = rgbAttrToHex(rawSvg)
+        .replace(/<path\b[^>]*\bopacity="0(?:\.0+)?"[^>]*\/?>/gi, '')
+        .replace(/\s+desc="[^"]*"/, '')
+        .replace(/\s+version="1\.1"/, '');
 
-  state.svgCode = autoCropSvgViewBox(rawSvg);
-  state.hiddenColors.clear();
-  const elapsed = Math.round(performance.now() - t0);
-  $('statDims').textContent = `${natW} × ${natH} px (${state.scaleFactor}x)`;
-  $('statTime').textContent = `${elapsed} ms`;
-  renderResult();
+      showTraceProgress(90, 'Optimizing SVG viewBox & layers...');
+      state.svgCode = postProcessSvg(rawSvg);
+      state.hiddenColors.clear();
+      const elapsed = Math.round(performance.now() - t0);
+      $('statDims').textContent = `${natW} × ${natH} px (${state.scaleFactor}x)`;
+      $('statTime').textContent = `${elapsed} ms`;
+      renderResult();
+      hideTraceProgress();
+    }, 16);
+  }, 16);
+}
+
+function getPathColorHex(p) {
+  const f = (p.getAttribute('fill') || '').toLowerCase();
+  if (f && f !== 'none') return f;
+  return (p.getAttribute('stroke') || '').toLowerCase();
 }
 
 function getVisibleSvgCode() {
   if (!state.hiddenColors.size) return state.svgCode;
   const doc = new DOMParser().parseFromString(state.svgCode, 'image/svg+xml');
   doc.querySelectorAll('path').forEach(p => {
-    const f = (p.getAttribute('fill') || '').toLowerCase();
-    if (state.hiddenColors.has(f)) p.remove();
+    if (state.hiddenColors.has(getPathColorHex(p))) p.remove();
   });
   return new XMLSerializer().serializeToString(doc.documentElement);
 }
@@ -1323,12 +1593,11 @@ function redoLayerEdit() {
 
 function renderColorLayers() {
   const counts = new Map();
-  const re = /fill="(#[0-9a-fA-F]{6})"/g;
-  let m;
-  while ((m = re.exec(state.svgCode)) !== null) {
-    const hex = m[1].toLowerCase();
-    counts.set(hex, (counts.get(hex) || 0) + 1);
-  }
+  const doc = new DOMParser().parseFromString(state.svgCode, 'image/svg+xml');
+  doc.querySelectorAll('path').forEach(p => {
+    const hex = getPathColorHex(p);
+    if (/^#[0-9a-f]{6}$/i.test(hex)) counts.set(hex, (counts.get(hex) || 0) + 1);
+  });
   const list = $('layersList');
   if (!counts.size) {
     list.innerHTML = '<span style="font-size:0.78rem;color:var(--muted);">No vector color layers</span>';
@@ -1372,7 +1641,7 @@ function deleteLayer(hex) {
   pushUndo();
   const doc = new DOMParser().parseFromString(state.svgCode, 'image/svg+xml');
   doc.querySelectorAll('path').forEach(p => {
-    if ((p.getAttribute('fill') || '').toLowerCase() === hex) p.remove();
+    if (getPathColorHex(p) === hex) p.remove();
   });
   state.hiddenColors.delete(hex);
   state.svgCode = autoCropSvgViewBox(new XMLSerializer().serializeToString(doc.documentElement));
@@ -1387,11 +1656,32 @@ function toggleWireframe() {
   [$('afterLayer'), $('sideAfter'), $('svgOnlyWrap')].forEach(el => el.classList.toggle('wireframe', state.wireframe));
 }
 
+function applyPanZoom() {
+  [$('compareWrap'), $('sideWrap'), $('svgOnlyWrap')].forEach(el => {
+    el.style.setProperty('--zoom', String(state.zoom));
+    el.style.setProperty('--pan-x', state.panX.toFixed(1) + 'px');
+    el.style.setProperty('--pan-y', state.panY.toFixed(1) + 'px');
+  });
+}
+
+function resetPanZoom(btn) {
+  state.zoom = 1;
+  state.panX = 0;
+  state.panY = 0;
+  document.querySelectorAll('[data-zoom]').forEach(b => b.classList.toggle('active', b.dataset.zoom === '1'));
+  if (btn) btn.classList.add('active');
+  applyPanZoom();
+}
+
 function setZoom(z, btn) {
-  state.zoom = z;
-  btn.parentElement.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  [$('compareWrap'), $('sideWrap'), $('svgOnlyWrap')].forEach(el => el.style.setProperty('--zoom', String(z)));
+  state.zoom = Math.max(0.5, Math.min(8, z));
+  if (btn) {
+    btn.parentElement.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  } else {
+    document.querySelectorAll('[data-zoom]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.zoom) === state.zoom));
+  }
+  applyPanZoom();
 }
 
 function setViewMode(mode) {
@@ -1427,38 +1717,300 @@ function formatSvgOutput(pretty) {
   renderResult();
 }
 
-/* Split comparison slider */
-(function initSplitSlider() {
+/* Split comparison slider + Synchronized Pan & Wheel-Zoom */
+(function initSplitAndPanZoom() {
   const wrap = $('compareWrap');
   const div = $('compareDivider');
-  let dragging = false;
+  let draggingSplit = false;
   function setPct(clientX) {
     const r = wrap.getBoundingClientRect();
     const pct = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
     wrap.style.setProperty('--split', pct.toFixed(1) + '%');
     div.setAttribute('aria-valuenow', Math.round(pct));
   }
-  div.addEventListener('pointerdown', e => { dragging = true; div.setPointerCapture(e.pointerId); setPct(e.clientX); });
-  wrap.addEventListener('pointerdown', e => { if (!state.pickingBg && e.target === wrap) { dragging = true; setPct(e.clientX); } });
-  window.addEventListener('pointermove', e => { if (dragging) setPct(e.clientX); });
-  window.addEventListener('pointerup', () => { dragging = false; });
+  div.addEventListener('pointerdown', e => { e.stopPropagation(); draggingSplit = true; div.setPointerCapture(e.pointerId); setPct(e.clientX); });
+  window.addEventListener('pointermove', e => { if (draggingSplit) setPct(e.clientX); });
+  window.addEventListener('pointerup', () => { draggingSplit = false; });
   div.addEventListener('keydown', e => {
     const cur = parseFloat(wrap.style.getPropertyValue('--split')) || 50;
     if (e.key === 'ArrowLeft') { const n = Math.max(0, cur - 5); wrap.style.setProperty('--split', n + '%'); div.setAttribute('aria-valuenow', n); }
     if (e.key === 'ArrowRight') { const n = Math.min(100, cur + 5); wrap.style.setProperty('--split', n + '%'); div.setAttribute('aria-valuenow', n); }
   });
+
+  let panning = false, startX = 0, startY = 0, basePanX = 0, basePanY = 0;
+  [$('compareWrap'), $('sideBefore'), $('sideAfter'), $('svgOnlyWrap')].forEach(el => {
+    el.addEventListener('wheel', e => {
+      if (!state.sourceImg) return;
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.15 : 0.87;
+      setZoom(Number((state.zoom * factor).toFixed(2)));
+    }, { passive: false });
+
+    el.addEventListener('pointerdown', e => {
+      if (state.pickingBg || draggingSplit || e.target === div || div.contains(e.target)) return;
+      panning = true;
+      startX = e.clientX; startY = e.clientY;
+      basePanX = state.panX; basePanY = state.panY;
+      el.classList.add('panning');
+    });
+  });
+  window.addEventListener('pointermove', e => {
+    if (!panning) return;
+    state.panX = basePanX + (e.clientX - startX);
+    state.panY = basePanY + (e.clientY - startY);
+    applyPanZoom();
+  });
+  window.addEventListener('pointerup', () => {
+    if (!panning) return;
+    panning = false;
+    [$('compareWrap'), $('sideBefore'), $('sideAfter'), $('svgOnlyWrap')].forEach(el => el.classList.remove('panning'));
+  });
+})();
+
+/* Interactive Raster Pre-Editor */
+function toggleRasterEditor(force) {
+  if (!state.sourceImg) return;
+  state.rasterEditing = typeof force === 'boolean' ? force : !state.rasterEditing;
+  $('editRasterBtn').classList.toggle('active', state.rasterEditing);
+  $('rasterEditorWrap').classList.toggle('hidden', !state.rasterEditing);
+  $('stagePreviewArea').classList.toggle('hidden', state.rasterEditing);
+  if (state.rasterEditing) initRasterEditorCanvas();
+}
+
+function initRasterEditorCanvas() {
+  const c = $('rasterEditorCanvas');
+  const img = state.sourceImg;
+  const maxDim = 900;
+  const natW = img.naturalWidth || img.width;
+  const natH = img.naturalHeight || img.height;
+  const scale = Math.min(1, maxDim / Math.max(natW, natH));
+  c.width = Math.max(1, Math.round(natW * scale));
+  c.height = Math.max(1, Math.round(natH * scale));
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  updateRasterHistoryButtons();
+}
+
+function setRasterTool(tool, btn) {
+  state.rasterTool = tool;
+  btn.parentElement.querySelectorAll('.mini-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function pushRasterUndo() {
+  const c = $('rasterEditorCanvas');
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  state.rasterUndo.push(ctx.getImageData(0, 0, c.width, c.height));
+  if (state.rasterUndo.length > 20) state.rasterUndo.shift();
+  state.rasterRedo = [];
+  updateRasterHistoryButtons();
+}
+
+function updateRasterHistoryButtons() {
+  $('rasterUndoBtn').disabled = state.rasterUndo.length === 0;
+  $('rasterRedoBtn').disabled = state.rasterRedo.length === 0;
+}
+
+function undoRasterEdit() {
+  if (!state.rasterUndo.length) return;
+  const c = $('rasterEditorCanvas');
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  state.rasterRedo.push(ctx.getImageData(0, 0, c.width, c.height));
+  ctx.putImageData(state.rasterUndo.pop(), 0, 0);
+  updateRasterHistoryButtons();
+}
+
+function redoRasterEdit() {
+  if (!state.rasterRedo.length) return;
+  const c = $('rasterEditorCanvas');
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  state.rasterUndo.push(ctx.getImageData(0, 0, c.width, c.height));
+  ctx.putImageData(state.rasterRedo.pop(), 0, 0);
+  updateRasterHistoryButtons();
+}
+
+function resetRasterToSource() {
+  if (!state.originalUrl) return;
+  state.rasterUndo = [];
+  state.rasterRedo = [];
+  loadImageUrl(state.originalUrl, false, false);
+  showToast('Restored original raster image');
+}
+
+function applyRasterEdits() {
+  const c = $('rasterEditorCanvas');
+  const url = c.toDataURL('image/png');
+  toggleRasterEditor(false);
+  loadImageUrl(url, false, false);
+  showToast('Applied raster edits & re-traced');
+}
+
+(function initRasterCanvasEvents() {
+  const c = $('rasterEditorCanvas');
+  let drawing = false, lastPt = null;
+
+  function getPt(e) {
+    const r = c.getBoundingClientRect();
+    return {
+      x: Math.max(0, Math.min(c.width - 1, Math.floor((e.clientX - r.left) * (c.width / r.width)))),
+      y: Math.max(0, Math.min(c.height - 1, Math.floor((e.clientY - r.top) * (c.height / r.height))))
+    };
+  }
+
+  function floodFillAt(sx, sy, fillRgb, tol) {
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    const imgData = ctx.getImageData(0, 0, c.width, c.height);
+    const d = imgData.data, w = c.width, h = c.height;
+    const idx0 = (sy * w + sx) * 4;
+    const sr = d[idx0], sg = d[idx0 + 1], sb = d[idx0 + 2], sa = d[idx0 + 3];
+    const tolSq = tol * tol * 4;
+    const visited = new Uint8Array(w * h);
+    const q = new Int32Array(w * h);
+    let head = 0, tail = 0;
+    const start = sy * w + sx;
+    visited[start] = 1; q[tail++] = start;
+    while (head < tail) {
+      const cur = q[head++], p = cur * 4;
+      d[p] = fillRgb[0]; d[p + 1] = fillRgb[1]; d[p + 2] = fillRgb[2]; d[p + 3] = fillRgb[3];
+      const x = cur % w, y = (cur - x) / w;
+      const nb = [];
+      if (x > 0) nb.push(cur - 1);
+      if (x + 1 < w) nb.push(cur + 1);
+      if (y > 0) nb.push(cur - w);
+      if (y + 1 < h) nb.push(cur + w);
+      for (const n of nb) {
+        if (visited[n]) continue;
+        const np = n * 4;
+        const dr = d[np] - sr, dg = d[np + 1] - sg, db = d[np + 2] - sb, da = d[np + 3] - sa;
+        if (dr * dr + dg * dg + db * db + da * da <= tolSq) {
+          visited[n] = 1; q[tail++] = n;
+        }
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  function paintSegment(p0, p1, erase) {
+    const ctx = c.getContext('2d');
+    const size = parseInt($('rasterBrushSize').value, 10) || 6;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = size;
+    if (erase) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+    } else {
+      ctx.strokeStyle = $('rasterColor').value;
+    }
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.lineTo(p1.x, p1.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  c.addEventListener('pointerdown', e => {
+    const pt = getPt(e);
+    if (state.rasterTool === 'pick') {
+      const p = c.getContext('2d').getImageData(pt.x, pt.y, 1, 1).data;
+      const hex = '#' + [p[0], p[1], p[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+      $('rasterColor').value = hex;
+      showToast('Picked ' + hex);
+      return;
+    }
+    pushRasterUndo();
+    if (state.rasterTool === 'fill') {
+      const [r, g, b] = hexToRgb($('rasterColor').value);
+      const tol = parseInt($('rasterFillTol').value, 10) || 28;
+      floodFillAt(pt.x, pt.y, [r, g, b, 255], tol);
+      return;
+    }
+    drawing = true;
+    lastPt = pt;
+    paintSegment(pt, pt, state.rasterTool === 'erase');
+  });
+
+  window.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    const pt = getPt(e);
+    paintSegment(lastPt, pt, state.rasterTool === 'erase');
+    lastPt = pt;
+  });
+  window.addEventListener('pointerup', () => { drawing = false; });
 })();
 
 /* Keyboard Undo / Redo */
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && state.sourceImg) {
-    e.preventDefault(); undoLayerEdit();
+    e.preventDefault();
+    state.rasterEditing ? undoRasterEdit() : undoLayerEdit();
   } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') || ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z')) {
-    if (state.sourceImg) { e.preventDefault(); redoLayerEdit(); }
+    if (state.sourceImg) {
+      e.preventDefault();
+      state.rasterEditing ? redoRasterEdit() : redoLayerEdit();
+    }
   }
 });
 
 /* Export & WonderSVG Suite Handoff */
+function downloadEps() {
+  const svg = getVisibleSvgCode();
+  if (!svg) return;
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  const svgEl = doc.documentElement;
+  const vb = (svgEl.getAttribute('viewBox') || '0 0 400 400').trim().split(/\s+/).map(Number);
+  const vx = vb[0] || 0, vy = vb[1] || 0, vw = vb[2] || 400, vh = vb[3] || 400;
+  const psLines = [
+    '%!PS-Adobe-3.0 EPSF-3.0',
+    `%%BoundingBox: 0 0 ${Math.ceil(vw)} ${Math.ceil(vh)}`,
+    '%%Creator: WonderSVG Vectorizer',
+    '%%EndComments',
+    'gsave',
+    `0 ${vh.toFixed(2)} translate 1 -1 scale`,
+    `${(-vx).toFixed(2)} ${(-vy).toFixed(2)} translate`
+  ];
+  doc.querySelectorAll('path').forEach(p => {
+    const d = p.getAttribute('d') || '';
+    const fill = p.getAttribute('fill');
+    const stroke = p.getAttribute('stroke');
+    const isStroke = !fill || fill === 'none';
+    const colHex = (isStroke ? stroke : fill) || '#000000';
+    const [r, g, b] = hexToRgb(colHex);
+    const cmds = d.match(/[MLQCZmlqcz][^MLQCZmlqcz]*/g) || [];
+    let cx = 0, cy = 0;
+    psLines.push(`${(r / 255).toFixed(3)} ${(g / 255).toFixed(3)} ${(b / 255).toFixed(3)} setrgbcolor newpath`);
+    for (const seg of cmds) {
+      const op = seg[0], nums = (seg.slice(1).match(/-?[\d.]+/g) || []).map(Number);
+      if (op === 'M' && nums.length >= 2) { cx = nums[0]; cy = nums[1]; psLines.push(`${cx.toFixed(2)} ${cy.toFixed(2)} moveto`); }
+      else if (op === 'L' && nums.length >= 2) { cx = nums[0]; cy = nums[1]; psLines.push(`${cx.toFixed(2)} ${cy.toFixed(2)} lineto`); }
+      else if (op === 'Q' && nums.length >= 4) {
+        const x1 = cx + (2 / 3) * (nums[0] - cx), y1 = cy + (2 / 3) * (nums[1] - cy);
+        const x2 = nums[2] + (2 / 3) * (nums[0] - nums[2]), y2 = nums[3] + (2 / 3) * (nums[1] - nums[3]);
+        cx = nums[2]; cy = nums[3];
+        psLines.push(`${x1.toFixed(2)} ${y1.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)} ${cx.toFixed(2)} ${cy.toFixed(2)} curveto`);
+      } else if (op === 'C' && nums.length >= 6) {
+        cx = nums[4]; cy = nums[5];
+        psLines.push(`${nums[0].toFixed(2)} ${nums[1].toFixed(2)} ${nums[2].toFixed(2)} ${nums[3].toFixed(2)} ${cx.toFixed(2)} ${cy.toFixed(2)} curveto`);
+      } else if (op === 'Z' || op === 'z') { psLines.push('closepath'); }
+    }
+    if (isStroke) {
+      psLines.push(`${parseFloat(p.getAttribute('stroke-width') || '1').toFixed(2)} setlinewidth stroke`);
+    } else {
+      psLines.push('fill');
+    }
+  });
+  psLines.push('grestore', 'showpage', '%%EOF');
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([psLines.join('\n')], { type: 'application/postscript' }));
+  a.href = url;
+  a.download = state.fileName + '.eps';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('Downloaded ' + state.fileName + '.eps');
+}
+
 function downloadSvg() {
   const svg = getVisibleSvgCode();
   if (!svg) return;

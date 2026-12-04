@@ -38,11 +38,27 @@ It is built by [Mayank (Wondermayank)](https://wondermayank.in) as part of the *
 - 📱 Responsive layout
 - 🆓 Free, no signup
 
+## 🚀 v2 Update
+
+### `vector.html` — Pro Logo Image Vectorizer (v2)
+- **Color Modes & Suggested Palettes:** `Color`, `Grayscale`, and `B&W (Otsu)` modes with auto-extracted `2 / 4 / 8 / 16` dominant color palette chips.
+- **Layer Types & Output Controls:** `Stack`, `Cutout` (non-overlapping), and `Stroke` (outline-only) modes, **Sharp Corners** toggle, and optional **Solid SVG Background**.
+- **Interactive Raster Pre-Editor (`Edit Raster`):** Clean up images before vectorizing using **Bucket Fill** (with tolerance), **Brush**, **Eraser**, **Eyedropper**, and **Undo/Redo**.
+- **Synchronized Pan & Wheel-Zoom:** Drag-to-pan and mouse-wheel zoom (`0.5x`–`8x`) synced across `Split`, `Side by Side`, and `SVG Only` views, plus a live progress overlay.
+- **EPS Vector Export:** Export traced vector paths as `.eps` alongside SVG, 4K PNG, React JSX, Vue SFC, and Data URI.
+
+### `unlimited-svg.html` — WonderSVG Converter AI (New)
+- **Local Model Caching Popup:** Prompts on first launch to download and cache the local browser model bundle with a live progress bar, percentage, and MB downloaded counter.
+- **2048 × 2048 Input Preprocessor:** Automatically flattens alpha transparency onto white and pads to a `2048 × 2048` (or `1024 × 1024`) neutral-gray canvas.
+- **Temperature Presets & Exports:** `0.0 Exact`, `0.2 CAD`, and `0.65 Scene` presets, `Split` / `Side by Side` / `2048×2048 Input` / `SVG Only` views, `Wireframe` mode, and SVG / 4K PNG / React JSX / Data URI exports.
+
 ## 🧭 Pages
 
 | Page | What it does |
 |------|--------------|
 | `index.html` | **Explore:** the main logo explorer with search, filters and copy/download |
+| `vector.html` | **Pro Logo Vectorizer (v2):** image-to-SVG tracer with raster pre-editor, palettes, pan/zoom, and EPS export |
+| `unlimited-svg.html` | **WonderSVG Converter AI:** 2048×2048 browser converter with local model download & caching |
 | `svg_viewer.html` | **SVG Viewer:** preview SVG files |
 | `svg_maker.html` | **SVG Maker:** create and edit SVGs |
 
@@ -73,11 +89,13 @@ Then open `http://localhost:8000`.
 
 ```
 logos/
-├── assets/            # Site assets (favicon, etc.)
+├── assets/            # Site assets (favicon, clay-shell, imagetracer)
 ├── categories/        # Category data
 ├── logos/             # The SVG logo files
 ├── build.js           # Build script for the logo data
 ├── index.html         # Explorer
+├── vector.html        # Pro Logo Vectorizer (v2)
+├── unlimited-svg.html # WonderSVG Converter AI
 ├── svg_viewer.html    # SVG Viewer
 ├── svg_maker.html     # SVG Maker
 └── .gitattributes

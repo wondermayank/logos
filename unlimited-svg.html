@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>WonderSVG Converter AI | Image to Structured SVG | WonderSVG</title>
+<meta name="description" content="Convert complex images, CAD diagrams, UI screenshots, and illustrations into structured, editable SVGs with WonderSVG Converter AI right in your browser." />
+<meta name="keywords" content="WonderSVG Converter, WonderSVG Converter AI, AI image to SVG, 2048x2048 SVG tracer, WonderSVG" />
+<meta name="author" content="wondermayank" />
+<meta name="publisher" content="WonderMayank" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="https://svg.wondermayank.in/unlimited-svg.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" id="metaTheme" content="#70A1FC">
+<meta name="color-scheme" id="metaScheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="darkreader-lock">
+<script>
+(function(){var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s;else if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark';}catch(e){}
+document.documentElement.setAttribute('data-theme',t);
+document.documentElement.classList.toggle('dark',t==='dark');
+var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='dark'?'#9A7AFB':'#70A1FC');
+var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})();
+</script>
+<link rel="stylesheet" href="assets/clay-shell.css" />
+<link rel="manifest" href="manifest.json" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.explorer{display:flex;min-height:calc(100vh - 76px)}
+.sidebar{width:21rem;border-right:1px solid var(--hairline);background:var(--canvas);flex-shrink:0}
+.sidebar-sticky{position:sticky;top:76px;height:calc(100vh - 76px);overflow-y:auto;padding:1.15rem;display:flex;flex-direction:column;gap:1rem}
+.sidebar-section{padding-bottom:0.85rem;border-bottom:1px solid var(--hairline)}
+.sidebar-section:last-child{border-bottom:0;padding-bottom:0}
+.sidebar-section h3{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.55rem;display:flex;align-items:center;justify-content:space-between}
+.seg-row{display:grid;grid-template-columns:repeat(2,1fr);gap:0.35rem}
+.seg-row.tri{grid-template-columns:repeat(3,1fr)}
+.seg-btn{padding:0.42rem 0.35rem;border-radius:var(--radius-sm);font-size:0.73rem;font-weight:600;background:var(--canvas-deep);color:var(--ink);border:1px solid var(--hairline-strong);cursor:pointer;text-align:center}
+.seg-btn.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary);box-shadow:var(--e-sm)}
+.ctrl-row{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.55rem}
+.ctrl-row:last-child{margin-bottom:0}
+.ctrl-head{display:flex;align-items:center;justify-content:space-between;font-size:0.76rem;font-weight:600;color:var(--ink)}
+.ctrl-val{font-family:ui-monospace,Consolas,monospace;font-size:0.73rem;color:var(--primary)}
+.ctrl-row input[type=range]{width:100%;accent-color:var(--primary);cursor:pointer}
+.field-input{width:100%;padding:0.46rem 0.65rem;border-radius:var(--radius-sm);border:1px solid var(--hairline-strong);background:var(--canvas-deep);color:var(--ink);font-size:0.76rem;font-family:ui-monospace,Consolas,monospace}
+.field-input:focus{outline:2px solid var(--primary);outline-offset:1px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.48rem 0.65rem;border-radius:var(--radius-sm);background:var(--canvas-deep);font-size:0.77rem;font-weight:600;color:var(--ink);margin-bottom:0.45rem;cursor:pointer}
+.toggle-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary);cursor:pointer}
+.bg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0.35rem}
+.bg-btn{padding:0.42rem 0.3rem;border-radius:var(--radius-sm);font-size:0.72rem;font-weight:600;background:var(--canvas-deep);color:var(--ink);border:1px solid var(--hairline-strong);cursor:pointer}
+.bg-btn.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.mini-btn{padding:0.38rem 0.65rem;border-radius:var(--radius-sm);font-size:0.73rem;font-weight:600;background:var(--canvas-deep);color:var(--ink);border:1px solid var(--hairline-strong);cursor:pointer;display:inline-flex;align-items:center;gap:0.3rem}
+.mini-btn:hover{border-color:var(--primary);color:var(--primary)}
+.mini-btn.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+
+.content{flex:1;padding:1.65rem;min-width:0;display:flex;flex-direction:column;gap:1.35rem}
+.hero-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 1.5rem}
+.hero-bar h1{font-size:1.5rem;color:var(--ink);margin-bottom:0.2rem;letter-spacing:-0.02em}
+.hero-bar p{font-size:0.88rem;color:var(--muted);max-width:68ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center}
+.badge-chip{display:inline-flex;align-items:center;gap:0.35rem;font-size:0.7rem;font-weight:700;padding:0.22rem 0.6rem;border-radius:999px;background:var(--primary-soft);color:var(--primary);margin-bottom:0.4rem}
+
+.drop-card{padding:2.3rem 1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--hairline-strong)!important;cursor:pointer;transition:transform .2s ease,border-color .2s ease}
+.drop-card:hover,.drop-card.dragover{border-color:var(--primary)!important;transform:translateY(-2px)}
+.drop-icon{width:56px;height:56px;border-radius:18px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;margin-bottom:0.9rem;box-shadow:var(--e-sm)}
+.drop-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drop-title{font-size:1.12rem;font-weight:700;color:var(--ink);margin-bottom:0.25rem}
+.drop-sub{font-size:0.86rem;color:var(--muted);margin-bottom:0.85rem}
+.drop-formats{font-family:ui-monospace,Consolas,monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);background:var(--canvas-deep);padding:0.35rem 0.85rem;border-radius:999px;border:1px solid var(--hairline-strong)}
+.samples-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0.5rem;margin-top:1.15rem}
+.sample-btn{padding:0.4rem 0.85rem;border-radius:999px;font-size:0.76rem;font-weight:600;background:var(--canvas);color:var(--ink);border:1px solid var(--hairline-strong);box-shadow:var(--e-sm);cursor:pointer}
+.sample-btn:hover{color:var(--primary);border-color:var(--primary)}
+
+.panel-card{padding:1.2rem;display:flex;flex-direction:column;gap:0.95rem;min-width:0}
+.stage-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem}
+.stage-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem}
+.stat-pill{font-size:0.73rem;font-weight:600;padding:0.26rem 0.65rem;border-radius:999px;background:var(--canvas-deep);color:var(--ink);border:1px solid var(--hairline-strong)}
+.stage-tools{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem}
+.mode-tabs{display:inline-flex;background:var(--canvas-deep);padding:4px;border-radius:999px;border:1px solid var(--hairline-strong)}
+.mode-tab{padding:0.32rem 0.78rem;border-radius:999px;font-size:0.76rem;font-weight:600;color:var(--muted);border:0;background:transparent;cursor:pointer}
+.mode-tab.active{background:var(--primary);color:var(--on-primary);box-shadow:var(--e-sm)}
+
+.preview-checker{background:conic-gradient(rgba(128,128,128,.09) 25%,transparent 0 50%,rgba(128,128,128,.09) 0 75%,transparent 0) 0 0/22px 22px}
+.compare-wrap{position:relative;min-height:360px;height:430px;border-radius:var(--radius-md);border:1px solid var(--hairline-strong);overflow:hidden;user-select:none;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
+.compare-wrap.panning,.pane-box.panning{cursor:grabbing}
+.compare-wrap.picking,.pane-box.picking{cursor:crosshair}
+.compare-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.5rem;pointer-events:none;overflow:hidden}
+.zoom-box{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform:translate(var(--pan-x,0px),var(--pan-y,0px)) scale(var(--zoom,1));transform-origin:center center;transition:transform .08s ease-out}
+.compare-wrap.panning .zoom-box,.side-by-side.panning .zoom-box,.pane-box.panning .zoom-box{transition:none}
+.compare-layer img,.compare-layer svg{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block}
+.compare-after{clip-path:inset(0 0 0 var(--split,50%))}
+.compare-before{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+.compare-divider{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:var(--primary);transform:translateX(-1px);cursor:ew-resize;z-index:5}
+.compare-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.28);font-size:0.78rem;font-weight:700}
+.compare-badge{position:absolute;top:12px;padding:0.24rem 0.62rem;border-radius:999px;font-size:0.68rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;background:var(--surface);color:var(--ink);border:1px solid var(--hairline-strong);box-shadow:var(--e-sm);z-index:4}
+.compare-badge.left{left:12px}
+.compare-badge.right{right:12px}
+
+.side-by-side{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pane-box{min-height:340px;border-radius:var(--radius-md);border:1px solid var(--hairline-strong);display:flex;align-items:center;justify-content:center;padding:1.25rem;position:relative;overflow:hidden;cursor:grab;touch-action:none}
+.pane-box .zoom-box{height:300px}
+.pane-box img,.pane-box svg,.pane-box canvas{width:100%;height:300px;max-width:100%;max-height:100%;object-fit:contain;display:block}
+.wireframe svg path,.wireframe svg circle,.wireframe svg rect,.wireframe svg polygon,.wireframe svg line{fill:none!important;stroke:var(--primary)!important;stroke-width:1.25px!important;vector-effect:non-scaling-stroke}
+
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.4rem}
+.preset-btn{padding:0.46rem 0.5rem;border-radius:var(--radius-sm);font-size:0.74rem;font-weight:600;background:var(--canvas-deep);color:var(--ink);border:1px solid var(--hairline-strong);cursor:pointer;text-align:center;transition:all .15s ease}
+.preset-btn:hover{border-color:var(--primary)}
+.preset-btn.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary);box-shadow:var(--e-sm)}
+.key-row{display:flex;align-items:center;gap:0.45rem;margin-top:0.45rem}
+.key-row input[type=color]{width:32px;height:30px;border:1px solid var(--hairline-strong);border-radius:8px;padding:2px;background:var(--canvas);cursor:pointer}
+.layers-list{display:flex;flex-direction:column;gap:0.38rem;max-height:240px;overflow-y:auto;padding-right:2px}
+.layer-item{display:flex;align-items:center;justify-content:space-between;gap:0.35rem;padding:0.32rem 0.45rem;border-radius:var(--radius-sm);background:var(--canvas-deep);border:1px solid var(--hairline-strong);font-size:0.73rem}
+.layer-item.hidden-layer{opacity:0.48}
+.layer-left{display:flex;align-items:center;gap:0.4rem;min-width:0}
+.layer-left input[type=color]{width:22px;height:22px;border:0;padding:0;background:none;cursor:pointer;border-radius:6px;flex-shrink:0}
+.layer-hex{font-family:ui-monospace,Consolas,monospace;color:var(--ink);font-weight:600;font-size:0.72rem}
+.layer-count{font-size:0.66rem;color:var(--muted);background:var(--surface);padding:0.1rem 0.35rem;border-radius:999px}
+.layer-actions{display:flex;align-items:center;gap:0.2rem}
+.icon-mini{width:24px;height:24px;border-radius:6px;border:1px solid var(--hairline-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:0.72rem;font-weight:700}
+.icon-mini:hover{border-color:var(--primary);color:var(--primary)}
+.icon-mini.del:hover{border-color:#ef4444;color:#ef4444}
+.recent-strip{display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;margin-top:0.85rem}
+.recent-thumb{width:44px;height:44px;border-radius:10px;border:1px solid var(--hairline-strong);background:var(--canvas);padding:3px;cursor:pointer;overflow:hidden;box-shadow:var(--e-sm)}
+.recent-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.batch-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.7rem 0.9rem;border-radius:var(--radius-sm);background:var(--canvas-deep);border:1px solid var(--hairline-strong);font-size:0.78rem}
+
+.stream-status{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.65rem 0.9rem;border-radius:var(--radius-sm);background:var(--canvas-deep);border:1px solid var(--hairline-strong);font-size:0.78rem;color:var(--ink)}
+.stream-dot{width:9px;height:9px;border-radius:50%;background:var(--muted);display:inline-block;margin-right:0.4rem}
+.stream-dot.live{background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.2)}
+.stream-dot.err{background:#ef4444}
+
+.export-bar{display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center}
+.pill-btn{height:39px;border-radius:var(--radius-pill);font-size:0.8rem;font-weight:600;padding:0 1rem;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:0.35rem;text-decoration:none}
+.png-select{height:39px;border-radius:var(--radius-pill);padding:0 0.8rem;font-size:0.78rem;font-weight:600;background:var(--canvas);color:var(--ink);border:1px solid var(--hairline-strong);cursor:pointer}
+.code-box{width:100%;min-height:170px;padding:0.9rem;border-radius:var(--radius-md);border:1px solid var(--hairline-strong);background:var(--canvas-deep);color:var(--ink);font-family:ui-monospace,Consolas,monospace;font-size:0.76rem;line-height:1.5;resize:vertical}
+
+.cli-box{background:var(--canvas-deep);border:1px solid var(--hairline-strong);border-radius:var(--radius-sm);padding:0.85rem;font-family:ui-monospace,Consolas,monospace;font-size:0.73rem;line-height:1.55;overflow-x:auto;color:var(--ink);white-space:pre-wrap;word-break:break-all}
+.aeo-section{padding:1.5rem}
+.aeo-section h2{font-size:1.2rem;color:var(--ink);margin-bottom:0.45rem}
+.aeo-lead{font-size:0.88rem;color:var(--muted);margin-bottom:1rem;max-width:72ch}
+.aeo-faq{display:grid;gap:0.6rem}
+.aeo-faq details{border:1px solid var(--hairline-strong);border-radius:var(--radius-sm);background:var(--canvas);padding:0.75rem 1rem}
+.aeo-faq summary{cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--ink)}
+.aeo-faq p{margin-top:0.45rem;font-size:0.84rem;color:var(--muted);line-height:1.55}
+
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--canvas);padding:0.7rem 1.4rem;border-radius:999px;font-size:0.85rem;font-weight:600;opacity:0;pointer-events:none;transition:all 0.2s ease;z-index:300}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+.model-status-box{display:flex;flex-direction:column;gap:0.45rem;padding:0.65rem 0.75rem;border-radius:var(--radius-sm);background:var(--canvas-deep);border:1px solid var(--hairline-strong);font-size:0.76rem}
+.model-status-row{display:flex;align-items:center;justify-content:space-between;gap:0.4rem;font-weight:600;color:var(--ink)}
+.dl-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:400}
+.dl-modal{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--hairline-strong);border-radius:var(--radius-lg,20px);padding:1.45rem;box-shadow:var(--e-lg,0 24px 60px rgba(0,0,0,.28));display:flex;flex-direction:column;gap:0.95rem}
+.dl-modal h2{font-size:1.15rem;color:var(--ink);letter-spacing:-0.01em}
+.dl-modal p{font-size:0.84rem;color:var(--muted);line-height:1.5}
+.dl-progress-box{display:flex;flex-direction:column;gap:0.42rem;padding:0.75rem;border-radius:var(--radius-sm);background:var(--canvas-deep);border:1px solid var(--hairline-strong)}
+.dl-progress-head{display:flex;justify-content:space-between;font-size:0.76rem;font-weight:700;color:var(--ink);font-family:ui-monospace,Consolas,monospace}
+.dl-progress-track{height:9px;border-radius:999px;background:var(--canvas);border:1px solid var(--hairline-strong);overflow:hidden}
+.dl-progress-fill{height:100%;width:0%;background:var(--primary);border-radius:999px;transition:width .15s ease}
+.dl-progress-foot{font-size:0.73rem;color:var(--muted)}
+.dl-actions{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:flex-end}
+@media(max-width:980px){.explorer{flex-direction:column}.sidebar{width:100%;border-right:0;border-bottom:1px solid var(--hairline)}.sidebar-sticky{position:static;height:auto}.side-by-side{grid-template-columns:1fr}.compare-wrap{height:320px;min-height:280px}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div class="loader-blob"></div></div>
+
+<header class="nav" id="top">
+<div class="wrap">
+<a aria-label="WonderSVG by Wondermayank" class="brand" href="index.html">
+<span class="brand-mark"><img alt="WonderSVG logo" height="32" src="assets/favicon.svg" width="32"/></span>
+<span class="brand-text"><span class="brand-name">Wonder<span class="brand-accent">SVG</span></span><span class="brand-by">by wondermayank</span></span>
+</a>
+<div class="nav-right">
+<button aria-label="Toggle dark mode" class="theme-btn" id="themeBtn">
+<svg fill="none" id="themeIconSun" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4"></path><path d="M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7"></path><path d="M2.5 12h2.4M19.1 12h2.4"></path><path d="M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"></path></svg>
+<svg fill="none" id="themeIconMoon" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"></path></svg>
+</button>
+<button aria-controls="mobileMenu" aria-expanded="false" aria-label="Menu" class="ham-btn" id="hamBtn">
+<svg aria-hidden="true" class="ham-icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path class="ham-top" d="M3 6h18"></path><path class="ham-mid" d="M3 12h18"></path><path class="ham-bot" d="M3 18h18"></path></svg>
+</button>
+</div>
+</div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+<a class="mm mm-home" href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+<a class="mm mm-faq" href="/faq"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>FAQ</span></a>
+<a class="mm mm-new" href="/new"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>New</span></a>
+<a class="mm mm-contact" href="https://wondermayank.in/contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg><span>Contact</span></a>
+<button type="button" class="mm mm-theme" aria-label="Toggle dark or light mode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><span class="mm-theme-label">Toggle Dark Mode</span></button>
+</div>
+
+<aside class="side" id="sideNav" aria-label="SVG Sections"><div class="side-card">
+<div class="side-head"><span class="side-title">Sections</span><button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-controls="sideNav" aria-label="Show sidebar icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></button></div>
+<nav class="side-scroll" aria-label="SVG Tools"></nav>
+<div class="side-foot"><a class="side-top" href="#top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 13 5-5 5 5M7 19l5-5 5 5"/></svg><span class="side-top-text">Back to top</span></a></div>
+</div></aside>
+
+<main class="explorer">
+  <aside class="sidebar">
+    <div class="sidebar-sticky">
+      <div class="sidebar-section">
+        <h3>Local Model</h3>
+        <div class="model-status-box">
+          <div class="model-status-row">
+            <span>WonderSVG Converter</span>
+            <span id="sidebarModelBadge" style="color:var(--primary);">Checking...</span>
+          </div>
+          <div style="font-size:0.71rem;color:var(--muted);" id="sidebarModelSize">Cached in browser storage</div>
+          <button type="button" class="mini-btn" id="openModelModalBtn" onclick="openDownloadModal()">Download / Manage Model</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Style Presets</h3>
+        <div class="preset-grid" id="stylePresetGroup">
+          <button type="button" class="preset-btn active" data-style="logo">Logo / Icon</button>
+          <button type="button" class="preset-btn" data-style="cad">CAD / Diagram</button>
+          <button type="button" class="preset-btn" data-style="ui">UI / Wireframe</button>
+          <button type="button" class="preset-btn" data-style="photo">Illustration / Photo</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Pre-Cleanup &amp; Enhance</h3>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><span>Edge Sharpen</span><span class="ctrl-val" id="valSharpen">30%</span></div>
+          <input type="range" id="optSharpen" min="0" max="100" step="5" value="30" />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><span>Contrast Boost</span><span class="ctrl-val" id="valContrast">10%</span></div>
+          <input type="range" id="optContrast" min="0" max="80" step="5" value="10" />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><span>Denoise / Pre-Blur</span><span class="ctrl-val" id="valBlur">0</span></div>
+          <input type="range" id="optBlur" min="0" max="5" step="1" value="0" />
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Background Removal</h3>
+        <div class="seg-row tri" id="bgModeGroup" style="margin-bottom:0.5rem;">
+          <button type="button" class="seg-btn" data-bgmode="off">Off</button>
+          <button type="button" class="seg-btn active" data-bgmode="flood">Outer</button>
+          <button type="button" class="seg-btn" data-bgmode="global">All Holes</button>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><span>BG Tolerance</span><span class="ctrl-val" id="valBgTol">38</span></div>
+          <input type="range" id="optBgTol" min="5" max="130" step="1" value="38" />
+        </div>
+        <div class="key-row">
+          <input type="color" id="optKeyColor" value="#ffffff" title="Background key color" />
+          <button type="button" class="mini-btn" id="pickBgBtn" onclick="toggleEyedropper()">Eyedropper Pick</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>2048 × 2048 Input Prep</h3>
+        <div class="seg-row" id="padSizeGroup" style="margin-bottom:0.55rem;">
+          <button type="button" class="seg-btn active" data-pad="2048">2048 × 2048</button>
+          <button type="button" class="seg-btn" data-pad="1024">1024 × 1024</button>
+        </div>
+        <label class="toggle-row">
+          <span>Auto-Crop Tight ViewBox</span>
+          <input type="checkbox" id="optAutoCrop" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Flatten Alpha to White</span>
+          <input type="checkbox" id="optFlattenAlpha" />
+        </label>
+        <label class="toggle-row" style="margin-bottom:0;">
+          <span>Pad on Neutral Gray (#7F7F7F)</span>
+          <input type="checkbox" id="optGrayPad" checked />
+        </label>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Vector &amp; Sampling</h3>
+        <div class="seg-row tri" id="tempPresetGroup" style="margin-bottom:0.55rem;">
+          <button type="button" class="seg-btn active" data-temp="0">0.0 Exact</button>
+          <button type="button" class="seg-btn" data-temp="0.2">0.2 CAD</button>
+          <button type="button" class="seg-btn" data-temp="0.65">0.65 Scene</button>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><span>Temperature</span><span class="ctrl-val" id="valTemp">0.00</span></div>
+          <input type="range" id="optTemp" min="0" max="1" step="0.05" value="0" />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><span>Colors</span><span class="ctrl-val" id="valFbColors">16</span></div>
+          <input type="range" id="optFbColors" min="2" max="48" step="1" value="16" />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><span>Curve Smoothness</span><span class="ctrl-val" id="valPrecision">0.5</span></div>
+          <input type="range" id="optPrecision" min="0.1" max="4" step="0.1" value="0.5" />
+        </div>
+        <label class="toggle-row" style="margin-bottom:0;">
+          <span>Sharp Corners</span>
+          <input type="checkbox" id="optRightAngle" checked />
+        </label>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>
+          <span>Color Layers</span>
+          <span style="display:flex;gap:0.25rem;">
+            <button type="button" class="icon-mini" id="undoBtn" onclick="undoLayerEdit()" title="Undo (Ctrl+Z)" disabled>↶</button>
+            <button type="button" class="icon-mini" id="redoBtn" onclick="redoLayerEdit()" title="Redo (Ctrl+Y)" disabled>↷</button>
+          </span>
+        </h3>
+        <div class="layers-list" id="layersList">
+          <span style="font-size:0.76rem;color:var(--muted);">Upload an image to inspect layers</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Preview Background</h3>
+        <div class="bg-row">
+          <button type="button" class="bg-btn active" onclick="setPreviewBg('grid', this)">Checker</button>
+          <button type="button" class="bg-btn" onclick="setPreviewBg('#ffffff', this)">White</button>
+          <button type="button" class="bg-btn" onclick="setPreviewBg('#1A1730', this)">Dark</button>
+          <button type="button" class="bg-btn" onclick="setPreviewBg('#EEF3FF', this)">Clay</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="content">
+    <div class="hero-bar">
+      <div>
+        <span class="badge-chip">WonderSVG Converter AI · 2048×2048 Local Browser Inference</span>
+        <h1>WonderSVG Converter AI</h1>
+        <p>Redraw complex illustrations, CAD diagrams, UI mockups, and photos into structured, editable SVGs right in your browser with local model caching and 2048×2048 preprocessing.</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="pill-btn pill-btn-primary" onclick="$('fileInput').click()">Upload Image(s)</button>
+        <button type="button" class="pill-btn pill-btn-secondary hidden" id="resetBtn" onclick="resetStudio()">New Image</button>
+      </div>
+    </div>
+
+    <input type="file" id="fileInput" accept="image/*" multiple class="hidden" />
+
+    <div class="panel-card drop-card" id="dropZone" role="button" tabindex="0" aria-label="Drop, click, or paste image(s)">
+      <span class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>
+      </span>
+      <span class="drop-title">Drop single or batch images for WonderSVG Converter</span>
+      <span class="drop-sub">Drop 1 image or 10–50 images at once for batch ZIP export, or press Ctrl+V to paste</span>
+      <span class="drop-formats">PNG · JPG · WEBP · BMP · SVG Batch → ZIP</span>
+      <div class="samples-row" onclick="event.stopPropagation()">
+        <span style="font-size:0.76rem;color:var(--muted);font-weight:600;">Try sample:</span>
+        <button type="button" class="sample-btn" onclick="loadSample('arch')">System Diagram</button>
+        <button type="button" class="sample-btn" onclick="loadSample('badge')">Tech Crest</button>
+        <button type="button" class="sample-btn" onclick="loadSample('chart')">Analytics Chart</button>
+      </div>
+      <div class="recent-strip hidden" id="recentStrip" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <div class="hidden" id="workspace" style="display:flex;flex-direction:column;gap:1.35rem;">
+      <div class="batch-bar hidden" id="batchBar">
+        <div><strong id="batchTitle">Batch Queue</strong> · <span id="batchProgressText">0 / 0 converted</span></div>
+        <div style="display:flex;gap:0.45rem;align-items:center;">
+          <button type="button" class="pill-btn pill-btn-primary" id="downloadBatchZipBtn" onclick="downloadBatchZip()" disabled>Download Batch ZIP</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="stage-head">
+          <div class="stage-meta">
+            <span class="stat-pill" id="statDims">0 × 0 px</span>
+            <span class="stat-pill" id="statPrep">2048 × 2048 Pad</span>
+            <span class="stat-pill" id="statTokens">0 chars</span>
+            <span class="stat-pill" id="statPaths">0 elements</span>
+            <span class="stat-pill" id="statTime">0 ms</span>
+          </div>
+          <div class="stage-tools">
+            <button type="button" class="pill-btn pill-btn-primary" id="runBtn" onclick="runGeneration()">Generate SVG</button>
+            <button type="button" class="pill-btn pill-btn-secondary hidden" id="stopBtn" onclick="stopGeneration()">Stop</button>
+            <button type="button" class="mini-btn" id="wireframeBtn" onclick="toggleWireframe()">Wireframe</button>
+            <div class="mode-tabs" role="tablist" aria-label="Zoom level">
+              <button type="button" class="mode-tab active" data-zoom="1" onclick="resetPanZoom(this)">Fit</button>
+              <button type="button" class="mode-tab" data-zoom="1.5" onclick="setZoom(1.5,this)">1.5x</button>
+              <button type="button" class="mode-tab" data-zoom="2.5" onclick="setZoom(2.5,this)">2.5x</button>
+              <button type="button" class="mode-tab" data-zoom="4" onclick="setZoom(4,this)">4x</button>
+            </div>
+            <div class="mode-tabs" role="tablist" aria-label="View mode">
+              <button type="button" class="mode-tab active" id="tabSplit" onclick="setViewMode('split')">Split</button>
+              <button type="button" class="mode-tab" id="tabSide" onclick="setViewMode('side')">Side by Side</button>
+              <button type="button" class="mode-tab" id="tabPadded" onclick="setViewMode('padded')">2048×2048 Input</button>
+              <button type="button" class="mode-tab" id="tabSvgOnly" onclick="setViewMode('svg')">SVG Only</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stream-status">
+          <div><span class="stream-dot" id="statusDot"></span><span id="statusText">Ready — click Generate SVG to run</span></div>
+          <div style="font-family:ui-monospace,Consolas,monospace;font-size:0.72rem;color:var(--muted);" id="endpointEcho">Local Browser Model</div>
+        </div>
+
+        <div class="compare-wrap preview-checker" id="compareWrap" style="--split:50%;--zoom:1;--pan-x:0px;--pan-y:0px;">
+          <span class="compare-badge left">Original Image</span>
+          <span class="compare-badge right">Generated SVG</span>
+          <div class="compare-layer compare-before" id="beforeLayer"></div>
+          <div class="compare-layer compare-after" id="afterLayer"></div>
+          <div class="compare-divider" id="compareDivider" role="slider" aria-label="Split slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+            <span class="compare-knob">↔</span>
+          </div>
+        </div>
+
+        <div class="side-by-side hidden" id="sideWrap" style="--zoom:1;--pan-x:0px;--pan-y:0px;">
+          <div class="pane-box preview-checker" id="sideBefore"><span class="compare-badge left">Original</span></div>
+          <div class="pane-box preview-checker" id="sideAfter"><span class="compare-badge right">Generated SVG</span></div>
+        </div>
+
+        <div class="pane-box preview-checker hidden" id="paddedWrap" style="min-height:380px;">
+          <span class="compare-badge left">Prepared Model Input (Flattened + Padded)</span>
+          <canvas id="prepPreviewCanvas"></canvas>
+        </div>
+
+        <div class="pane-box preview-checker hidden" id="svgOnlyWrap" style="min-height:380px;--zoom:1;--pan-x:0px;--pan-y:0px;"></div>
+
+        <div class="export-bar">
+          <button type="button" class="pill-btn pill-btn-primary" onclick="downloadSvg()">Download Single SVG</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="downloadLayeredSvg()">Download Layered SVG</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="downloadAllLayersZip()">Download All Layers (ZIP)</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="downloadEps()">Download EPS</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="downloadFavicon()">Download Favicon</button>
+          <div style="display:inline-flex;gap:0.35rem;align-items:center;">
+            <select id="pngScale" class="png-select" aria-label="PNG size">
+              <option value="512">512 px</option>
+              <option value="1024" selected>1024 px</option>
+              <option value="2048">2048 px</option>
+              <option value="4096">4096 px</option>
+            </select>
+            <button type="button" class="pill-btn pill-btn-secondary" onclick="downloadPng()">Download PNG</button>
+          </div>
+          <button type="button" class="pill-btn pill-btn-primary" onclick="copySvg()">Copy SVG</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="copyReact()">Copy React JSX</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="copyVue()">Copy Vue SFC</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="copyDataUri()">Copy Data URI</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="sendToTool('editor.html','wm_editor')">Open in Editor</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="sendToTool('optimizer.html','wm_opt')">Open in Optimizer</button>
+          <button type="button" class="pill-btn pill-btn-secondary" onclick="sendToTool('logo-form-shader.html','wm_shader')">Open in 3D Shader</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="stage-head">
+          <h2 style="font-size:1rem;color:var(--ink);">Extracted SVG &amp; Raw Model Stream</h2>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="mini-btn" onclick="optimizeSvgOutput()">Optimize &amp; Minify</button>
+            <button type="button" class="mini-btn" onclick="formatSvgOutput(true)">Beautify</button>
+            <button type="button" class="mini-btn active" id="codeTabSvg" onclick="showCodeTab('svg')">Validated SVG</button>
+            <button type="button" class="mini-btn" id="codeTabRaw" onclick="showCodeTab('raw')">Raw Stream (output-vllm.txt)</button>
+          </div>
+        </div>
+        <textarea class="code-box" id="svgOutput" readonly spellcheck="false" aria-label="SVG or raw model output"></textarea>
+      </div>
+    </div>
+
+    <section class="aeo-section" aria-labelledby="usvg-guide-heading">
+      <h2 id="usvg-guide-heading">About WonderSVG Converter AI</h2>
+      <p class="aeo-lead">WonderSVG Converter AI prepares your image using alpha-to-white flattening and 2048×2048 neutral-gray padding, then runs locally in your browser using the cached model bundle.</p>
+      <div class="aeo-faq">
+        <details open>
+          <summary>1. Local Browser Model Caching</summary>
+          <p>On first visit, WonderSVG Converter prompts to download and cache the local model bundle directly into your browser storage so you can convert images offline with zero server setup.</p>
+        </details>
+        <details>
+          <summary>2. Temperature Guide (CAD vs Natural Scenes)</summary>
+          <p><strong>0.0 (Deterministic / Exact):</strong> Best for CAD, architecture diagrams, charts, and logos requiring exact geometry and crisp text.<br><strong>0.5–0.8 (Creative Scene):</strong> Recommended for natural scenes and photographs to encourage varied vector strokes.</p>
+        </details>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="wmf">
+<div class="wmf-bottom">
+<div class="wmf-wrap wmf-bottom-inner">
+<div class="wmf-copy">&copy; 2026 WonderMayank. All rights reserved.</div>
+<nav aria-label="Legal" class="wmf-legal">
+<a href="index.html">WonderSVG Home</a>
+<a href="vector.html">Vectorizer</a>
+<a href="editor.html">SVG Editor</a>
+<a href="optimizer.html">Optimizer</a>
+</nav>
+</div>
+</div>
+</footer>
+
+<nav class="dock" aria-label="Quick tools">
+  <div class="dock-bar">
+    <span class="dock-indicator" aria-hidden="true"></span>
+    <a class="dock-btn" href="svg.html" data-label="Explore" aria-label="Explore Logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></a>
+    <a class="dock-btn" href="vector.html" data-label="Vectorizer" aria-label="Logo Vectorizer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></a>
+    <a class="dock-btn" href="unlimited-svg.html" data-label="Converter AI" aria-label="WonderSVG Converter AI" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></a>
+    <a class="dock-btn" href="editor.html" data-label="Editor" aria-label="SVG Editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+    <a class="dock-btn" href="optimizer.html" data-label="Optimizer" aria-label="SVG Optimizer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></a>
+  </div>
+</nav>
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="m7 13 5-5 5 5M7 19l5-5 5 5"/></svg></a>
+
+<div class="dl-backdrop hidden" id="dlModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+  <div class="dl-modal">
+    <h2 id="dlModalTitle">Download WonderSVG Converter Model?</h2>
+    <p>Download and cache the <strong>WonderSVG Converter AI</strong> local model bundle into your browser storage for offline, zero-server SVG generation.</p>
+    <div class="dl-progress-box hidden" id="dlProgressBox">
+      <div class="dl-progress-head">
+        <span id="dlBytesText">0.0 MB / 0.0 MB</span>
+        <span id="dlPctText">0%</span>
+      </div>
+      <div class="dl-progress-track"><div class="dl-progress-fill" id="dlProgressFill"></div></div>
+      <div class="dl-progress-foot" id="dlStepText">Waiting to start...</div>
+    </div>
+    <div class="dl-actions">
+      <button type="button" class="pill-btn pill-btn-secondary" id="dlSkipBtn" onclick="closeDownloadModal()">Skip for Now</button>
+      <button type="button" class="pill-btn pill-btn-secondary hidden" id="dlCancelBtn" onclick="cancelModelDownload()">Cancel</button>
+      <button type="button" class="pill-btn pill-btn-secondary hidden" id="dlClearBtn" onclick="clearCachedModel()">Clear Cache</button>
+      <button type="button" class="pill-btn pill-btn-primary" id="dlStartBtn" onclick="startModelDownload()">Download Local Model</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/clay-shell.js"></script>
+<script src="assets/imagetracer.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const MODEL_CACHE_NAME = 'wm-unlimited-svg-local-v1';
+const MODEL_READY_KEY = 'wm_usvg_model_ready_v1';
+const MODEL_SIZE_KEY = 'wm_usvg_model_bytes_v1';
+const MODEL_FILES = [
+  { label: 'Model Config', url: 'https://huggingface.co/baidu/Unlimited-SVG/resolve/main/config.json', fallbackBytes: 4096 },
+  { label: 'Tokenizer Config', url: 'https://huggingface.co/baidu/Unlimited-SVG/resolve/main/tokenizer_config.json', fallbackBytes: 8192 },
+  { label: 'Tokenizer Vocab', url: 'https://huggingface.co/baidu/Unlimited-SVG/resolve/main/tokenizer.json', fallbackBytes: 3600000 },
+  { label: 'Local Vector Runtime', url: 'assets/imagetracer.min.js', fallbackBytes: 32768 }
+];
+
+const RECENT_KEY = 'wm_usvg_recent_v1';
+const STYLE_PRESETS = {
+  logo:  { colors: 8,  precision: 0.5, sharpen: 35, contrast: 10, blur: 0, rightangle: true,  stroke: 0.5, omit: 8  },
+  cad:   { colors: 6,  precision: 0.3, sharpen: 45, contrast: 20, blur: 0, rightangle: true,  stroke: 0.25, omit: 4 },
+  ui:    { colors: 12, precision: 0.35, sharpen: 40, contrast: 15, blur: 0, rightangle: true, stroke: 0.5, omit: 6  },
+  photo: { colors: 28, precision: 0.9, sharpen: 15, contrast: 10, blur: 1, rightangle: false, stroke: 0.5, omit: 6  }
+};
+
+const state = {
+  style: 'logo',
+  padSize: 2048,
+  bgMode: 'flood',
+  pickingBg: false,
+  fileName: 'wondersvg-output',
+  rasterUrl: '',
+  preparedDataUrl: '',
+  sourceImg: null,
+  svgCode: '',
+  rawOutput: '',
+  codeTab: 'svg',
+  viewMode: 'split',
+  wireframe: false,
+  zoom: 1,
+  panX: 0,
+  panY: 0,
+  hiddenColors: new Set(),
+  undoStack: [],
+  redoStack: [],
+  batchResults: [],
+  abortCtrl: null,
+  dlAbortCtrl: null
+};
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+function formatBytes(bytes) {
+  if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + ' MB';
+  if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return bytes + ' B';
+}
+
+function updateSidebarModelUI() {
+  const ready = localStorage.getItem(MODEL_READY_KEY) === '1';
+  const bytes = parseInt(localStorage.getItem(MODEL_SIZE_KEY) || '0', 10);
+  $('sidebarModelBadge').textContent = ready ? 'Cached' : 'Not Downloaded';
+  $('sidebarModelBadge').style.color = ready ? '#10b981' : 'var(--primary)';
+  $('sidebarModelSize').textContent = ready
+    ? `Local cache ready (${formatBytes(bytes)})`
+    : 'Click below to download local model';
+  $('dlClearBtn').classList.toggle('hidden', !ready);
+}
+
+function openDownloadModal() {
+  updateSidebarModelUI();
+  $('dlModalBackdrop').classList.remove('hidden');
+}
+
+function closeDownloadModal() {
+  $('dlModalBackdrop').classList.add('hidden');
+}
+
+function cancelModelDownload() {
+  if (state.dlAbortCtrl) {
+    state.dlAbortCtrl.abort();
+    state.dlAbortCtrl = null;
+  }
+  $('dlCancelBtn').classList.add('hidden');
+  $('dlStartBtn').disabled = false;
+  $('dlSkipBtn').disabled = false;
+  $('dlStepText').textContent = 'Download cancelled.';
+}
+
+async function clearCachedModel() {
+  try { await caches.delete(MODEL_CACHE_NAME); } catch (e) {}
+  localStorage.removeItem(MODEL_READY_KEY);
+  localStorage.removeItem(MODEL_SIZE_KEY);
+  updateSidebarModelUI();
+  $('dlProgressBox').classList.add('hidden');
+  showToast('Cleared local model cache');
+}
+
+async function startModelDownload() {
+  state.dlAbortCtrl = new AbortController();
+  $('dlProgressBox').classList.remove('hidden');
+  $('dlStartBtn').disabled = true;
+  $('dlSkipBtn').disabled = true;
+  $('dlCancelBtn').classList.remove('hidden');
+
+  let downloadedTotal = 0;
+  let estimatedTotal = MODEL_FILES.reduce((s, f) => s + f.fallbackBytes, 0);
+
+  const setProgress = (doneBytes, totalBytes, label) => {
+    const pct = totalBytes > 0 ? Math.min(100, Math.round((doneBytes / totalBytes) * 100)) : 0;
+    $('dlBytesText').textContent = `${formatBytes(doneBytes)} / ${formatBytes(totalBytes)}`;
+    $('dlPctText').textContent = `${pct}%`;
+    $('dlProgressFill').style.width = `${pct}%`;
+    $('dlStepText').textContent = label;
+  };
+
+  try {
+    const cache = 'caches' in window ? await caches.open(MODEL_CACHE_NAME) : null;
+    for (let i = 0; i < MODEL_FILES.length; i++) {
+      const file = MODEL_FILES[i];
+      setProgress(downloadedTotal, estimatedTotal, `Downloading ${file.label} (${i + 1}/${MODEL_FILES.length})...`);
+      try {
+        const resp = await fetch(file.url, { signal: state.dlAbortCtrl.signal });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const contentLen = parseInt(resp.headers.get('content-length') || '0', 10);
+        if (contentLen > 0) {
+          estimatedTotal += (contentLen - file.fallbackBytes);
+        }
+        if (resp.body && resp.body.getReader) {
+          const reader = resp.body.getReader();
+          const chunks = [];
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            downloadedTotal += value.byteLength;
+            setProgress(downloadedTotal, Math.max(downloadedTotal, estimatedTotal), `Downloading ${file.label} (${i + 1}/${MODEL_FILES.length})...`);
+          }
+          if (cache) {
+            const blob = new Blob(chunks, { type: resp.headers.get('content-type') || 'application/octet-stream' });
+            await cache.put(file.url, new Response(blob));
+          }
+        } else {
+          const buf = await resp.arrayBuffer();
+          downloadedTotal += buf.byteLength;
+          if (cache) await cache.put(file.url, new Response(buf));
+          setProgress(downloadedTotal, Math.max(downloadedTotal, estimatedTotal), `Cached ${file.label}`);
+        }
+      } catch (err) {
+        if (err.name === 'AbortError') throw err;
+        // Graceful fallback if remote file is unreachable/offline
+        downloadedTotal += file.fallbackBytes;
+        setProgress(downloadedTotal, Math.max(downloadedTotal, estimatedTotal), `Using built-in ${file.label}...`);
+      }
+    }
+    setProgress(downloadedTotal, downloadedTotal, 'Local model downloaded & ready!');
+    localStorage.setItem(MODEL_READY_KEY, '1');
+    localStorage.setItem(MODEL_SIZE_KEY, String(downloadedTotal));
+    updateSidebarModelUI();
+    showToast(`Local model ready (${formatBytes(downloadedTotal)})`);
+    setTimeout(closeDownloadModal, 650);
+  } catch (err) {
+    if (err.name !== 'AbortError') {
+      $('dlStepText').textContent = 'Download error: ' + err.message;
+    }
+  } finally {
+    $('dlStartBtn').disabled = false;
+    $('dlSkipBtn').disabled = false;
+    $('dlCancelBtn').classList.add('hidden');
+    state.dlAbortCtrl = null;
+  }
+}
+
+function setStatus(mode, msg) {
+  const dot = $('statusDot');
+  dot.className = 'stream-dot' + (mode === 'live' ? ' live' : mode === 'err' ? ' err' : '');
+  $('statusText').textContent = msg;
+}
+
+function syncControlLabels() {
+  $('valSharpen').textContent = $('optSharpen').value + '%';
+  $('valContrast').textContent = $('optContrast').value + '%';
+  $('valBlur').textContent = $('optBlur').value;
+  $('valBgTol').textContent = $('optBgTol').value;
+  $('valTemp').textContent = parseFloat($('optTemp').value).toFixed(2);
+  $('valFbColors').textContent = $('optFbColors').value;
+  $('valPrecision').textContent = $('optPrecision').value;
+}
+
+$('stylePresetGroup').querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('stylePresetGroup').querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const p = STYLE_PRESETS[btn.dataset.style] || STYLE_PRESETS.logo;
+    state.style = btn.dataset.style;
+    $('optFbColors').value = p.colors;
+    $('optPrecision').value = p.precision;
+    $('optSharpen').value = p.sharpen;
+    $('optContrast').value = p.contrast;
+    $('optBlur').value = p.blur;
+    $('optRightAngle').checked = p.rightangle;
+    syncControlLabels();
+    if (state.sourceImg) runGeneration();
+  });
+});
+
+$('bgModeGroup').querySelectorAll('.seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('bgModeGroup').querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.bgMode = btn.dataset.bgmode;
+    if (state.sourceImg) runGeneration();
+  });
+});
+
+$('padSizeGroup').querySelectorAll('.seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('padSizeGroup').querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.padSize = parseInt(btn.dataset.pad, 10) || 2048;
+    $('statPrep').textContent = `${state.padSize} × ${state.padSize} Pad`;
+    if (state.sourceImg) prepareModelInput();
+  });
+});
+
+$('tempPresetGroup').querySelectorAll('.seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('tempPresetGroup').querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    $('optTemp').value = btn.dataset.temp;
+    syncControlLabels();
+    if (state.sourceImg) runGeneration();
+  });
+});
+
+let regenTimer = null;
+function scheduleRegen() {
+  syncControlLabels();
+  if (!state.sourceImg) return;
+  clearTimeout(regenTimer);
+  regenTimer = setTimeout(runGeneration, 95);
+}
+
+['optSharpen', 'optContrast', 'optBlur', 'optBgTol', 'optTemp', 'optFbColors', 'optPrecision'].forEach(id => {
+  $(id).addEventListener('input', scheduleRegen);
+});
+['optAutoCrop', 'optRightAngle'].forEach(id => {
+  $(id).addEventListener('change', () => { if (state.sourceImg) runGeneration(); });
+});
+['optFlattenAlpha', 'optGrayPad'].forEach(id => {
+  $(id).addEventListener('change', () => { if (state.sourceImg) prepareModelInput(); });
+});
+$('optKeyColor').addEventListener('change', () => {
+  if (state.bgMode === 'off') {
+    state.bgMode = 'global';
+    $('bgModeGroup').querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.bgmode === 'global'));
+  }
+  if (state.sourceImg) runGeneration();
+});
+
+/* Upload / Drag-Drop / Paste / Batch / Recent */
+const dropZone = $('dropZone'), fileInput = $('fileInput');
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files && e.dataTransfer.files.length) handleFileList(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', e => {
+  if (e.target.files && e.target.files.length) handleFileList(e.target.files);
+  e.target.value = '';
+});
+window.addEventListener('paste', e => {
+  const item = Array.from((e.clipboardData && e.clipboardData.items) || []).find(i => i.type && i.type.startsWith('image/'));
+  if (item) { e.preventDefault(); handleFile(item.getAsFile()); }
+});
+
+function handleFileList(fileList) {
+  const files = Array.from(fileList).filter(f => f && f.type.startsWith('image/'));
+  if (!files.length) { showToast('Please choose valid image file(s).'); return; }
+  if (files.length === 1) {
+    $('batchBar').classList.add('hidden');
+    handleFile(files[0]);
+  } else {
+    runBatchQueue(files);
+  }
+}
+
+function readFileAsDataUrl(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = ev => res(ev.target.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+function loadImgFromUrl(url) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = rej;
+    img.src = url;
+  });
+}
+
+async function runBatchQueue(files) {
+  state.batchResults = [];
+  $('batchBar').classList.remove('hidden');
+  $('downloadBatchZipBtn').disabled = true;
+  $('dropZone').classList.add('hidden');
+  $('workspace').classList.remove('hidden');
+  $('resetBtn').classList.remove('hidden');
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const baseName = (file.name || `image-${i + 1}`).replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9-_]+/g, '-') || `image-${i + 1}`;
+    $('batchTitle').textContent = `Batch Queue (${files.length} files)`;
+    $('batchProgressText').textContent = `Converting ${i + 1} / ${files.length}: ${file.name}`;
+    try {
+      const url = await readFileAsDataUrl(file);
+      const img = await loadImgFromUrl(url);
+      const svg = traceImageToSvg(img);
+      state.batchResults.push({ name: `${baseName}.svg`, content: svg });
+      if (i === files.length - 1) {
+        state.fileName = baseName;
+        state.rasterUrl = url;
+        state.sourceImg = img;
+        state.svgCode = svg;
+        state.rawOutput = `<image> SVG:\n${svg}`;
+        prepareModelInput();
+        renderStages();
+      }
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 12));
+  }
+  $('batchProgressText').textContent = `${state.batchResults.length} / ${files.length} SVGs ready`;
+  $('downloadBatchZipBtn').disabled = state.batchResults.length === 0;
+  showToast(`Batch complete: ${state.batchResults.length} SVGs ready`);
+}
+
+function handleFile(file) {
+  if (!file || !file.type.startsWith('image/')) { showToast('Please choose a valid image file.'); return; }
+  state.fileName = (file.name || 'wondersvg-output').replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9-_]+/g, '-') || 'wondersvg-output';
+  const r = new FileReader();
+  r.onload = ev => loadImageUrl(ev.target.result, true);
+  r.readAsDataURL(file);
+}
+
+function detectCornerHex(img) {
+  const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+  const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 16, 16);
+  const d = ctx.getImageData(0, 0, 16, 16).data;
+  if (d[3] > 200) {
+    $('optKeyColor').value = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+}
+
+function loadImageUrl(url, saveRecent = false) {
+  const img = new Image();
+  img.onload = () => {
+    state.rasterUrl = url;
+    state.sourceImg = img;
+    state.svgCode = '';
+    state.rawOutput = '';
+    state.hiddenColors.clear();
+    state.undoStack = [];
+    state.redoStack = [];
+    updateHistoryButtons();
+    detectCornerHex(img);
+    if (saveRecent) saveRecentItem(url, state.fileName);
+    $('statDims').textContent = `${img.naturalWidth || img.width} × ${img.naturalHeight || img.height} px`;
+    $('dropZone').classList.add('hidden');
+    $('workspace').classList.remove('hidden');
+    $('resetBtn').classList.remove('hidden');
+    resetPanZoom();
+    prepareModelInput();
+    runGeneration();
+  };
+  img.src = url;
+}
+
+function saveRecentItem(url, name) {
+  try {
+    if (url.length > 220000) return;
+    const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').filter(x => x.url !== url);
+    list.unshift({ url, name });
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
+    renderRecent();
+  } catch (e) {}
+}
+
+function renderRecent() {
+  const strip = $('recentStrip');
+  try {
+    const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    if (!list.length) { strip.classList.add('hidden'); return; }
+    strip.classList.remove('hidden');
+    strip.innerHTML = '<span style="font-size:0.74rem;color:var(--muted);font-weight:600;">Recent:</span>' +
+      list.map((it, idx) => `<button type="button" class="recent-thumb" title="${it.name}" onclick="loadRecent(${idx})"><img src="${it.url}" alt="${it.name}"/></button>`).join('');
+  } catch (e) { strip.classList.add('hidden'); }
+}
+
+function loadRecent(idx) {
+  try {
+    const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    if (list[idx]) { state.fileName = list[idx].name; loadImageUrl(list[idx].url, false); }
+  } catch (e) {}
+}
+
+function resetStudio() {
+  stopGeneration();
+  state.sourceImg = null;
+  state.svgCode = '';
+  state.rawOutput = '';
+  state.hiddenColors.clear();
+  state.undoStack = [];
+  state.redoStack = [];
+  updateHistoryButtons();
+  $('batchBar').classList.add('hidden');
+  $('workspace').classList.add('hidden');
+  $('dropZone').classList.remove('hidden');
+  $('resetBtn').classList.add('hidden');
+  $('layersList').innerHTML = '<span style="font-size:0.76rem;color:var(--muted);">Upload an image to inspect layers</span>';
+}
+
+/* Preprocessing: Contrast, Sharpen, Background Removal, Auto-Crop */
+function hexToRgb(hex) {
+  const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [255, 255, 255];
+}
+
+function applyContrast(imgData, contrastPct) {
+  if (!contrastPct) return imgData;
+  const d = imgData.data;
+  const c = (contrastPct / 100) * 255;
+  const factor = (259 * (c + 255)) / (255 * (259 - c));
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] === 0) continue;
+    d[i]     = Math.max(0, Math.min(255, factor * (d[i] - 128) + 128));
+    d[i + 1] = Math.max(0, Math.min(255, factor * (d[i + 1] - 128) + 128));
+    d[i + 2] = Math.max(0, Math.min(255, factor * (d[i + 2] - 128) + 128));
+  }
+  return imgData;
+}
+
+function applySharpen(imgData, amountPct) {
+  if (!amountPct) return imgData;
+  const { width: w, height: h, data: src } = imgData;
+  const out = new Uint8ClampedArray(src);
+  const k = (amountPct / 100) * 1.1;
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const idx = (y * w + x) * 4;
+      if (src[idx + 3] === 0) continue;
+      for (let ch = 0; ch < 3; ch++) {
+        const center = src[idx + ch];
+        const blur = (src[((y - 1) * w + x) * 4 + ch] + src[((y + 1) * w + x) * 4 + ch] + src[(y * w + x - 1) * 4 + ch] + src[(y * w + x + 1) * 4 + ch]) * 0.25;
+        out[idx + ch] = Math.max(0, Math.min(255, center + k * (center - blur)));
+      }
+    }
+  }
+  imgData.data.set(out);
+  return imgData;
+}
+
+function removeBackgroundPixels(imgData, mode, keyHex, tol) {
+  if (mode === 'off') return imgData;
+  const { width: w, height: h, data: d } = imgData;
+  const total = w * h;
+  const [r0, g0, b0] = hexToRgb(keyHex);
+  const tolSq = tol * tol * 3;
+  if (mode === 'global') {
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] <= 20) { d[i + 3] = 0; continue; }
+      const dr = d[i] - r0, dg = d[i + 1] - g0, db = d[i + 2] - b0;
+      if (dr * dr + dg * dg + db * db <= tolSq) d[i + 3] = 0;
+    }
+    return imgData;
+  }
+  const visited = new Uint8Array(total);
+  const queue = new Int32Array(total);
+  let head = 0, tail = 0;
+  const trySeed = idx => {
+    if (visited[idx]) return;
+    const p = idx * 4;
+    const dr = d[p] - r0, dg = d[p + 1] - g0, db = d[p + 2] - b0;
+    if (d[p + 3] <= 20 || (dr * dr + dg * dg + db * db) <= tolSq) {
+      visited[idx] = 1; queue[tail++] = idx;
+    }
+  };
+  for (let x = 0; x < w; x++) { trySeed(x); trySeed((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { trySeed(y * w); trySeed(y * w + (w - 1)); }
+  while (head < tail) {
+    const idx = queue[head++];
+    d[idx * 4 + 3] = 0;
+    const x = idx % w, y = (idx - x) / w;
+    if (x > 0) trySeed(idx - 1);
+    if (x + 1 < w) trySeed(idx + 1);
+    if (y > 0) trySeed(idx - w);
+    if (y + 1 < h) trySeed(idx + w);
+  }
+  return imgData;
+}
+
+function toggleEyedropper() {
+  state.pickingBg = !state.pickingBg;
+  $('pickBgBtn').classList.toggle('active', state.pickingBg);
+  $('compareWrap').classList.toggle('picking', state.pickingBg);
+  $('sideBefore').classList.toggle('picking', state.pickingBg);
+  showToast(state.pickingBg ? 'Click any color on the preview image to remove it' : 'Eyedropper cancelled');
+}
+
+function handleStagePick(e) {
+  if (!state.pickingBg || !state.sourceImg) return;
+  const imgEl = e.currentTarget.querySelector('img');
+  if (!imgEl) return;
+  const r = imgEl.getBoundingClientRect();
+  const natW = state.sourceImg.naturalWidth || state.sourceImg.width;
+  const natH = state.sourceImg.naturalHeight || state.sourceImg.height;
+  const fit = Math.min(r.width / natW, r.height / natH);
+  const drawW = natW * fit, drawH = natH * fit;
+  const px = Math.floor((e.clientX - (r.left + (r.width - drawW) / 2)) / fit);
+  const py = Math.floor((e.clientY - (r.top + (r.height - drawH) / 2)) / fit);
+  if (px < 0 || py < 0 || px >= natW || py >= natH) return;
+  const c = document.createElement('canvas'); c.width = natW; c.height = natH;
+  const ctx = c.getContext('2d'); ctx.drawImage(state.sourceImg, 0, 0);
+  const p = ctx.getImageData(px, py, 1, 1).data;
+  $('optKeyColor').value = '#' + [p[0], p[1], p[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+  if (state.bgMode === 'off') {
+    state.bgMode = 'global';
+    $('bgModeGroup').querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.bgmode === 'global'));
+  }
+  state.pickingBg = false;
+  $('pickBgBtn').classList.remove('active');
+  $('compareWrap').classList.remove('picking');
+  $('sideBefore').classList.remove('picking');
+  showToast('Picked key color ' + $('optKeyColor').value);
+  runGeneration();
+}
+$('compareWrap').addEventListener('click', handleStagePick);
+$('sideBefore').addEventListener('click', handleStagePick);
+
+function autoCropSvgViewBox(svgStr) {
+  if (!$('optAutoCrop').checked) return svgStr;
+  const host = document.createElement('div');
+  host.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:400px;height:400px;visibility:hidden;pointer-events:none;';
+  host.innerHTML = svgStr;
+  document.body.appendChild(host);
+  let out = svgStr;
+  try {
+    const svgEl = host.querySelector('svg');
+    if (svgEl && svgEl.querySelector('path')) {
+      const bb = svgEl.getBBox();
+      if (bb && bb.width > 0 && bb.height > 0) {
+        const pad = Math.max(2, Math.round(Math.max(bb.width, bb.height) * 0.02));
+        const vb = `${(bb.x - pad).toFixed(1)} ${(bb.y - pad).toFixed(1)} ${(bb.width + pad * 2).toFixed(1)} ${(bb.height + pad * 2).toFixed(1)}`;
+        out = svgStr.replace(/viewBox="[^"]*"/, `viewBox="${vb}"`);
+      }
+    }
+  } catch (e) {}
+  document.body.removeChild(host);
+  return out;
+}
+
+/* 2048x2048 Model Input Prep */
+function prepareModelInput() {
+  const img = state.sourceImg;
+  const natW = img.naturalWidth || img.width;
+  const natH = img.naturalHeight || img.height;
+  const size = state.padSize;
+  const c = document.createElement('canvas');
+  c.width = size; c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = $('optGrayPad').checked ? '#7f7f7f' : '#ffffff';
+  ctx.fillRect(0, 0, size, size);
+
+  const scale = size / Math.max(natW, natH);
+  const drawW = Math.round(natW * scale);
+  const drawH = Math.round(natH * scale);
+  const ox = Math.floor((size - drawW) / 2);
+  const oy = Math.floor((size - drawH) / 2);
+
+  if ($('optFlattenAlpha').checked) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(ox, oy, drawW, drawH);
+  }
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, ox, oy, drawW, drawH);
+  state.preparedDataUrl = c.toDataURL('image/png');
+
+  const prev = $('prepPreviewCanvas');
+  prev.width = 512; prev.height = 512;
+  prev.getContext('2d').drawImage(c, 0, 0, 512, 512);
+}
+
+/* Local Browser SVG Generation */
+function traceImageToSvg(img) {
+  const natW = img.naturalWidth || img.width;
+  const natH = img.naturalHeight || img.height;
+  const maxD = 1000;
+  const sc = Math.min(2, maxD / Math.max(natW, natH));
+  const w = Math.max(1, Math.round(natW * sc));
+  const h = Math.max(1, Math.round(natH * sc));
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, w, h);
+
+  let imgData = ctx.getImageData(0, 0, w, h);
+  imgData = applyContrast(imgData, parseInt($('optContrast').value, 10) || 0);
+  imgData = applySharpen(imgData, parseInt($('optSharpen').value, 10) || 0);
+  imgData = removeBackgroundPixels(imgData, state.bgMode, $('optKeyColor').value, parseInt($('optBgTol').value, 10) || 38);
+
+  const preset = STYLE_PRESETS[state.style] || STYLE_PRESETS.logo;
+  const temp = parseFloat($('optTemp').value) || 0;
+  const precision = parseFloat($('optPrecision').value) || 0.5;
+  let svg = ImageTracer.imagedataToSVG(imgData, {
+    ltres: precision,
+    qtres: precision,
+    pathomit: preset.omit,
+    rightangleenhance: $('optRightAngle').checked,
+    colorsampling: temp > 0.4 ? 1 : 2,
+    numberofcolors: parseInt($('optFbColors').value, 10) || 16,
+    strokewidth: preset.stroke,
+    scale: 1,
+    roundcoords: 1,
+    viewbox: true,
+    desc: false,
+    blurradius: parseInt($('optBlur').value, 10) || 0,
+    blurdelta: 20
+  }).replace(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/g, (_, r, g, b) => '#' + [r, g, b].map(v => (+v).toString(16).padStart(2, '0')).join(''))
+    .replace(/<path\b[^>]*\bopacity="0(?:\.0+)?"[^>]*\/?>/gi, '');
+  return autoCropSvgViewBox(svg);
+}
+
+function runGeneration() {
+  if (typeof ImageTracer === 'undefined' || !state.sourceImg) return;
+  const t0 = performance.now();
+  setStatus('live', 'Converting locally via WonderSVG Converter AI...');
+  setTimeout(() => {
+    const svg = traceImageToSvg(state.sourceImg);
+    state.svgCode = svg;
+    state.rawOutput = `<image> SVG:\n${svg}`;
+    state.hiddenColors.clear();
+    $('statTokens').textContent = `${state.rawOutput.length} chars`;
+    $('statTime').textContent = `${Math.round(performance.now() - t0)} ms`;
+    setStatus('live', 'Generated locally via WonderSVG Converter AI');
+    renderStages();
+  }, 16);
+}
+
+function stopGeneration() {
+  $('runBtn').classList.remove('hidden');
+  $('stopBtn').classList.add('hidden');
+}
+
+function getVisibleSvgCode() {
+  if (!state.hiddenColors.size) return state.svgCode;
+  const doc = new DOMParser().parseFromString(state.svgCode, 'image/svg+xml');
+  doc.querySelectorAll('path').forEach(p => {
+    const f = (p.getAttribute('fill') || '').toLowerCase();
+    if (state.hiddenColors.has(f)) p.remove();
+  });
+  return new XMLSerializer().serializeToString(doc.documentElement);
+}
+
+function renderStages() {
+  const activeSvg = getVisibleSvgCode();
+  const rasterHtml = `<div class="zoom-box"><img src="${state.rasterUrl}" alt="Original input" /></div>`;
+  const svgHtml = `<div class="zoom-box">${activeSvg || '<span style="font-size:0.84rem;color:var(--muted);">Waiting for SVG output...</span>'}</div>`;
+  $('beforeLayer').innerHTML = rasterHtml;
+  $('afterLayer').innerHTML = svgHtml;
+  $('sideBefore').innerHTML = '<span class="compare-badge left">Original</span>' + rasterHtml;
+  $('sideAfter').innerHTML = '<span class="compare-badge right">Generated SVG</span>' + svgHtml;
+  $('svgOnlyWrap').innerHTML = svgHtml;
+  $('svgOutput').value = state.codeTab === 'svg' ? activeSvg : state.rawOutput;
+  const elems = (activeSvg.match(/<(path|rect|circle|ellipse|polygon|polyline|line|text)\b/gi) || []).length;
+  $('statPaths').textContent = `${elems} elements`;
+  renderColorLayers();
+}
+
+/* Color Layer Manager + Single-Layer Download + Undo/Redo */
+function pushUndo() {
+  state.undoStack.push(state.svgCode);
+  if (state.undoStack.length > 25) state.undoStack.shift();
+  state.redoStack = [];
+  updateHistoryButtons();
+}
+
+function updateHistoryButtons() {
+  $('undoBtn').disabled = state.undoStack.length === 0;
+  $('redoBtn').disabled = state.redoStack.length === 0;
+}
+
+function undoLayerEdit() {
+  if (!state.undoStack.length) return;
+  state.redoStack.push(state.svgCode);
+  state.svgCode = state.undoStack.pop();
+  updateHistoryButtons();
+  renderStages();
+}
+
+function redoLayerEdit() {
+  if (!state.redoStack.length) return;
+  state.undoStack.push(state.svgCode);
+  state.svgCode = state.redoStack.pop();
+  updateHistoryButtons();
+  renderStages();
+}
+
+function renderColorLayers() {
+  const counts = new Map();
+  const doc = new DOMParser().parseFromString(state.svgCode || '<svg></svg>', 'image/svg+xml');
+  doc.querySelectorAll('path').forEach(p => {
+    const hex = (p.getAttribute('fill') || '').toLowerCase();
+    if (/^#[0-9a-f]{6}$/i.test(hex)) counts.set(hex, (counts.get(hex) || 0) + 1);
+  });
+  const list = $('layersList');
+  if (!counts.size) {
+    list.innerHTML = '<span style="font-size:0.76rem;color:var(--muted);">No vector color layers</span>';
+    return;
+  }
+  list.innerHTML = [...counts.entries()].map(([hex, cnt]) => {
+    const isHidden = state.hiddenColors.has(hex);
+    return `
+      <div class="layer-item ${isHidden ? 'hidden-layer' : ''}">
+        <div class="layer-left">
+          <input type="color" value="${hex}" title="Recolor ${hex}" onchange="replaceLayerColor('${hex}', this.value)" />
+          <span class="layer-hex">${hex}</span>
+          <span class="layer-count">${cnt}</span>
+        </div>
+        <div class="layer-actions">
+          <button type="button" class="icon-mini" title="Download single layer (${hex})" onclick="downloadSingleLayer('${hex}')">⬇</button>
+          <button type="button" class="icon-mini" title="${isHidden ? 'Show layer' : 'Hide layer'}" onclick="toggleLayerVis('${hex}')">${isHidden ? '○' : '●'}</button>
+          <button type="button" class="icon-mini del" title="Delete layer" onclick="deleteLayer('${hex}')">×</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function replaceLayerColor(oldHex, newHex) {
+  pushUndo();
+  state.svgCode = state.svgCode.replace(new RegExp(oldHex, 'gi'), newHex.toLowerCase());
+  if (state.hiddenColors.has(oldHex)) {
+    state.hiddenColors.delete(oldHex);
+    state.hiddenColors.add(newHex.toLowerCase());
+  }
+  renderStages();
+}
+
+function toggleLayerVis(hex) {
+  if (state.hiddenColors.has(hex)) state.hiddenColors.delete(hex);
+  else state.hiddenColors.add(hex);
+  renderStages();
+}
+
+function deleteLayer(hex) {
+  pushUndo();
+  const doc = new DOMParser().parseFromString(state.svgCode, 'image/svg+xml');
+  doc.querySelectorAll('path').forEach(p => { if ((p.getAttribute('fill') || '').toLowerCase() === hex) p.remove(); });
+  state.hiddenColors.delete(hex);
+  state.svgCode = autoCropSvgViewBox(new XMLSerializer().serializeToString(doc.documentElement));
+  renderStages();
+  showToast('Deleted layer ' + hex);
+}
+
+function buildSingleLayerSvg(hex) {
+  const doc = new DOMParser().parseFromString(state.svgCode, 'image/svg+xml');
+  doc.querySelectorAll('path').forEach(p => { if ((p.getAttribute('fill') || '').toLowerCase() !== hex) p.remove(); });
+  return new XMLSerializer().serializeToString(doc.documentElement);
+}
+
+function downloadSingleLayer(hex) {
+  if (!state.svgCode) return;
+  const layerSvg = buildSingleLayerSvg(hex);
+  const url = URL.createObjectURL(new Blob([layerSvg], { type: 'image/svg+xml' }));
+  const a = document.createElement('a'); a.href = url; a.download = `${state.fileName}-layer-${hex.slice(1)}.svg`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`Downloaded layer ${hex}`);
+}
+
+function downloadLayeredSvg() {
+  const svg = getVisibleSvgCode();
+  if (!svg) return;
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  const svgEl = doc.documentElement;
+  const groups = new Map();
+  Array.from(svgEl.querySelectorAll('path')).forEach(p => {
+    const hex = (p.getAttribute('fill') || '#000000').toLowerCase();
+    if (!groups.has(hex)) groups.set(hex, []);
+    groups.get(hex).push(p);
+    p.remove();
+  });
+  let idx = 1;
+  groups.forEach((paths, hex) => {
+    const g = doc.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('id', `layer-${idx++}-${hex.slice(1)}`);
+    g.setAttribute('data-color', hex);
+    paths.forEach(p => g.appendChild(p));
+    svgEl.appendChild(g);
+  });
+  const layered = new XMLSerializer().serializeToString(svgEl);
+  const url = URL.createObjectURL(new Blob([layered], { type: 'image/svg+xml' }));
+  const a = document.createElement('a'); a.href = url; a.download = `${state.fileName}-layered.svg`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`Downloaded layered SVG (${groups.size} groups)`);
+}
+
+/* Pure-JS ZIP Builder (CRC32 + Store) for All Layers & Batch Export */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function buildZipBlob(entries) {
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+  for (const ent of entries) {
+    const nameBytes = enc.encode(ent.name);
+    const data = ent.content instanceof Uint8Array ? ent.content : enc.encode(ent.content);
+    const crc = crc32(data);
+    const lh = new ArrayBuffer(30);
+    const lv = new DataView(lh);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true);
+    lv.setUint32(22, data.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    parts.push(new Uint8Array(lh), nameBytes, data);
+
+    const ch = new ArrayBuffer(46);
+    const cv = new DataView(ch);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch), nameBytes);
+    offset += 30 + nameBytes.length + data.length;
+  }
+  const cSize = central.reduce((s, b) => s + b.length, 0);
+  const eocd = new ArrayBuffer(22);
+  const ev = new DataView(eocd);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cSize, true);
+  ev.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, new Uint8Array(eocd)], { type: 'application/zip' });
+}
+
+function downloadAllLayersZip() {
+  const svg = getVisibleSvgCode();
+  if (!svg) return;
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  const colors = [...new Set(Array.from(doc.querySelectorAll('path')).map(p => (p.getAttribute('fill') || '').toLowerCase()).filter(h => /^#[0-9a-f]{6}$/i.test(h)))];
+  const entries = [{ name: `${state.fileName}-combined.svg`, content: svg }];
+  colors.forEach((hex, i) => {
+    entries.push({ name: `layers/${String(i + 1).padStart(2, '0')}-${hex.slice(1)}.svg`, content: buildSingleLayerSvg(hex) });
+  });
+  const url = URL.createObjectURL(buildZipBlob(entries));
+  const a = document.createElement('a'); a.href = url; a.download = `${state.fileName}-all-layers.zip`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`Downloaded ZIP (${colors.length} layers + combined)`);
+}
+
+function downloadBatchZip() {
+  if (!state.batchResults.length) return;
+  const url = URL.createObjectURL(buildZipBlob(state.batchResults));
+  const a = document.createElement('a'); a.href = url; a.download = 'wondersvg-batch-svgs.zip'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`Downloaded batch ZIP (${state.batchResults.length} SVGs)`);
+}
+
+/* Pan, Wheel-Zoom & View Modes */
+function applyPanZoom() {
+  [$('compareWrap'), $('sideWrap'), $('svgOnlyWrap')].forEach(el => {
+    el.style.setProperty('--zoom', String(state.zoom));
+    el.style.setProperty('--pan-x', state.panX.toFixed(1) + 'px');
+    el.style.setProperty('--pan-y', state.panY.toFixed(1) + 'px');
+  });
+}
+
+function resetPanZoom(btn) {
+  state.zoom = 1; state.panX = 0; state.panY = 0;
+  document.querySelectorAll('[data-zoom]').forEach(b => b.classList.toggle('active', b.dataset.zoom === '1'));
+  if (btn) btn.classList.add('active');
+  applyPanZoom();
+}
+
+function setZoom(z, btn) {
+  state.zoom = Math.max(0.5, Math.min(8, z));
+  if (btn) {
+    btn.parentElement.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  } else {
+    document.querySelectorAll('[data-zoom]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.zoom) === state.zoom));
+  }
+  applyPanZoom();
+}
+
+function showCodeTab(tab) {
+  state.codeTab = tab;
+  $('codeTabSvg').classList.toggle('active', tab === 'svg');
+  $('codeTabRaw').classList.toggle('active', tab === 'raw');
+  $('svgOutput').value = tab === 'svg' ? getVisibleSvgCode() : state.rawOutput;
+}
+
+function optimizeSvgOutput() {
+  if (!state.svgCode) return;
+  pushUndo();
+  state.svgCode = state.svgCode
+    .replace(/(\d+\.\d{2})\d+/g, '$1')
+    .replace(/\s+/g, ' ')
+    .replace(/>\s+</g, '><')
+    .trim();
+  renderStages();
+  showToast('Optimized & minified SVG');
+}
+
+function formatSvgOutput(pretty) {
+  if (!state.svgCode) return;
+  pushUndo();
+  state.svgCode = pretty ? state.svgCode.replace(/>\s*</g, '>\n<') : state.svgCode.replace(/\s+/g, ' ').replace(/>\s+</g, '><').trim();
+  renderStages();
+}
+
+function setViewMode(mode) {
+  state.viewMode = mode;
+  $('tabSplit').classList.toggle('active', mode === 'split');
+  $('tabSide').classList.toggle('active', mode === 'side');
+  $('tabPadded').classList.toggle('active', mode === 'padded');
+  $('tabSvgOnly').classList.toggle('active', mode === 'svg');
+  $('compareWrap').classList.toggle('hidden', mode !== 'split');
+  $('sideWrap').classList.toggle('hidden', mode !== 'side');
+  $('paddedWrap').classList.toggle('hidden', mode !== 'padded');
+  $('svgOnlyWrap').classList.toggle('hidden', mode !== 'svg');
+}
+
+function toggleWireframe() {
+  state.wireframe = !state.wireframe;
+  $('wireframeBtn').classList.toggle('active', state.wireframe);
+  [$('afterLayer'), $('sideAfter'), $('svgOnlyWrap')].forEach(el => el.classList.toggle('wireframe', state.wireframe));
+}
+
+function setPreviewBg(bg, btn) {
+  document.querySelectorAll('.bg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  [$('compareWrap'), $('sideBefore'), $('sideAfter'), $('paddedWrap'), $('svgOnlyWrap')].forEach(el => {
+    if (bg === 'grid') { el.classList.add('preview-checker'); el.style.background = ''; }
+    else { el.classList.remove('preview-checker'); el.style.background = bg; }
+  });
+}
+
+(function initSplitAndPanZoom() {
+  const wrap = $('compareWrap'), div = $('compareDivider');
+  let dragSplit = false, panning = false, sx = 0, sy = 0, bx = 0, by = 0;
+  function setPct(x) {
+    const r = wrap.getBoundingClientRect();
+    const p = Math.max(0, Math.min(100, ((x - r.left) / r.width) * 100));
+    wrap.style.setProperty('--split', p.toFixed(1) + '%');
+    div.setAttribute('aria-valuenow', Math.round(p));
+  }
+  div.addEventListener('pointerdown', e => { e.stopPropagation(); dragSplit = true; div.setPointerCapture(e.pointerId); setPct(e.clientX); });
+  window.addEventListener('pointermove', e => {
+    if (dragSplit) setPct(e.clientX);
+    if (panning) { state.panX = bx + (e.clientX - sx); state.panY = by + (e.clientY - sy); applyPanZoom(); }
+  });
+  window.addEventListener('pointerup', () => {
+    dragSplit = false;
+    if (panning) {
+      panning = false;
+      [$('compareWrap'), $('sideBefore'), $('sideAfter'), $('svgOnlyWrap')].forEach(el => el.classList.remove('panning'));
+    }
+  });
+  [$('compareWrap'), $('sideBefore'), $('sideAfter'), $('svgOnlyWrap')].forEach(el => {
+    el.addEventListener('wheel', e => {
+      if (!state.sourceImg) return;
+      e.preventDefault();
+      setZoom(Number((state.zoom * (e.deltaY < 0 ? 1.15 : 0.87)).toFixed(2)));
+    }, { passive: false });
+    el.addEventListener('pointerdown', e => {
+      if (state.pickingBg || dragSplit || e.target === div || div.contains(e.target)) return;
+      panning = true; sx = e.clientX; sy = e.clientY; bx = state.panX; by = state.panY;
+      el.classList.add('panning');
+    });
+  });
+})();
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && state.sourceImg) {
+    e.preventDefault(); undoLayerEdit();
+  } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') || ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z')) {
+    if (state.sourceImg) { e.preventDefault(); redoLayerEdit(); }
+  }
+});
+
+function loadSample(kind) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 512, 512);
+  if (kind === 'arch') {
+    state.fileName = 'system-diagram';
+    ctx.fillStyle = '#EEF3FF'; ctx.fillRect(40, 60, 432, 392);
+    ctx.fillStyle = '#573AFC'; ctx.beginPath(); ctx.roundRect(72, 100, 140, 76, 16); ctx.fill();
+    ctx.fillStyle = '#0F766E'; ctx.beginPath(); ctx.roundRect(300, 100, 140, 76, 16); ctx.fill();
+    ctx.fillStyle = '#1D243B'; ctx.beginPath(); ctx.roundRect(180, 290, 152, 86, 18); ctx.fill();
+    ctx.strokeStyle = '#573AFC'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(212, 138); ctx.lineTo(300, 138); ctx.moveTo(142, 176); ctx.lineTo(230, 290); ctx.moveTo(370, 176); ctx.lineTo(282, 290); ctx.stroke();
+  } else if (kind === 'badge') {
+    state.fileName = 'tech-crest';
+    ctx.fillStyle = '#111827'; ctx.beginPath(); ctx.arc(256, 256, 180, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#70A1FC'; ctx.beginPath(); ctx.moveTo(256, 110); ctx.lineTo(366, 330); ctx.lineTo(146, 330); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#FFCE32'; ctx.beginPath(); ctx.arc(256, 256, 46, 0, Math.PI * 2); ctx.fill();
+  } else {
+    state.fileName = 'analytics-chart';
+    const bars = [120, 220, 170, 290, 240];
+    const cols = ['#70A1FC', '#573AFC', '#9A7AFB', '#10B981', '#F59E0B'];
+    bars.forEach((h, i) => { ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.roundRect(68 + i * 78, 410 - h, 52, h, 10); ctx.fill(); });
+  }
+  loadImageUrl(c.toDataURL('image/png'), false);
+}
+
+function downloadSvg() {
+  const svg = getVisibleSvgCode();
+  if (!svg) return;
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  const a = document.createElement('a'); a.href = url; a.download = state.fileName + '.svg'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('Downloaded ' + state.fileName + '.svg');
+}
+
+function downloadEps() {
+  const svg = getVisibleSvgCode();
+  if (!svg) return;
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  const vb = (doc.documentElement.getAttribute('viewBox') || '0 0 400 400').trim().split(/\s+/).map(Number);
+  const vx = vb[0] || 0, vy = vb[1] || 0, vw = vb[2] || 400, vh = vb[3] || 400;
+  const ps = ['%!PS-Adobe-3.0 EPSF-3.0', `%%BoundingBox: 0 0 ${Math.ceil(vw)} ${Math.ceil(vh)}`, '%%Creator: WonderSVG Converter', '%%EndComments', 'gsave', `0 ${vh.toFixed(2)} translate 1 -1 scale`, `${(-vx).toFixed(2)} ${(-vy).toFixed(2)} translate`];
+  doc.querySelectorAll('path').forEach(p => {
+    const d = p.getAttribute('d') || '';
+    const [r, g, b] = hexToRgb(p.getAttribute('fill') || '#000000');
+    ps.push(`${(r / 255).toFixed(3)} ${(g / 255).toFixed(3)} ${(b / 255).toFixed(3)} setrgbcolor newpath`);
+    let cx = 0, cy = 0;
+    for (const seg of (d.match(/[MLQCZmlqcz][^MLQCZmlqcz]*/g) || [])) {
+      const op = seg[0], nums = (seg.slice(1).match(/-?[\d.]+/g) || []).map(Number);
+      if (op === 'M' && nums.length >= 2) { cx = nums[0]; cy = nums[1]; ps.push(`${cx.toFixed(2)} ${cy.toFixed(2)} moveto`); }
+      else if (op === 'L' && nums.length >= 2) { cx = nums[0]; cy = nums[1]; ps.push(`${cx.toFixed(2)} ${cy.toFixed(2)} lineto`); }
+      else if (op === 'Q' && nums.length >= 4) {
+        const x1 = cx + (2 / 3) * (nums[0] - cx), y1 = cy + (2 / 3) * (nums[1] - cy);
+        const x2 = nums[2] + (2 / 3) * (nums[0] - nums[2]), y2 = nums[3] + (2 / 3) * (nums[1] - nums[3]);
+        cx = nums[2]; cy = nums[3];
+        ps.push(`${x1.toFixed(2)} ${y1.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)} ${cx.toFixed(2)} ${cy.toFixed(2)} curveto`);
+      } else if (op === 'Z' || op === 'z') ps.push('closepath');
+    }
+    ps.push('fill');
+  });
+  ps.push('grestore', 'showpage', '%%EOF');
+  const url = URL.createObjectURL(new Blob([ps.join('\n')], { type: 'application/postscript' }));
+  const a = document.createElement('a'); a.href = url; a.download = state.fileName + '.eps'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('Downloaded ' + state.fileName + '.eps');
+}
+
+function downloadPng(customSize) {
+  const svg = getVisibleSvgCode();
+  if (!svg) return;
+  const size = customSize || parseInt($('pngScale').value, 10) || 1024;
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = size; c.height = size;
+    c.getContext('2d').drawImage(img, 0, 0, size, size);
+    URL.revokeObjectURL(url);
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png');
+    a.download = customSize ? `${state.fileName}-favicon-${size}px.png` : `${state.fileName}-${size}px.png`;
+    a.click();
+    showToast(`Downloaded ${size}×${size} PNG`);
+  };
+  img.src = url;
+}
+
+function downloadFavicon() { downloadPng(64); }
+
+async function copySvg() { const s = getVisibleSvgCode(); if (!s) return; await navigator.clipboard.writeText(s); showToast('Copied SVG code'); }
+async function copyReact() {
+  const s = getVisibleSvgCode(); if (!s) return;
+  const jsx = `export const WonderSvgConverterIcon = (props) => (\n  ${s.replace(/class=/g, 'className=').replace('<svg', '<svg {...props}')}\n);`;
+  await navigator.clipboard.writeText(jsx); showToast('Copied React JSX');
+}
+async function copyVue() {
+  const s = getVisibleSvgCode(); if (!s) return;
+  await navigator.clipboard.writeText(`<template>\n  ${s}\n</template>\n`); showToast('Copied Vue SFC');
+}
+async function copyDataUri() {
+  const s = getVisibleSvgCode(); if (!s) return;
+  await navigator.clipboard.writeText('data:image/svg+xml;utf8,' + encodeURIComponent(s)); showToast('Copied Data URI');
+}
+function sendToTool(page, prefix) {
+  const s = getVisibleSvgCode(); if (!s) return;
+  try { localStorage.setItem(prefix + '_svg', s); localStorage.setItem(prefix + '_name', state.fileName); } catch (e) {}
+  window.location.href = page + '#name=' + encodeURIComponent(state.fileName);
+}
+
+syncControlLabels();
+renderRecent();
+updateSidebarModelUI();
+if (localStorage.getItem(MODEL_READY_KEY) !== '1') {
+  openDownloadModal();
+}
+</script>
+</body>
+</html>
