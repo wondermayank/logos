@@ -415,7 +415,7 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
       <div class="row">
         <button id="up">Upload logo</button>
         <button id="openGrid" class="grid-launch">Grid Designer</button>
-        <input id="file" type="file" accept="image/svg+xml,image/png,image/webp" hidden>
+        <input id="file" type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp,image/gif" hidden>
       </div>
 
       <details class="sp-cat" open>
@@ -472,6 +472,7 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
             <button type="button" id="rmBgBtn" class="chip-sm" aria-pressed="true">Auto Remove BG</button>
             <button type="button" id="trimBtn" class="chip-sm" aria-pressed="true">Auto Crop</button>
           </div>
+          <label class="row" style="font-size:12px;color:var(--mut);justify-content:space-between"><span>BG Tolerance <strong id="bgTolVal">42</strong></span><input id="bgTol" type="range" min="5" max="120" step="5" value="42" style="width:140px"></label>
           <h2>Holes (O, A, B, Cutouts)</h2>
           <div class="row" id="holeTabs">
             <button type="button" class="chip-sm on" data-h="keep">Keep Holes</button>
@@ -611,6 +612,9 @@ var GRAD_PRESETS=[
 ];
 var STYLE_PRESETS=[
  {n:'Liquid Gold',m:'metal',flow:.7,depth:1.2,warp:.45,shine:1.1,c:GRAD_PRESETS[2].c},
+ {n:'Liquid Silver',m:'metal',flow:.65,depth:1.2,warp:.4,shine:1.3,c:GRAD_PRESETS[1].c},
+ {n:'24K Gold',m:'chrome',flow:.55,depth:1.3,warp:.35,shine:1.4,c:GRAD_PRESETS[2].c},
+ {n:'Brushed Bronze',m:'metal',flow:.6,depth:1.2,warp:.45,shine:1.0,c:GRAD_PRESETS[16].c},
  {n:'Cyber Chrome',m:'chrome',flow:.6,depth:1.3,warp:.4,shine:1.4,c:GRAD_PRESETS[1].c},
  {n:'Heatmap Classic',m:'heat',flow:.8,depth:1.0,warp:.7,shine:.4,c:GRAD_PRESETS[0].c},
  {n:'Holo Prism',m:'holo',flow:.8,depth:1.1,warp:.6,shine:1.1,c:GRAD_PRESETS[4].c},
@@ -661,7 +665,7 @@ var NAME={metal:'Liquid metal',heat:'Heatmap',holo:'Holographic Foil',neon:'Neon
 var MODE_ID={metal:0,heat:1,holo:2,neon:3,glass:4,marble:5,chrome:6,aurora:7,lava:8,crystal:9};
 var DEFAULTS={
  mode:'heat',ratio:1,q:2048,bg:'#141414',bg2:'#1e1b4b',bgGrad:false,bgAngle:90,tr:false,fmt:'mp4',
- scale:0.6,dur:6,shine:0.6,angle:135,bold:0,origMix:0,reliefAmt:1.8,rotX:0,rotY:0,bgAlpha:1,invert:false,glow:false,rmBg:true,trim:true,hole:'keep',detail:'relief',
+ scale:0.6,dur:6,shine:0.6,angle:135,bold:0,origMix:0,reliefAmt:1.8,rotX:0,rotY:0,bgAlpha:1,invert:false,glow:false,rmBg:true,bgTol:42,trim:true,hole:'keep',detail:'relief',
  v:{
   metal:{flow:.6,depth:1,warp:.5,soft:.35},
   heat:{flow:.8,depth:1,warp:.7,soft:.5},
@@ -759,7 +763,7 @@ function drawSampleShape(g,w,h,m){
 }
 function processMask(w,h){
   var ctx=mc.getContext('2d');
-  // 1. Auto Remove Solid Background if uploaded raster image has opaque corners
+  // 1. Auto Remove Solid Background via border-connected BFS flood-fill
   if(st.rmBg && img){
     var id=ctx.getImageData(0,0,w,h),d=id.data;
     var corners=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]];
@@ -768,11 +772,21 @@ function processMask(w,h){
       var cr=0,cg=0,cb=0;
       corners.forEach(function(p){var k=(p[1]*w+p[0])*4;cr+=d[k];cg+=d[k+1];cb+=d[k+2];});
       cr/=4;cg/=4;cb/=4;
-      for(var i=0;i<d.length;i+=4){
-        if(d[i+3]<10)continue;
-        var dist=Math.hypot(d[i]-cr,d[i+1]-cg,d[i+2]-cb);
-        if(dist<42)d[i+3]=0;
-        else if(dist<78)d[i+3]=Math.round(d[i+3]*((dist-42)/36));
+      var tol=st.bgTol||42,feather=tol+28;
+      var vis=new Uint8Array(w*h),q=new Int32Array(w*h),qh=0,qt=0;
+      function pushBg(x,y){
+        var idx=y*w+x;if(vis[idx])return;
+        var k=idx*4;
+        if(d[k+3]<10){vis[idx]=1;q[qt++]=idx;return;}
+        var dist=Math.hypot(d[k]-cr,d[k+1]-cg,d[k+2]-cb);
+        if(dist<feather){vis[idx]=1;if(dist<tol){d[k+3]=0;q[qt++]=idx;}else{d[k+3]=Math.round(d[k+3]*((dist-tol)/(feather-tol)));}}
+      }
+      for(var bx=0;bx<w;bx++){pushBg(bx,0);pushBg(bx,h-1);}
+      for(var by=1;by<h-1;by++){pushBg(0,by);pushBg(w-1,by);}
+      while(qh<qt){
+        var curBg=q[qh++],cx=curBg%w,cy=(curBg/w)|0;
+        if(cx>0)pushBg(cx-1,cy);if(cx<w-1)pushBg(cx+1,cy);
+        if(cy>0)pushBg(cx,cy-1);if(cy<h-1)pushBg(cx,cy+1);
       }
       ctx.putImageData(id,0,0);
     }
@@ -1263,6 +1277,7 @@ $('txtBtn').onclick=function(){
 };
 $('txtIn').addEventListener('keydown',function(e){if(e.key==='Enter')$('txtBtn').click();});
 $('rmBgBtn').onclick=function(){st.rmBg=!st.rmBg;this.setAttribute('aria-pressed',st.rmBg);build();};
+if($('bgTol'))$('bgTol').oninput=function(e){st.bgTol=+e.target.value;if($('bgTolVal'))$('bgTolVal').textContent=st.bgTol;build();};
 $('trimBtn').onclick=function(){st.trim=!st.trim;this.setAttribute('aria-pressed',st.trim);build();};
 [].forEach.call($('holeTabs').children,function(b){b.onclick=function(){
   st.hole=b.dataset.h;
@@ -1302,7 +1317,7 @@ $('vf').onchange=function(e){st.fmt=e.target.value;hint()};
 $('png').onclick=png;$('vid').onclick=vid;
 $('cancel').onclick=function(){cancel=true;if(rec&&rec.r&&rec.r.state!=='inactive')rec.r.stop()};
 $('up').onclick=function(){$('file').click()};
-function loadFile(f){if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){customText='';img=im;$('fn').textContent=f.name;build();say('Logo updated')};im.onerror=function(){say('Could not read that image')};im.src=r.result};r.readAsDataURL(f)}
+function loadFile(f){if(!f)return;var isSvg=f.type==='image/svg+xml'||/\.svg$/i.test(f.name||'');if(isSvg){f.text().then(function(txt){var doc=new DOMParser().parseFromString(txt,'image/svg+xml'),svg=doc.documentElement;if(svg&&svg.nodeName.toLowerCase()==='svg'&&!doc.querySelector('parsererror')){var sw=parseFloat(svg.getAttribute('width')),sh=parseFloat(svg.getAttribute('height')),vb=svg.getAttribute('viewBox');if((!sw||!sh)&&vb){var p=vb.trim().split(/[\s,]+/).map(Number);if(p.length===4&&p[2]>0&&p[3]>0){sw=p[2];sh=p[3];}}if(!sw||!sh){sw=512;sh=512;}var sc=1024/Math.max(sw,sh);svg.setAttribute('width',String(Math.round(sw*sc)));svg.setAttribute('height',String(Math.round(sh*sc)));if(!svg.getAttribute('xmlns'))svg.setAttribute('xmlns','http://www.w3.org/2000/svg');txt=new XMLSerializer().serializeToString(svg);}var u=URL.createObjectURL(new Blob([txt],{type:'image/svg+xml;charset=utf-8'})),im=new Image();im.onload=function(){URL.revokeObjectURL(u);customText='';img=im;$('fn').textContent=f.name;build();say('Logo updated')};im.onerror=function(){URL.revokeObjectURL(u);say('Could not read that SVG')};im.src=u;}).catch(function(){say('Could not read that SVG')});return;}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){customText='';img=im;$('fn').textContent=f.name;build();say('Logo updated')};im.onerror=function(){say('Could not read that image')};im.src=r.result};r.readAsDataURL(f)}
 $('file').onchange=function(e){loadFile(e.target.files[0])};
 document.addEventListener('dragover',function(e){e.preventDefault()});
 document.addEventListener('drop',function(e){e.preventDefault();loadFile(e.dataTransfer.files[0])});
