@@ -248,6 +248,14 @@ button.go{background:var(--acc);color:#fff;flex:1}
 button.go:hover{opacity:0.92;background:var(--acc)}
 button.grid-launch{background:var(--primary);color:#fff;font-weight:600}
 button.grid-launch:hover{background:var(--primary-hover)}
+button.mat-btn-blue{background:#2563eb;color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+button.mat-btn-blue:hover{background:#1d4ed8}
+.new-badge{font-size:9.5px;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:999px;background:#fff;color:#2563eb;line-height:1.1}
+.mat-shades-box{border:1px solid var(--hairline);border-radius:16px;background:var(--canvas);padding:10px 12px;display:grid;gap:8px}
+.mat-shades-box[hidden]{display:none}
+.mat-shades-grid{display:flex;flex-wrap:wrap;gap:5px;max-height:150px;overflow-y:auto}
+.mat-pill{display:inline-flex!important;align-items:center;gap:5px;padding:5px 10px!important;font-size:11.5px!important;font-weight:600}
+.mat-dot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(128,128,128,.35);flex:none}
 .sw{width:64px;height:28px;padding:0;border-radius:10px}
 .shader-panel label{display:grid;gap:4px;font-size:12px;color:var(--mut);min-width:0;width:100%}
 input[type=range]{width:100%;max-width:100%;min-width:0;box-sizing:border-box;accent-color:var(--acc);margin:0}
@@ -415,7 +423,12 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
       <div class="row">
         <button id="up">Upload logo</button>
         <button id="openGrid" class="grid-launch">Grid Designer</button>
+        <button id="matShadesBtn" class="mat-btn-blue" type="button" aria-expanded="true">Material &amp; Shades <span class="new-badge">NEW</span></button>
         <input id="file" type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp,image/gif" hidden>
+      </div>
+      <div id="matShadesBox" class="mat-shades-box" aria-label="Material and Shades">
+        <h2>Material &amp; Shades</h2>
+        <div class="mat-shades-grid" id="matShadesGrid"></div>
       </div>
 
       <details class="sp-cat" open>
@@ -1080,6 +1093,52 @@ function ui(){
  $('ml').textContent=NAME[m];hint()}
 
 if($('styleSearch'))$('styleSearch').oninput=function(e){renderStyles(e.target.value)};
+var MAT_SHADES=[
+ {n:'24K Gold',m:'metal',flow:.55,depth:1.3,warp:.35,shine:1.5,ang:135,dot:'#f5c542',c:['#2b1803','#9c6a1c','#f5c542','#fff6d1']},
+ {n:'Liquid Gold',m:'metal',flow:.75,depth:1.2,warp:.45,shine:1.2,ang:135,dot:'#ffb000',c:['#1a0f05','#8a5a1e','#f0c36a','#fff6d8']},
+ {n:'Silver',m:'chrome',flow:.55,depth:1.25,warp:.3,shine:1.45,ang:135,dot:'#e2e8f0',c:['#0f172a','#64748b','#e2e8f0','#ffffff']},
+ {n:'Chrome',m:'chrome',flow:.6,depth:1.35,warp:.35,shine:1.65,ang:120,dot:'#ffffff',c:['#090d16','#475569','#cbd5e1','#ffffff']},
+ {n:'Rose Gold',m:'metal',flow:.6,depth:1.2,warp:.4,shine:1.25,ang:135,dot:'#e0a899',c:['#2a1215','#8c4f47','#e0a899','#fff0eb']},
+ {n:'Bronze',m:'metal',flow:.55,depth:1.25,warp:.45,shine:1.1,ang:140,dot:'#cd7f32',c:['#1c1008','#7c471e','#cd7f32','#f5cba7']},
+ {n:'Copper',m:'metal',flow:.65,depth:1.2,warp:.5,shine:1.2,ang:130,dot:'#d97745',c:['#241008','#9a3412','#ea580c','#fed7aa']},
+ {n:'Titanium',m:'chrome',flow:.45,depth:1.3,warp:.25,shine:1.3,ang:135,dot:'#94a3b8',c:['#0f172a','#334155','#94a3b8','#e2e8f0']},
+ {n:'Platinum',m:'chrome',flow:.5,depth:1.2,warp:.3,shine:1.5,ang:125,dot:'#f1f5f9',c:['#1e293b','#64748b','#e2e8f0','#f8fafc']},
+ {n:'Obsidian',m:'metal',flow:.5,depth:1.4,warp:.35,shine:1.35,ang:145,dot:'#18181b',c:['#000000','#18181b','#3f3f46','#a1a1aa']},
+ {n:'Matte Black',m:'heat',flow:.25,depth:1.1,warp:.2,shine:.25,ang:135,dot:'#27272a',c:['#09090b','#18181b','#27272a','#52525b']},
+ {n:'Pearl',m:'chrome',flow:.45,depth:1.1,warp:.25,shine:1.2,ang:125,dot:'#f8fafc',c:['#64748b','#cbd5e1','#f1f5f9','#ffffff']},
+ {n:'Glass',m:'glass',flow:.6,depth:1.3,warp:.45,shine:1.45,ang:130,dot:'#bae6fd',c:['#0c4a6e','#38bdf8','#bae6fd','#ffffff']},
+ {n:'Crystal',m:'crystal',flow:.5,depth:1.5,warp:.3,shine:1.6,ang:135,dot:'#a5f3fc',c:['#083344','#06b6d4','#a5f3fc','#ffffff']},
+ {n:'Sapphire',m:'crystal',flow:.55,depth:1.4,warp:.35,shine:1.5,ang:135,dot:'#3b82f6',c:['#0f172a','#1d4ed8','#60a5fa','#dbeafe']},
+ {n:'Emerald',m:'marble',flow:.5,depth:1.25,warp:.8,shine:.9,ang:135,dot:'#10b981',c:['#022c22','#047857','#34d399','#d1fae5']},
+ {n:'Ruby',m:'crystal',flow:.55,depth:1.45,warp:.35,shine:1.5,ang:135,dot:'#ef4444',c:['#2a040a','#b91c1c','#f87171','#fee2e2']},
+ {n:'Amethyst',m:'crystal',flow:.55,depth:1.4,warp:.4,shine:1.5,ang:135,dot:'#a855f7',c:['#1e0735','#7e22ce','#c084fc','#f3e8ff']},
+ {n:'Holographic',m:'holo',flow:.85,depth:1.2,warp:.6,shine:1.2,ang:135,dot:'#f472b6',c:['#06b6d4','#8b5cf6','#ec4899','#fef08a']},
+ {n:'Neon Cyan',m:'neon',flow:.9,depth:1.5,warp:.4,shine:.9,ang:135,dot:'#22d3ee',c:['#082f49','#0284c7','#22d3ee','#ecfeff']},
+ {n:'Neon Pink',m:'neon',flow:.9,depth:1.5,warp:.4,shine:.9,ang:135,dot:'#f43f5e',c:['#3b0718','#e11d48','#fb7185','#fff1f2']},
+ {n:'Studio Shade',m:'chrome',flow:.4,depth:1.2,warp:.25,shine:1.15,ang:135,dot:'#cbd5e1',c:['#1e293b','#64748b','#cbd5e1','#f8fafc']},
+ {n:'Warm Shade',m:'metal',flow:.45,depth:1.2,warp:.3,shine:1.05,ang:110,dot:'#fbbf24',c:['#27170a','#92400e','#f59e0b','#fef3c7']},
+ {n:'Cool Shade',m:'glass',flow:.45,depth:1.2,warp:.3,shine:1.1,ang:160,dot:'#60a5fa',c:['#0f172a','#1e40af','#60a5fa','#eff6ff']}
+];
+var activeMatShade='';
+function renderMatShades(){
+ var g=$('matShadesGrid');if(!g)return;g.innerHTML='';
+ MAT_SHADES.forEach(function(p){
+  var b=document.createElement('button');b.type='button';
+  b.className='mat-pill'+(activeMatShade===p.n?' on':'');
+  b.innerHTML='<span class="mat-dot" style="background:'+p.dot+'"></span><span>'+p.n+'</span>';
+  b.onclick=function(){
+   activeMatShade=p.n;st.mode=p.m;st.v[p.m].flow=p.flow;st.v[p.m].depth=p.depth;st.v[p.m].warp=p.warp;
+   st.shine=p.shine;st.angle=p.ang;st.c[p.m]=p.c.slice();
+   renderMatShades();ui();build();say('Applied '+p.n);
+  };
+  g.appendChild(b);
+ });
+}
+if($('matShadesBtn'))$('matShadesBtn').onclick=function(){
+ var bx=$('matShadesBox');if(!bx)return;
+ bx.hidden=!bx.hidden;this.setAttribute('aria-expanded',String(!bx.hidden));
+};
+renderMatShades();
 if($('gradSearch'))$('gradSearch').oninput=function(e){renderGrads(e.target.value)};
 if($('gmAngle'))$('gmAngle').oninput=function(e){st.bgAngle=+e.target.value;updateGmBar();renderGrads($('gradSearch')?$('gradSearch').value:'')};
 if($('gmRevBtn'))$('gmRevBtn').onclick=function(){st.c[st.mode].reverse();ui();say('Reversed gradient')};
