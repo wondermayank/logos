@@ -494,8 +494,8 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
           </div>
           <h2>3D Detail (App Icons &amp; Logos)</h2>
           <div class="row" id="detailTabs">
-            <button type="button" class="chip-sm on" data-d="relief">3D Relief</button>
-            <button type="button" class="chip-sm" data-d="extract">Extract Inner</button>
+            <button type="button" class="chip-sm on" data-d="extract">3D Cutout (Auto BG)</button>
+            <button type="button" class="chip-sm" data-d="relief">3D Relief</button>
             <button type="button" class="chip-sm" data-d="flat">Silhouette</button>
           </div>
         </div>
@@ -678,15 +678,15 @@ var NAME={metal:'Liquid metal',heat:'Heatmap',holo:'Holographic Foil',neon:'Neon
 var MODE_ID={metal:0,heat:1,holo:2,neon:3,glass:4,marble:5,chrome:6,aurora:7,lava:8,crystal:9};
 var DEFAULTS={
  mode:'heat',ratio:1,q:2048,bg:'#141414',bg2:'#1e1b4b',bgGrad:false,bgAngle:90,tr:false,fmt:'mp4',
- scale:0.6,dur:6,shine:0.6,angle:135,bold:0,origMix:0,reliefAmt:1.8,rotX:0,rotY:0,bgAlpha:1,invert:false,glow:false,rmBg:true,bgTol:42,trim:true,hole:'keep',detail:'relief',
+ scale:0.68,dur:6,shine:1.1,angle:135,bold:0,origMix:0,reliefAmt:1.8,rotX:-0.12,rotY:0.22,bgAlpha:1,invert:false,glow:false,rmBg:true,bgTol:48,trim:true,hole:'keep',detail:'extract',
  v:{
-  metal:{flow:.6,depth:1,warp:.5,soft:.35},
+  metal:{flow:.25,depth:1.25,warp:.08,soft:.14},
   heat:{flow:.8,depth:1,warp:.7,soft:.5},
   holo:{flow:.75,depth:1.1,warp:.6,soft:.4},
   neon:{flow:.9,depth:1.4,warp:.4,soft:.65},
-  glass:{flow:.65,depth:1.2,warp:.55,soft:.45},
+  glass:{flow:.45,depth:1.2,warp:.2,soft:.25},
   marble:{flow:.55,depth:1.1,warp:1.05,soft:.35},
-  chrome:{flow:.55,depth:1.2,warp:.35,soft:.3},
+  chrome:{flow:.25,depth:1.3,warp:.06,soft:.14},
   aurora:{flow:.85,depth:1.2,warp:.8,soft:.45},
   lava:{flow:.75,depth:1.3,warp:.85,soft:.4},
   crystal:{flow:.5,depth:1.4,warp:.35,soft:.25}
@@ -776,32 +776,48 @@ function drawSampleShape(g,w,h,m){
 }
 function processMask(w,h){
   var ctx=mc.getContext('2d');
-  // 1. Auto Remove Solid Background via border-connected BFS flood-fill
+  // 1. Auto Remove Solid Background using actual image bounding-box corners
   if(st.rmBg && img){
     var id=ctx.getImageData(0,0,w,h),d=id.data;
-    var corners=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]];
-    var hasOpaqueCorner=corners.some(function(p){return d[(p[1]*w+p[0])*4+3]>200});
-    if(hasOpaqueCorner){
-      var cr=0,cg=0,cb=0;
-      corners.forEach(function(p){var k=(p[1]*w+p[0])*4;cr+=d[k];cg+=d[k+1];cb+=d[k+2];});
-      cr/=4;cg/=4;cb/=4;
-      var tol=st.bgTol||42,feather=tol+28;
-      var vis=new Uint8Array(w*h),q=new Int32Array(w*h),qh=0,qt=0;
-      function pushBg(x,y){
-        var idx=y*w+x;if(vis[idx])return;
-        var k=idx*4;
-        if(d[k+3]<10){vis[idx]=1;q[qt++]=idx;return;}
-        var dist=Math.hypot(d[k]-cr,d[k+1]-cg,d[k+2]-cb);
-        if(dist<feather){vis[idx]=1;if(dist<tol){d[k+3]=0;q[qt++]=idx;}else{d[k+3]=Math.round(d[k+3]*((dist-tol)/(feather-tol)));}}
+    var bx0=w,by0=h,bx1=0,by1=0;
+    for(var sy=0;sy<h;sy+=2)for(var sx=0;sx<w;sx+=2){
+      if(d[(sy*w+sx)*4+3]>128){if(sx<bx0)bx0=sx;if(sx>bx1)bx1=sx;if(sy<by0)by0=sy;if(sy>by1)by1=sy;}
+    }
+    if(bx1>bx0+4 && by1>by0+4){
+      var pad=2;
+      var corners=[[bx0+pad,by0+pad],[bx1-pad,by0+pad],[bx0+pad,by1-pad],[bx1-pad,by1-pad]];
+      var opaqueCorners=corners.filter(function(p){return d[(p[1]*w+p[0])*4+3]>200});
+      if(opaqueCorners.length>=2){
+        var cr=0,cg=0,cb=0;
+        opaqueCorners.forEach(function(p){var k=(p[1]*w+p[0])*4;cr+=d[k];cg+=d[k+1];cb+=d[k+2];});
+        cr/=opaqueCorners.length;cg/=opaqueCorners.length;cb/=opaqueCorners.length;
+        var tol=st.bgTol||48,feather=tol+26;
+        if(st.detail==='extract'){
+          for(var i=0;i<d.length;i+=4){
+            if(d[i+3]<10)continue;
+            var dist=Math.hypot(d[i]-cr,d[i+1]-cg,d[i+2]-cb);
+            if(dist<tol)d[i+3]=0;
+            else if(dist<feather)d[i+3]=Math.round(d[i+3]*((dist-tol)/(feather-tol)));
+          }
+        } else {
+          var vis=new Uint8Array(w*h),q=new Int32Array(w*h),qh=0,qt=0;
+          function pushBg(x,y){
+            var idx=y*w+x;if(vis[idx])return;
+            var k=idx*4;
+            if(d[k+3]<10){vis[idx]=1;q[qt++]=idx;return;}
+            var dist=Math.hypot(d[k]-cr,d[k+1]-cg,d[k+2]-cb);
+            if(dist<feather){vis[idx]=1;if(dist<tol){d[k+3]=0;q[qt++]=idx;}else{d[k+3]=Math.round(d[k+3]*((dist-tol)/(feather-tol)));}}
+          }
+          for(var bx=0;bx<w;bx++){pushBg(bx,0);pushBg(bx,h-1);}
+          for(var by=1;by<h-1;by++){pushBg(0,by);pushBg(w-1,by);}
+          while(qh<qt){
+            var curBg=q[qh++],cx=curBg%w,cy=(curBg/w)|0;
+            if(cx>0)pushBg(cx-1,cy);if(cx<w-1)pushBg(cx+1,cy);
+            if(cy>0)pushBg(cx,cy-1);if(cy<h-1)pushBg(cx,cy+1);
+          }
+        }
+        ctx.putImageData(id,0,0);
       }
-      for(var bx=0;bx<w;bx++){pushBg(bx,0);pushBg(bx,h-1);}
-      for(var by=1;by<h-1;by++){pushBg(0,by);pushBg(w-1,by);}
-      while(qh<qt){
-        var curBg=q[qh++],cx=curBg%w,cy=(curBg/w)|0;
-        if(cx>0)pushBg(cx-1,cy);if(cx<w-1)pushBg(cx+1,cy);
-        if(cy>0)pushBg(cx,cy-1);if(cy<h-1)pushBg(cx,cy+1);
-      }
-      ctx.putImageData(id,0,0);
     }
   }
   // 2. Auto Crop & Re-center
@@ -892,7 +908,7 @@ function build(){
 
  // Build heightmap hc: combine silhouette blur + inner RGB detail relief (for app icons like favicon.svg)
  var b=hc.getContext('2d');b.clearRect(0,0,w,h);
- if(img && st.detail!=='flat'){
+ if(img && st.detail==='relief'){
    var id=g.getImageData(0,0,w,h),px=id.data;
    // Find bounding box of opaque logo
    var minX=w,minY=h,maxX=0,maxY=0,cnt=0;
@@ -1094,16 +1110,16 @@ function ui(){
 
 if($('styleSearch'))$('styleSearch').oninput=function(e){renderStyles(e.target.value)};
 var MAT_SHADES=[
- {n:'24K Gold',m:'metal',flow:.55,depth:1.3,warp:.35,shine:1.5,ang:135,dot:'#f5c542',c:['#2b1803','#9c6a1c','#f5c542','#fff6d1']},
- {n:'Liquid Gold',m:'metal',flow:.75,depth:1.2,warp:.45,shine:1.2,ang:135,dot:'#ffb000',c:['#1a0f05','#8a5a1e','#f0c36a','#fff6d8']},
- {n:'Silver',m:'chrome',flow:.55,depth:1.25,warp:.3,shine:1.45,ang:135,dot:'#e2e8f0',c:['#0f172a','#64748b','#e2e8f0','#ffffff']},
- {n:'Chrome',m:'chrome',flow:.6,depth:1.35,warp:.35,shine:1.65,ang:120,dot:'#ffffff',c:['#090d16','#475569','#cbd5e1','#ffffff']},
- {n:'Rose Gold',m:'metal',flow:.6,depth:1.2,warp:.4,shine:1.25,ang:135,dot:'#e0a899',c:['#2a1215','#8c4f47','#e0a899','#fff0eb']},
- {n:'Bronze',m:'metal',flow:.55,depth:1.25,warp:.45,shine:1.1,ang:140,dot:'#cd7f32',c:['#1c1008','#7c471e','#cd7f32','#f5cba7']},
- {n:'Copper',m:'metal',flow:.65,depth:1.2,warp:.5,shine:1.2,ang:130,dot:'#d97745',c:['#241008','#9a3412','#ea580c','#fed7aa']},
- {n:'Titanium',m:'chrome',flow:.45,depth:1.3,warp:.25,shine:1.3,ang:135,dot:'#94a3b8',c:['#0f172a','#334155','#94a3b8','#e2e8f0']},
- {n:'Platinum',m:'chrome',flow:.5,depth:1.2,warp:.3,shine:1.5,ang:125,dot:'#f1f5f9',c:['#1e293b','#64748b','#e2e8f0','#f8fafc']},
- {n:'Obsidian',m:'metal',flow:.5,depth:1.4,warp:.35,shine:1.35,ang:145,dot:'#18181b',c:['#000000','#18181b','#3f3f46','#a1a1aa']},
+ {n:'24K Gold',m:'metal',flow:.22,depth:1.3,warp:.06,shine:1.5,ang:135,dot:'#f5c542',c:['#2b1803','#9c6a1c','#f5c542','#fff6d1']},
+ {n:'Liquid Gold',m:'metal',flow:.45,depth:1.25,warp:.15,shine:1.25,ang:135,dot:'#ffb000',c:['#1a0f05','#8a5a1e','#f0c36a','#fff6d8']},
+ {n:'Silver',m:'chrome',flow:.22,depth:1.3,warp:.05,shine:1.5,ang:135,dot:'#e2e8f0',c:['#0f172a','#64748b','#e2e8f0','#ffffff']},
+ {n:'Chrome',m:'chrome',flow:.25,depth:1.35,warp:.06,shine:1.65,ang:120,dot:'#ffffff',c:['#090d16','#475569','#cbd5e1','#ffffff']},
+ {n:'Rose Gold',m:'metal',flow:.25,depth:1.25,warp:.08,shine:1.3,ang:135,dot:'#e0a899',c:['#2a1215','#8c4f47','#e0a899','#fff0eb']},
+ {n:'Bronze',m:'metal',flow:.25,depth:1.25,warp:.1,shine:1.15,ang:140,dot:'#cd7f32',c:['#1c1008','#7c471e','#cd7f32','#f5cba7']},
+ {n:'Copper',m:'metal',flow:.28,depth:1.25,warp:.1,shine:1.2,ang:130,dot:'#d97745',c:['#241008','#9a3412','#ea580c','#fed7aa']},
+ {n:'Titanium',m:'chrome',flow:.2,depth:1.3,warp:.05,shine:1.35,ang:135,dot:'#94a3b8',c:['#0f172a','#334155','#94a3b8','#e2e8f0']},
+ {n:'Platinum',m:'chrome',flow:.22,depth:1.25,warp:.05,shine:1.5,ang:125,dot:'#f1f5f9',c:['#1e293b','#64748b','#e2e8f0','#f8fafc']},
+ {n:'Obsidian',m:'metal',flow:.22,depth:1.4,warp:.06,shine:1.35,ang:145,dot:'#18181b',c:['#000000','#18181b','#3f3f46','#a1a1aa']},
  {n:'Matte Black',m:'heat',flow:.25,depth:1.1,warp:.2,shine:.25,ang:135,dot:'#27272a',c:['#09090b','#18181b','#27272a','#52525b']},
  {n:'Pearl',m:'chrome',flow:.45,depth:1.1,warp:.25,shine:1.2,ang:125,dot:'#f8fafc',c:['#64748b','#cbd5e1','#f1f5f9','#ffffff']},
  {n:'Glass',m:'glass',flow:.6,depth:1.3,warp:.45,shine:1.45,ang:130,dot:'#bae6fd',c:['#0c4a6e','#38bdf8','#bae6fd','#ffffff']},
