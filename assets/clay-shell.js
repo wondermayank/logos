@@ -32,7 +32,8 @@
         {href:'svg_viewer.html',title:'Color Viewer',ico:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>'},
         {href:'svg_maker.html',title:'SVG Maker',ico:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/>'},
         {href:'optimizer.html',title:'SVG Optimizer',ico:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>'},
-        {href:'adaptive-svg.html',title:'Adaptive Dark/Light',ico:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/>'}
+        {href:'adaptive-svg.html',title:'Adaptive Dark/Light',ico:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/>'},
+        {href:'svg_design.html',title:'SVG Design',ico:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16l2.5-5.5L16 8l-2.5 5.5L8 16z"/>'}
       ]
     },
     {
@@ -69,7 +70,8 @@
   function render3x3Cards(items){
     return '<div class="grid-3x3">'+items.map(function(it,idx){
       var cur=isCurrent(it.href)?' aria-current="page"':'';
-      return '<a class="card-3x3" style="--ci:'+idx+'" href="'+it.href+'"'+cur+'><span class="card-3x3-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+it.ico+'</svg></span><span>'+it.title+'</span></a>';
+      var badge=it.badge?'<span class="card-3x3-badge">'+it.badge+'</span>':'';
+      return '<a class="card-3x3'+(it.badge?' has-badge':'')+'" style="--ci:'+idx+'" href="'+it.href+'"'+cur+'>'+badge+'<span class="card-3x3-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+it.ico+'</svg></span><span>'+it.title+'</span></a>';
     }).join('')+'</div>';
   }
 
