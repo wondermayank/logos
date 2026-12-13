@@ -247,9 +247,7 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 .cat-head h2{font-size:1.3rem;color:var(--ink);letter-spacing:-0.02em}
 .cat-head span{font-size:0.85rem;color:var(--muted)}
 
-.tools-3col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem}
-@media(max-width:920px){.tools-3col{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.tools-3col{grid-template-columns:1fr}}
+.tools-3col{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 
 .tool-card{padding:1.3rem;background:var(--neu-bg);border:1px solid color-mix(in srgb,var(--neu-hi) 40%,transparent);border-radius:24px;box-shadow:var(--neu-out-sm);display:flex;flex-direction:column;gap:0.7rem;transition:transform .24s cubic-bezier(.34,1.56,.64,1),box-shadow .24s ease,color .2s ease;text-decoration:none;animation:neuCardIn .45s cubic-bezier(.34,1.56,.64,1) both}
 .tool-card:nth-child(1){animation-delay:30ms}.tool-card:nth-child(2){animation-delay:70ms}.tool-card:nth-child(3){animation-delay:110ms}
@@ -265,11 +263,24 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 .tool-card:hover h3{color:var(--primary)}
 .tool-card p{font-size:0.84rem;color:var(--muted);line-height:1.45}
 
-.logo-cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0.85rem}
 .lcat-pill{padding:0.95rem 1.05rem;background:var(--neu-bg);border:1px solid color-mix(in srgb,var(--neu-hi) 38%,transparent);border-radius:18px;box-shadow:var(--neu-out-sm);display:flex;align-items:center;justify-content:space-between;gap:0.6rem;text-decoration:none;color:var(--ink);font-weight:600;font-size:0.86rem;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,color .2s ease}
 .lcat-pill:hover{transform:translateY(-3px);box-shadow:var(--neu-out);color:var(--primary)}
 .lcat-pill:active{transform:scale(.97);box-shadow:var(--neu-in)}
 .lcat-cnt{font-size:0.74rem;font-weight:700;padding:0.22rem 0.6rem;border-radius:999px;background:var(--neu-bg);box-shadow:var(--neu-in);color:var(--primary)}
+
+/* one row per tool: icon, detail, link */
+.tools-3col .tool-card{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:1rem;row-gap:.35rem;align-items:center}
+.tools-3col .tool-card:hover{transform:translateY(-3px)}
+.tools-3col .tool-card-top{display:contents}
+.tools-3col .tool-ico{grid-column:1;grid-row:1/span 3;align-self:start}
+.tools-3col h3{grid-column:2;grid-row:1}
+.tools-3col p{grid-column:2/-1;grid-row:2}
+.tools-3col .tool-tag{grid-column:2;grid-row:3;justify-self:start}
+.tools-3col .tool-card::after{content:'Open tool \2192';grid-column:3;grid-row:3;color:var(--primary);font-size:.84rem;font-weight:700;white-space:nowrap}
+.logo-cats-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem}
+.lcat-info{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.lcat-info small{font-size:.76rem;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+.lcat-go{font-size:.8rem;font-weight:700;color:var(--primary);white-space:nowrap}
 
 .aeo-section{padding:1.6rem}
 .aeo-section h2{font-size:1.25rem;color:var(--ink);margin-bottom:0.45rem}
@@ -404,6 +415,11 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
         <div class="tool-card-top"><span class="tool-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16l2.5-5.5L16 8l-2.5 5.5L8 16z"/></svg></span><span class="tool-tag">Generative</span></div>
         <h3>SVG Design</h3>
         <p>Explore and customize free generative SVG patterns and posters with live controls and instant SVG/PNG export.</p>
+      </a>
+      <a class="tool-card" href="Grid%20Designer.html">
+        <div class="tool-card-top"><span class="tool-ico"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span class="tool-tag">Grid</span></div>
+        <h3>Grid Designer</h3>
+        <p>Draw geometric logo marks on a modular grid, right in your browser.</p>
       </a>
     </div>
   </section>
@@ -586,7 +602,8 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
   var g=document.getElementById('logoCatsGrid');
   if(!g||!window.CATS) return;
   g.innerHTML=window.CATS.map(function(c){
-    return '<a class="lcat-pill" href="svg.html?cat='+encodeURIComponent(c.key)+'"><span>'+c.name+'</span><span class="lcat-cnt">'+c.items.length.toLocaleString()+'</span></a>';
+    var eg=c.items.slice(0,4).join(', ');
+    return '<a class="lcat-pill" href="svg.html?cat='+encodeURIComponent(c.key)+'"><span class="lcat-info"><span>'+c.name+'</span><small>'+c.items.length.toLocaleString()+' SVGs, including '+eg+'</small></span><span class="lcat-go">View \u2192</span></a>';
   }).join('');
 })();
 </script>
