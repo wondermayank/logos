@@ -221,8 +221,8 @@ document.documentElement.classList.toggle('dark',t==='dark');
 var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='dark'?'#9A7AFB':'#70A1FC');
 var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})();
 </script>
-<link rel="stylesheet" href="assets/clay-shell.css" />
-<script src="assets/cats.js"></script>
+<link rel="stylesheet" href="assets/clay-shell.css?v=3" />
+<script src="assets/cats.js?v=3"></script>
 <link rel="manifest" href="manifest.json" />
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -237,10 +237,6 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 .hero-search{display:flex;flex-wrap:wrap;gap:0.7rem;width:100%;max-width:680px}
 .hero-search input{flex:1;min-width:220px;height:48px;padding:0 1.15rem;border-radius:999px;border:0;background:var(--neu-bg);color:var(--ink);font-size:0.95rem;box-shadow:var(--neu-in)}
 .hero-search button,.pill-btn{height:48px;padding:0 1.35rem;border-radius:999px;font-weight:700;font-size:0.88rem;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;text-decoration:none;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease}
-.hero-quick{display:flex;flex-wrap:wrap;gap:0.6rem}
-.hero-quick .pill-btn-secondary{background:var(--neu-bg)!important;box-shadow:var(--neu-out-sm)!important}
-.hero-quick .pill-btn-secondary:hover{transform:translateY(-2px);color:var(--primary)}
-.hero-quick .pill-btn-secondary:active{box-shadow:var(--neu-in)!important;transform:scale(.96)}
 
 .cat-section{display:flex;flex-direction:column;gap:1rem}
 .cat-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem}
@@ -327,13 +323,6 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
       <input type="text" id="search" name="q" placeholder="Search 15,525+ SVG logos (react, stripe, figma, aws...)" aria-label="Search SVG logos" />
       <button type="submit" class="pill-btn pill-btn-primary">Search Logos</button>
     </form>
-    <div class="hero-quick">
-      <a class="pill-btn pill-btn-secondary" href="svg.html" style="height:38px;padding:0 1rem;font-size:0.8rem;">Explore 15.5k+ Logos</a>
-      <a class="pill-btn pill-btn-secondary" href="brand-kit.html" style="height:38px;padding:0 1rem;font-size:0.8rem;">Brand Kit &amp; Posters</a>
-      <a class="pill-btn pill-btn-secondary" href="animator.html" style="height:38px;padding:0 1rem;font-size:0.8rem;">30-Style Animator</a>
-      <a class="pill-btn pill-btn-secondary" href="vector.html" style="height:38px;padding:0 1rem;font-size:0.8rem;">Image Vectorizer</a>
-      <a class="pill-btn pill-btn-secondary" href="logo-form-shader.html" style="height:38px;padding:0 1rem;font-size:0.8rem;">3D Shader Studio</a>
-    </div>
   </section>
 
   <section class="cat-section">
@@ -426,8 +415,8 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 
   <section class="cat-section">
     <div class="cat-head">
-      <h2>3. Motion, 3D &amp; Brand Launch Kits</h2>
-      <span>Animate logos in 30 styles, build Brand Kits &amp; Launch Posters, Favicons, Stickers, Stamps &amp; QR</span>
+      <h2>3. Motion &amp; 3D</h2>
+      <span>Animate logos in 30 styles and render 3D shader looks</span>
     </div>
     <div class="tools-3col">
       <a class="tool-card" href="animator.html">
@@ -440,6 +429,15 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
         <h3>3D Shader &amp; Grid Studio</h3>
         <p>10 WebGL shader engines, 34+ styles, 360° 3D raymarching, Grid Designer, and .GLB / .OBJ / MP4 exports.</p>
       </a>
+    </div>
+  </section>
+
+  <section class="cat-section">
+    <div class="cat-head">
+      <h2>4. Brand &amp; Export</h2>
+      <span>Brand Kits, Launch Posters, Favicons, Stickers, Stamps and QR codes</span>
+    </div>
+    <div class="tools-3col">
       <a class="tool-card" href="brand-kit.html">
         <div class="tool-card-top"><span class="tool-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span><span class="tool-tag">ZIP + Posters</span></div>
         <h3>Brand Kit &amp; Launch Posters</h3>
@@ -586,17 +584,15 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 <nav class="dock" aria-label="Quick tools">
   <div class="dock-bar">
     <span class="dock-indicator" aria-hidden="true"></span>
+    <button class="dock-btn" type="button" data-cat="libraries" data-label="Libraries" aria-label="Libraries" aria-controls="dockDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></button>
+    <button class="dock-btn" type="button" data-cat="create" data-label="Create & Edit" aria-label="Create & Edit" aria-controls="dockDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
     <a class="dock-btn" href="index.html" data-label="Home" aria-label="Home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>
-    <a class="dock-btn" href="svg.html" data-label="Logos" aria-label="Explore Logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></a>
-    <a class="dock-btn" href="vector.html" data-label="Vector" aria-label="Logo Vectorizer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></a>
-    <a class="dock-btn" href="animator.html" data-label="Animate" aria-label="SVG Animator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></a>
-    <a class="dock-btn" href="brand-kit.html" data-label="Brand Kit" aria-label="Brand Kit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></a>
-    <a class="dock-btn" href="sticker-maker.html" data-label="Sticker" aria-label="Sticker & Stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9Z"/><path d="M15 3v6h6"/></svg></a>
-    <a class="dock-btn" href="logo-form-shader.html" data-label="3D Shader" aria-label="Shader & Grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg></a>
+    <button class="dock-btn" type="button" data-cat="motion" data-label="Motion & 3D" aria-label="Motion & 3D" aria-controls="dockDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></button>
+    <button class="dock-btn" type="button" data-cat="brand" data-label="Brand & Export" aria-label="Brand & Export" aria-controls="dockDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/></svg></button>
   </div>
 </nav>
 <a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="m7 13 5-5 5 5M7 19l5-5 5 5"/></svg></a>
-<script src="assets/clay-shell.js"></script>
+<script src="assets/clay-shell.js?v=3"></script>
 <script>
 (function(){
   var g=document.getElementById('logoCatsGrid');

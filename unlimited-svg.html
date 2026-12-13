@@ -24,7 +24,7 @@ document.documentElement.classList.toggle('dark',t==='dark');
 var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='dark'?'#9A7AFB':'#70A1FC');
 var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})();
 </script>
-<link rel="stylesheet" href="assets/clay-shell.css" />
+<link rel="stylesheet" href="assets/clay-shell.css?v=3" />
 <link rel="manifest" href="manifest.json" />
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -492,11 +492,11 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 <nav class="dock" aria-label="Quick tools">
   <div class="dock-bar">
     <span class="dock-indicator" aria-hidden="true"></span>
-    <a class="dock-btn" href="svg.html" data-label="Explore" aria-label="Explore Logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></a>
-    <a class="dock-btn" href="vector.html" data-label="Vectorizer" aria-label="Logo Vectorizer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></a>
-    <a class="dock-btn" href="unlimited-svg.html" data-label="Converter AI" aria-label="WonderSVG Converter AI" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></a>
-    <a class="dock-btn" href="editor.html" data-label="Editor" aria-label="SVG Editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
-    <a class="dock-btn" href="optimizer.html" data-label="Optimizer" aria-label="SVG Optimizer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></a>
+    <button class="dock-btn" type="button" data-cat="libraries" data-label="Libraries" aria-label="Libraries" aria-controls="dockDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></button>
+    <button class="dock-btn" type="button" data-cat="create" data-label="Create & Edit" aria-label="Create & Edit" aria-controls="dockDrawer" aria-expanded="false" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+    <a class="dock-btn" href="index.html" data-label="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>
+    <button class="dock-btn" type="button" data-cat="motion" data-label="Motion & 3D" aria-label="Motion & 3D" aria-controls="dockDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></button>
+    <button class="dock-btn" type="button" data-cat="brand" data-label="Brand & Export" aria-label="Brand & Export" aria-controls="dockDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/></svg></button>
   </div>
 </nav>
 <a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="m7 13 5-5 5 5M7 19l5-5 5 5"/></svg></a>
@@ -524,7 +524,7 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 
 <div class="toast" id="toast"></div>
 
-<script src="assets/clay-shell.js"></script>
+<script src="assets/clay-shell.js?v=3"></script>
 <script src="assets/imagetracer.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);

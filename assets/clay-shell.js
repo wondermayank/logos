@@ -178,14 +178,9 @@
     document.addEventListener('click',function(e){ if(!catPop.contains(e.target)&&e.target!==catBtn) closeCatPop(); });
   }
 
-  /* 3-Line Menu (#mobileMenu) with ALL links + 3x3 Category Cards */
+  /* 3-Line Menu (#mobileMenu) links */
   if(ham&&menu){
-    var mmCatsHtml='<div class="mm-cats"><p class="mm-section-lbl">Categories (3x3)</p>'+
-      '<div class="cat-tabs" id="mmCatTabs">'+TOOL_CATS.map(function(c,idx){
-        return '<button type="button" class="cat-tab'+(c.id===findCatForCurrent()?' active':'')+'" data-cat="'+c.id+'">'+c.label+'</button>';
-      }).join('')+'</div><div id="mmCatGrid"></div></div>';
     menu.innerHTML=
-      mmCatsHtml+
       '<a class="mm mm-home" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home Hub</span></a>'+
       '<a class="mm mm-faq" href="/faq"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>FAQ</span></a>'+
       '<a class="mm mm-new" href="/new"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>New</span></a>'+
@@ -194,18 +189,7 @@
       '<a href="/about">About</a>'+
       '<button type="button" class="mm mm-theme" aria-label="Toggle dark or light mode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><span class="mm-theme-label">Toggle Dark Mode</span></button>';
 
-    var activeMmCat=findCatForCurrent();
-    function renderMmCat(){
-      var catObj=TOOL_CATS.filter(function(c){ return c.id===activeMmCat; })[0]||TOOL_CATS[0];
-      var g=document.getElementById('mmCatGrid');
-      if(g) g.innerHTML=render3x3Cards(catObj.items);
-      menu.querySelectorAll('#mmCatTabs .cat-tab').forEach(function(b){ b.classList.toggle('active',b.getAttribute('data-cat')===activeMmCat); });
-    }
-    renderMmCat();
     syncThemeUI(document.documentElement.getAttribute('data-theme'));
-    menu.querySelectorAll('#mmCatTabs .cat-tab').forEach(function(b){
-      b.addEventListener('click',function(e){ e.stopPropagation(); activeMmCat=b.getAttribute('data-cat'); renderMmCat(); });
-    });
     menu.querySelectorAll('.mm-theme').forEach(function(btn){
       btn.addEventListener('click',function(){ toggleThemeWithTransition(themeBtn||btn); });
     });
@@ -358,17 +342,6 @@
     });
     document.body.appendChild(drawer);
 
-    var svgOpen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-    var onHome=curPage==='index.html';
-    var catById=function(id){ return TOOL_CATS.filter(function(c){ return c.id===id; })[0]; };
-    var dockItem=function(id){
-      var c=catById(id),cur=!onHome&&findCatForCurrent()===id;
-      return '<button type="button" class="dock-btn" data-cat="'+id+'" data-label="'+c.label+'" aria-label="'+c.label+'" aria-controls="dockDrawer" aria-expanded="false"'+(cur?' aria-current="page"':'')+'>'+svgOpen+c.icon+'</svg></button>';
-    };
-    dockBar.innerHTML='<span class="dock-indicator" aria-hidden="true"></span>'+
-      dockItem('libraries')+dockItem('create')+
-      '<a class="dock-btn" href="index.html" data-label="Home" aria-label="Home"'+(onHome?' aria-current="page"':'')+'>'+svgOpen+'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>'+
-      dockItem('motion')+dockItem('brand');
     dockHome=dockBar.querySelector('[aria-current="page"]')||dockBar.querySelector('a.dock-btn');
     dockBar.querySelectorAll('button.dock-btn').forEach(function(b){
       b.addEventListener('click',function(){
